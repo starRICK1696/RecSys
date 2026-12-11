@@ -30,7 +30,7 @@ def plot(directory):
     manifest = json.loads((directory / 'manifest.json').read_text(encoding='utf-8'))
     target=directory/'figures'; target.mkdir(exist_ok=True)
     seeds=sorted({r['seed'] for r in data})
-    caption=f'MovieLens-1M {"subset" if manifest["subset"] else "eligible cohort"}: {manifest["shape"][0]} users, {manifest["shape"][1]} items; {len(seeds)} seeds'
+    caption=f'{manifest.get("dataset", "MovieLens-1M")} {"subset" if manifest["subset"] else "eligible cohort"}: {manifest["shape"][0]} users, {manifest["shape"][1]} items; {len(seeds)} seeds'
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'figure.dpi':120})
     def save(fig,name,title):
         fig.suptitle(title+'\n'+caption,fontsize=13)
@@ -124,7 +124,7 @@ def plot(directory):
         save(fig,'09_weight_distributions','Event-weight distributions pooled across seeds; 10% Noisy 1')
     # Tables are means and sample standard deviations, not significance tests.
     summary=[]
-    keys=['suite','model','noise_type','noise','history','outer','initialization','mixture_seed','folds']
+    keys=['suite','model','noise_type','noise','history','outer','initialization','mixture_seed','folds','floor','grid','sampling']
     buckets={}
     for r in data:buckets.setdefault(tuple(r.get(k,'') for k in keys),[]).append(r)
     for key,rr in buckets.items():

@@ -341,6 +341,24 @@ def _sample_unobserved(
     available = universe - blocked.size
     if count > available:
         raise ValueError(f"cannot draw {count} zeros; only {available} are available")
+    # Sample ranks in the complement uniformly, then map them to linear IDs.
+    # Truncating a set of oversampled proposals biases selection by hash-table
+    # iteration order (and hence by user ID). No dense U x I mask is needed.
+    ranks = rng.choice(available, size=count, replace=False)
+    shifted = blocked - np.arange(blocked.size, dtype=np.int64)
+    linear = ranks + np.searchsorted(shifted, ranks, side="right")
+    return linear // n_items, linear % n_items
+
+
+def _sample_unobserved_legacy(matrix, count, rng, *, forbidden=None):
+    """Historical biased sampler, retained ONLY for the sampling ablation."""
+    n_users, n_items = matrix.shape
+    universe = n_users * n_items
+    blocked_matrix = matrix if forbidden is None else forbidden
+    blocked = np.sort(np.repeat(np.arange(n_users, dtype=np.int64),
+        np.diff(blocked_matrix.indptr))*n_items + blocked_matrix.indices)
+    if count > universe - blocked.size:
+        raise ValueError("not enough unobserved pairs")
     selected: set[int] = set()
     while len(selected) < count:
         needed = count - len(selected)
@@ -362,6 +380,7 @@ def inject_noise(
     noise_type: NoiseType = "mixed",
     exclude: sp.spmatrix | None = None,
     seed: int = 42,
+    sampling: Literal["uniform", "legacy"] = "uniform",
 ) -> sp.csr_matrix:
     """Inject SVD-AE-style false positives (Noisy 1) or false negatives.
 
@@ -374,6 +393,8 @@ def inject_noise(
         raise ValueError("noise_ratio must lie in [0, 1]")
     if noise_type not in {"noisy_1", "noisy_0", "mixed"}:
         raise ValueError(f"unknown noise type: {noise_type}")
+    if sampling not in {"uniform", "legacy"}:
+        raise ValueError("sampling must be uniform or legacy")
     clean = _binary_csr(interactions)
     blocked = clean
     if exclude is not None:
@@ -394,7 +415,8 @@ def inject_noise(
         noisy.data[removed] = 0.0
         noisy.eliminate_zeros()
     if n_add:
-        rows, cols = _sample_unobserved(noisy, n_add, rng, forbidden=blocked)
+        sampler = _sample_unobserved if sampling == "uniform" else _sample_unobserved_legacy
+        rows, cols = sampler(noisy, n_add, rng, forbidden=blocked)
         additions = sp.csr_matrix(
             (np.ones(n_add, dtype=np.float32), (rows, cols)), shape=clean.shape
         )

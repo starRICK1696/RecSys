@@ -19,6 +19,9 @@ class EvaluationResult:
     ndcg: float
     users_evaluated: int
     inference_seconds: float
+    user_ids: npt.NDArray[np.int64] | None = None
+    user_recall: npt.NDArray[np.float64] | None = None
+    user_ndcg: npt.NDArray[np.float64] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,6 +67,7 @@ def evaluate(
     k: int = 20,
     batch_size: int = 512,
     seen: sp.csr_matrix | None = None,
+    return_users: bool = False,
 ) -> EvaluationResult:
     """Evaluate full-catalog ranking while masking observed training items."""
     if train.shape != heldout.shape:
@@ -79,6 +83,7 @@ def evaluate(
     ndcg_sum = 0.0
     evaluated = 0
     started = perf_counter()
+    user_ids, user_recall, user_ndcg = [], [], []
 
     for start in range(0, train.shape[0], batch_size):
         end = min(start + batch_size, train.shape[0])
@@ -100,10 +105,15 @@ def evaluate(
             if relevant.size == 0:
                 continue
             hits = np.isin(ranking[local_user], relevant, assume_unique=False) & finite_ranked[local_user]
-            recall_sum += float(hits.sum()) / relevant.size
+            recall = float(hits.sum()) / relevant.size
+            recall_sum += recall
             dcg = float(np.dot(hits, discounts))
             ideal = float(discounts[: min(relevant.size, top_k)].sum())
             ndcg_sum += dcg / ideal
+            if return_users:
+                user_ids.append(int(users[local_user]))
+                user_recall.append(recall)
+                user_ndcg.append(dcg / ideal)
             evaluated += 1
 
     elapsed = perf_counter() - started
@@ -114,6 +124,9 @@ def evaluate(
         ndcg=ndcg_sum / evaluated,
         users_evaluated=evaluated,
         inference_seconds=elapsed,
+        user_ids=np.asarray(user_ids, dtype=np.int64) if return_users else None,
+        user_recall=np.asarray(user_recall, dtype=np.float64) if return_users else None,
+        user_ndcg=np.asarray(user_ndcg, dtype=np.float64) if return_users else None,
     )
 
 
