@@ -288,3 +288,83 @@ PDF figures. Regenerate charts from saved metrics with
   t-mixtures reduce atypical observations' influence on component parameter
   estimation. This motivates the mixture family, but does not establish that
   its lower-location component represents genuine recommendation interests.
+
+## Final experiments and report (December 2026)
+
+The intermediate report describes the historical `output/kt2/pilot_v2` only.
+The December results are separate: they use uniform sampling without replacement,
+expanded validation-only alpha tuning, and a different eligible cohort. Rerunning
+`kt2_experiments` with current code also uses the corrected sampler, so it does
+not numerically reproduce the archived pilot's noise draws.
+
+Completed, saved evaluations:
+
+| Location | Cohort | Seeds | Evaluations |
+| --- | --- | --- | --- |
+| `output/final/three_datasets/ml1m` | 240 users, 600 movies | 42–46 | 1,155 |
+| `output/final/three_datasets/yelp2018` | 240 users, 600 businesses | 42–46 | 935 |
+| `output/final/three_datasets/lastfm` | 240 users, 600 artists | 42–46 | 935 |
+| `output/final/full_ml1m_parts_v2/seed*` | 6,035 users, 3,533 movies | 42–46 | 270 total |
+
+The full MovieLens run covers robustness and weight-floor controls with EASE and
+SVD-AE. Other controls, LightFM and MultVAE were run on the subsets. The earlier
+`full_ml1m_parts` directories are incomplete and must not be counted as results.
+Yelp2018 pools LightGCN's supplied train/test before a new split; it is not the
+raw Yelp ratings dataset. Last.fm binarizes positive listening counts. Only
+MovieLens has independent item metadata for the hybrid comparison.
+
+Generate the complete audited report **without training or downloads**:
+
+```bash
+python -m RecSys.final_report --input output/final --output output/final/report
+```
+
+Open [`output/final/report/index.html`](output/final/report/index.html).
+The default is 2,000 bootstrap replicates; `--bootstrap-samples` controls this
+reporting budget. The tool also accepts one dataset directory or seed-shard root.
+It rejects duplicate seeds, incompatible shard conditions, mismatched user cohorts,
+and disagreements between aggregate and per-user metrics. Incomplete runs are
+listed in `run_inventory.csv` and excluded. Early schema-3 files lack group labels;
+these are reconstructed from checksum-verified clean splits without altering the
+saved files. Compatible shards are aggregated; different protocols are never pooled.
+
+The report includes:
+
+- mean/SD ranking, detection and training/inference time by experimental condition;
+- paired 95% crossed user/seed bootstrap intervals for NDCG, aligned by raw user ID;
+- per-seed clean-to-noisy changes and the four-run contrast
+  `(model_noisy - model_clean) - (unit_noisy - unit_clean)`;
+- weight-floor effects overall and for low-popularity targets, original/expanded
+  alpha grids, uniform/legacy sampling and per-user addition counts;
+- detection by `1-w`, final squared error, and the error used to assign weights;
+- genre/weight/capacity controls, natural-history groups, initialization/iteration
+  sensitivity, cross-fitting and original/injected event weight diagnostics.
+
+Positive four-run contrasts mean less degradation than unit weights. Intervals
+are exploratory, without multiple-comparison correction. Group membership comes
+from clean training data; natural-history bins are ≤5, 6–10, 11–20 and >20 events.
+They describe users trained in a shared cohort, not unseen-user cold start.
+A floor of one keeps Gaussian's selected hyperparameters and need not equal the
+separately tuned unit baseline. Test floor sweeps are diagnostics, not tuning.
+
+The old pilot's large gains must not be generalized to the new protocol: at 10%
+Noisy 1, mean Gaussian/unit NDCG is approximately 0.0713/0.0706 on the MovieLens
+subset, 0.0131/0.0156 on Yelp2018 and 0.0916/0.0912 on Last.fm. Consult the paired
+intervals before claiming a repeatable advantage. Better added-event detection
+is separate from better ranking, and mixture membership does not identify real
+noise. The heavy-tail family changes mixture estimation; it does not by itself
+justify designating low-error observations as useful signal. Weight-transfer
+claims remain limited to this target-excluded linear decoder.
+
+For fresh experiments, install download dependencies and optional LightFM:
+
+```bash
+python -m pip install -e '.[benchmark]' pytest
+sh scripts/install_lightfm.sh
+sh scripts/run_final.sh /path/to/datasets /path/to/new-results subset
+```
+
+Use `full` instead of `subset` only when intending the much more expensive
+three-dataset full suite. The final step of this script now generates the HTML
+report. The PDF group chart in `plot_kt2` selects robustness/10% Noisy 1 explicitly;
+it no longer mixes other noise levels or suites under that caption.

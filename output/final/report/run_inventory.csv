@@ -1,0 +1,14 @@
+directory,status,runs,included,cohort,metrics_sha256,manifest_sha256,groups_reconstructed_from_clean_splits
+/Users/dshhrv/malkuzi/RecSys/output/final/full_ml1m_parts/seed42,running,0,False,,,,
+/Users/dshhrv/malkuzi/RecSys/output/final/full_ml1m_parts/seed43,running,0,False,,,,
+/Users/dshhrv/malkuzi/RecSys/output/final/full_ml1m_parts/seed44,running,0,False,,,,
+/Users/dshhrv/malkuzi/RecSys/output/final/full_ml1m_parts/seed45,running,0,False,,,,
+/Users/dshhrv/malkuzi/RecSys/output/final/full_ml1m_parts/seed46,running,0,False,,,,
+/Users/dshhrv/malkuzi/RecSys/output/final/full_ml1m_parts_v2/seed42,complete,54,True,ml1m-full-fd1bb216,6113dc28fc9bcc2b8f23c86f9264cd626d31ec501bff1e945fcb2e20cbdcbee5,178c15ab32e38b35f6ac35accc12a57c1343f5e54d559945436ca86f82a44497,
+/Users/dshhrv/malkuzi/RecSys/output/final/full_ml1m_parts_v2/seed43,complete,54,True,ml1m-full-fd1bb216,b4ba40ba7e36b2440799dfc990c4d1c3368fbfd5caf1936ba0209673834a43c3,cdf8788f9fa0f32ebdf02695f2ac0b404a28bdab8f096f7841ea3e46a7af0a6c,
+/Users/dshhrv/malkuzi/RecSys/output/final/full_ml1m_parts_v2/seed44,complete,54,True,ml1m-full-fd1bb216,138a58803b48e4fa9beba4dc0de6b8f4343a08ff73cf6450ad3b2c268a3ef419,7baebc982614cc221a2ddf4c4510b07de353fe6d86dca2ba410b80c601f15dd1,
+/Users/dshhrv/malkuzi/RecSys/output/final/full_ml1m_parts_v2/seed45,complete,54,True,ml1m-full-fd1bb216,3ea7da58be686a57b884a2a2dedcc2e5355702e3339e309adccf6b8d82f5465f,69e43b6c2b7badd0fb46c06d82d9a84470c1df6d112b8329af8fe2f51777f6d0,
+/Users/dshhrv/malkuzi/RecSys/output/final/full_ml1m_parts_v2/seed46,complete,54,True,ml1m-full-fd1bb216,503801f508f7f6817e45cd70c7d61ec048f7d2ce4f512d8ea5138759d1d7c679,046e9236c324ff5fbfe15a5d9cdb9d6726ffabf6fc6d7cd92c71bdb7ed7f94ba,
+/Users/dshhrv/malkuzi/RecSys/output/final/three_datasets/lastfm,complete,935,True,lastfm-subset-8a8d808a,537c14650bfee054c588d37895008a293a227d304c69c041dfd1a4799c70b597,3878cad8c2589534387edd6de7e90ca9318237554e2fef78ee06f314d82f0d2c,True
+/Users/dshhrv/malkuzi/RecSys/output/final/three_datasets/ml1m,complete,1155,True,ml1m-subset-beb10884,92a788252c4d7c2ae1a4a76c96728d7d62a47030beaca688651fe064b48e1fc4,c33764e17f5e0d64d85e08d35d44b16145a5b0932025f872ac2fd8cee4a4ad4c,True
+/Users/dshhrv/malkuzi/RecSys/output/final/three_datasets/yelp2018,complete,935,True,yelp2018-subset-1503c0d8,14568734ecf8a7002dcf5c4a6f170568b16782764d42e9895deddb579c439c70,7bf3bb25060ba394ceab27ca50ddc23f7cbfce39ed81f7a550925c71bfcb0f06,True

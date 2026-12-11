@@ -22,6 +22,12 @@ def read(path):
     return rows
 
 
+def robustness_groups(rows):
+    """Keep the condition named in figure 08 (final suites record all groups)."""
+    return [r for r in rows if r.get('suite') == 'robustness'
+            and r.get('noise_type') == 'noisy_1' and r.get('noise') == .1]
+
+
 def plot(directory):
     metrics_path = directory / 'metrics.csv'
     data = read(metrics_path)
@@ -96,7 +102,7 @@ def plot(directory):
         for ax,metric in zip(axes,['ndcg','auroc','ap']):
             curves(ax,cross,'folds',metric);ax.set_xticks([0,3],['Training errors','3-fold errors']);ax.set_xlabel('Error source')
         axes[-1].legend(fontsize=8);save(fig,'07_crossfit','Errors on training events versus excluded events; 10% Noisy 1')
-    groups=read(directory/'groups.csv')
+    groups=robustness_groups(read(directory/'groups.csv'))
     if groups:
         fig,axes=plt.subplots(1,2,figsize=(12,5))
         for ax,axis in zip(axes,['popularity','history']):
