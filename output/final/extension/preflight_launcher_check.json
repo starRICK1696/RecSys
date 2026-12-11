@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "command": "RECSYS_PYTHON=/home/mihail/DZ/python/.venv/bin/python sh scripts/run_final.sh datasets /tmp/recsys-full-safety-check full",
+  "observed_exit_code": 1,
+  "reason": "Expected MemoryError at Yelp EASE preflight",
+  "output_directory_created": false,
+  "training_started": false
+}

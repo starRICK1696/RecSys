@@ -1,0 +1,461 @@
+suite,population,model,noise_type,noise,history,outer,initialization,mixture_seed,folds,floor,grid,sampling,comparison,reference,metric,contrast,group,seed,delta,users
+alpha,all,cauchy,,0.0,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,42,0.0038288783780836876,6035
+alpha,all,cauchy,,0.0,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,43,0.003736894483880829,6035
+alpha,all,cauchy,,0.0,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,44,0.004797029790309485,6035
+alpha,all,cauchy,,0.0,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,45,0.0029792797175472465,6035
+alpha,all,cauchy,,0.0,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,46,0.0044726956106214575,6035
+alpha,all,cauchy,,0.1,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,42,0.004556694139896601,6035
+alpha,all,cauchy,,0.1,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,43,0.003500412034211502,6035
+alpha,all,cauchy,,0.1,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,44,0.005074287385755347,6035
+alpha,all,cauchy,,0.1,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,45,0.004461337920467612,6035
+alpha,all,cauchy,,0.1,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,46,0.004293457970312434,6035
+alpha,all,cauchy,,0.2,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,42,0.004978275042040027,6035
+alpha,all,cauchy,,0.2,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,43,0.0048118010656925374,6035
+alpha,all,cauchy,,0.2,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,44,0.005281422048685859,6035
+alpha,all,cauchy,,0.2,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,45,0.004437981977094481,6035
+alpha,all,cauchy,,0.2,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,46,0.005706469355383225,6035
+alpha,all,gaussian,,0.0,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,42,0.003050132853476703,6035
+alpha,all,gaussian,,0.0,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,43,0.004253592354019799,6035
+alpha,all,gaussian,,0.0,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,44,0.004192117522247486,6035
+alpha,all,gaussian,,0.0,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,45,0.003388247492606356,6035
+alpha,all,gaussian,,0.0,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,46,0.005209332001731123,6035
+alpha,all,gaussian,,0.1,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,42,0.003620779398099176,6035
+alpha,all,gaussian,,0.1,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,43,0.0026626027059856775,6035
+alpha,all,gaussian,,0.1,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,44,0.004257922035887168,6035
+alpha,all,gaussian,,0.1,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,45,0.0034533800140819104,6035
+alpha,all,gaussian,,0.1,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,46,0.0061383416940035416,6035
+alpha,all,gaussian,,0.2,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,42,0.0031785866498882914,6035
+alpha,all,gaussian,,0.2,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,43,0.0025958058157613795,6035
+alpha,all,gaussian,,0.2,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,44,0.00433495478282084,6035
+alpha,all,gaussian,,0.2,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,45,0.0037223695310670026,6035
+alpha,all,gaussian,,0.2,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,46,0.0033841617587802883,6035
+alpha,all,student,,0.0,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,42,0.003885455634439072,6035
+alpha,all,student,,0.0,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,43,0.0033006385504475446,6035
+alpha,all,student,,0.0,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,44,0.004504944310305016,6035
+alpha,all,student,,0.0,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,45,0.0026592306006737337,6035
+alpha,all,student,,0.0,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,46,0.004685223495646416,6035
+alpha,all,student,,0.1,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,42,0.004537400581464272,6035
+alpha,all,student,,0.1,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,43,0.0037194118397020715,6035
+alpha,all,student,,0.1,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,44,0.005160319002232442,6035
+alpha,all,student,,0.1,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,45,0.004796697301278983,6035
+alpha,all,student,,0.1,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,46,0.004539296925881964,6035
+alpha,all,student,,0.2,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,42,0.005433082985843756,6035
+alpha,all,student,,0.2,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,43,0.00470812548118294,6035
+alpha,all,student,,0.2,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,44,0.005296686237675933,6035
+alpha,all,student,,0.2,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,45,0.005009756827219898,6035
+alpha,all,student,,0.2,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,46,0.005866056134229189,6035
+alpha,all,trim,,0.0,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,42,0.005058880558211867,6035
+alpha,all,trim,,0.0,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,43,0.0050870539875882605,6035
+alpha,all,trim,,0.0,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,44,0.00711508822461162,6035
+alpha,all,trim,,0.0,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,45,0.003424649847116022,6035
+alpha,all,trim,,0.0,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,46,0.0060611461333933345,6035
+alpha,all,trim,,0.1,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,42,0.004344015156999225,6035
+alpha,all,trim,,0.1,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,43,0.004719825817252499,6035
+alpha,all,trim,,0.1,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,44,0.005507130199625692,6035
+alpha,all,trim,,0.1,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,45,0.0047050531320840215,6035
+alpha,all,trim,,0.1,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,46,0.00501298371740279,6035
+alpha,all,trim,,0.2,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,42,0.00354237843671091,6035
+alpha,all,trim,,0.2,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,43,0.004241634647811748,6035
+alpha,all,trim,,0.2,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,44,0.004578239645610406,6035
+alpha,all,trim,,0.2,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,45,0.0035336044959520113,6035
+alpha,all,trim,,0.2,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,46,0.005583795747567757,6035
+alpha,all,unit,,0.0,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,42,0.005020936496385422,6035
+alpha,all,unit,,0.0,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,43,0.004331339145599638,6035
+alpha,all,unit,,0.0,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,44,0.006282019570170034,6035
+alpha,all,unit,,0.0,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,45,0.0031750695103896845,6035
+alpha,all,unit,,0.0,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,46,0.005306767414936297,6035
+alpha,all,unit,,0.1,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,42,0.003906397685247405,6035
+alpha,all,unit,,0.1,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,43,0.004401337351248522,6035
+alpha,all,unit,,0.1,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,44,0.0052494983151488255,6035
+alpha,all,unit,,0.1,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,45,0.004353534133704488,6035
+alpha,all,unit,,0.1,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,46,0.004795945196978107,6035
+alpha,all,unit,,0.2,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,42,0.003912542098309166,6035
+alpha,all,unit,,0.2,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,43,0.003826990256199176,6035
+alpha,all,unit,,0.2,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,44,0.0041383342625177545,6035
+alpha,all,unit,,0.2,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,45,0.0028863620275811092,6035
+alpha,all,unit,,0.2,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,46,0.005214560513073465,6035
+crossfit,all,cauchy,,0.1,,,,,3,,,,crossfit - training errors,cauchy,ndcg,difference,all,42,5.9807170952637786e-05,6035
+crossfit,all,cauchy,,0.1,,,,,3,,,,crossfit - training errors,cauchy,ndcg,difference,all,43,0.0005093550556320846,6035
+crossfit,all,cauchy,,0.1,,,,,3,,,,crossfit - training errors,cauchy,ndcg,difference,all,44,0.0003396068558751569,6035
+crossfit,all,cauchy,,0.1,,,,,3,,,,crossfit - training errors,cauchy,ndcg,difference,all,45,0.00015090319924783286,6035
+crossfit,all,cauchy,,0.1,,,,,3,,,,crossfit - training errors,cauchy,ndcg,difference,all,46,0.000895792582899582,6035
+crossfit,all,gaussian,,0.1,,,,,3,,,,crossfit - training errors,gaussian,ndcg,difference,all,42,0.0005404192290104659,6035
+crossfit,all,gaussian,,0.1,,,,,3,,,,crossfit - training errors,gaussian,ndcg,difference,all,43,0.000948464631844632,6035
+crossfit,all,gaussian,,0.1,,,,,3,,,,crossfit - training errors,gaussian,ndcg,difference,all,44,0.00073530387726986,6035
+crossfit,all,gaussian,,0.1,,,,,3,,,,crossfit - training errors,gaussian,ndcg,difference,all,45,-0.0001243692388624964,6035
+crossfit,all,gaussian,,0.1,,,,,3,,,,crossfit - training errors,gaussian,ndcg,difference,all,46,0.0002172040827936416,6035
+crossfit,all,student,,0.1,,,,,3,,,,crossfit - training errors,student,ndcg,difference,all,42,4.8876663746484185e-05,6035
+crossfit,all,student,,0.1,,,,,3,,,,crossfit - training errors,student,ndcg,difference,all,43,0.0004573151714484211,6035
+crossfit,all,student,,0.1,,,,,3,,,,crossfit - training errors,student,ndcg,difference,all,44,0.0004892958761191201,6035
+crossfit,all,student,,0.1,,,,,3,,,,crossfit - training errors,student,ndcg,difference,all,45,5.788011798155973e-05,6035
+crossfit,all,student,,0.1,,,,,3,,,,crossfit - training errors,student,ndcg,difference,all,46,0.0011618427508030434,6035
+hybrid,eligible22,CF weights,,,10,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,42,-0.0006774390918409643,4995
+hybrid,eligible22,CF weights,,,10,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,43,-0.0006625220097007231,4995
+hybrid,eligible22,CF weights,,,10,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,44,3.104565544553659e-05,4995
+hybrid,eligible22,CF weights,,,10,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,45,-0.00020966699171486808,4995
+hybrid,eligible22,CF weights,,,10,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,46,-1.138139046839557e-05,4995
+hybrid,eligible22,CF weights,,,20,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,42,0.00011875726777738111,4995
+hybrid,eligible22,CF weights,,,20,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,43,0.00020487970560364297,4995
+hybrid,eligible22,CF weights,,,20,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,44,-0.0002384812630410234,4995
+hybrid,eligible22,CF weights,,,20,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,45,-0.0002508891560976735,4995
+hybrid,eligible22,CF weights,,,20,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,46,-0.0002790469526420417,4995
+hybrid,eligible22,CF weights,,,5,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,42,-0.0003229176663658371,4995
+hybrid,eligible22,CF weights,,,5,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,43,0.0001446166345049992,4995
+hybrid,eligible22,CF weights,,,5,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,44,-2.4939635046459594e-05,4995
+hybrid,eligible22,CF weights,,,5,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,45,-0.00039719129346350195,4995
+hybrid,eligible22,CF weights,,,5,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,46,-0.00035954433052200966,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,42,0.026016574529108157,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,43,0.02215349247875352,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,44,0.024050427106641587,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,45,0.022115543468375413,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,46,0.023489612383272844,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,42,0.027465127393256066,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,43,0.021856094007275697,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,44,0.023944040936552797,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,45,0.022400025803443725,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,46,0.024086333972019862,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,42,0.024606188185838953,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,43,0.02351740184142249,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,44,0.02562385133144206,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,45,0.024835800655655375,4995
+hybrid,eligible22,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,46,0.028368061986974343,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,42,0.03023796631240858,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,43,0.035029027328869256,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,44,0.031246789646965964,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,45,0.034725431200005444,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,46,0.03234888802443796,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,42,0.026848777141082084,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,43,0.03209898874839802,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,44,0.02838739122437157,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,45,0.031208350130010786,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,46,0.03200012850731493,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,42,0.025355456849597866,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,43,0.030049826452123344,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,44,0.031760197003756103,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,45,0.030349654388629414,4995
+hybrid,eligible22,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,46,0.03525998713774539,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,42,0.013595606595510375,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,43,0.014568291818375007,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,44,0.016182666230795492,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,45,0.013067207565124547,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,46,0.01601208790006541,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,42,0.018285482112427538,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,43,0.016820076557393555,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,44,0.01630839597462763,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,45,0.0150221615663463,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,46,0.018495001448346583,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,42,0.015334951648989311,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,43,0.01697304050304083,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,44,0.017999288768569714,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,45,0.017271293261387915,4995
+hybrid,eligible22,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,46,0.022394776467947505,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,42,0.023253766830166448,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,43,0.022342816816822635,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,44,0.023921767826850907,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,45,0.021450782317044004,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,46,0.02298632863286443,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,42,-0.0034402467907826747,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,43,-0.0004731976716316115,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,44,-9.76136243451403e-05,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,45,-0.0008744281430462794,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,46,-0.0005146651408768079,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,42,0.023671818587686563,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,43,0.02138126086345341,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,44,0.024060483131081403,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,45,0.021620000533150177,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,46,0.023819070326406643,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,42,0.02108212284462091,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,43,0.02289544353328372,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,44,0.026607617546128184,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,45,0.02343620277238549,4995
+hybrid,eligible22,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,46,0.02836241400582693,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,42,0.03561907536242031,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,43,0.03502790797720638,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,44,0.0285029282171311,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,45,0.0350190480713746,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,46,0.03227243623018645,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,42,0.005499866317789118,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,43,0.00020376035394076443,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,44,-0.0029823426928758828,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,45,4.272771527148593e-05,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,46,-0.00035549874689354434,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,42,0.03213928108946544,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,43,0.03211620767766484,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,44,0.02556147762700857,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,45,0.032078974573656896,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,46,0.03180128561012395,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,42,0.03135732132447148,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,43,0.031022594318131917,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,44,0.029632007885958545,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,45,0.03047589894153138,4995
+hybrid,eligible22,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,46,0.03561852592231014,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,42,0.013902730637949065,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,43,0.013972648329079696,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,44,0.015943906848829997,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,45,0.014667321075017496,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,46,0.016867571799946652,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,42,-1.5793623927149257e-05,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,43,-0.00045102685479031426,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,44,-0.00026369901701195857,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,45,0.0012029222164294505,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,46,0.0004959395693592323,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,42,0.01695322017954389,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,43,0.017114045104231517,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,44,0.014418974301139087,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,45,0.015578836907507086,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,46,0.018552580531225094,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,42,0.01517516325664362,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,43,0.015318423338499093,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,44,0.0171646508530651,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,45,0.017537673349343363,4995
+hybrid,eligible22,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,46,0.0233398967710842,4995
+hybrid,eligible22,LightFM genres,,,10,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,42,0.0014254064928900505,4995
+hybrid,eligible22,LightFM genres,,,10,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,43,0.01321799859906221,4995
+hybrid,eligible22,LightFM genres,,,10,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,44,0.00581759577595494,4995
+hybrid,eligible22,LightFM genres,,,10,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,45,0.011482130411541827,4995
+hybrid,eligible22,LightFM genres,,,10,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,46,0.008569751513156252,4995
+hybrid,eligible22,LightFM genres,,,20,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,42,-0.0022023364958241444,4995
+hybrid,eligible22,LightFM genres,,,20,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,43,-0.00011086351420944626,4995
+hybrid,eligible22,LightFM genres,,,20,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,44,-0.008474300829970909,4995
+hybrid,eligible22,LightFM genres,,,20,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,45,0.001490064620787958,4995
+hybrid,eligible22,LightFM genres,,,20,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,46,0.004313629218237373,4995
+hybrid,eligible22,LightFM genres,,,5,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,42,0.020014993451439023,4995
+hybrid,eligible22,LightFM genres,,,5,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,43,0.014313568944480225,4995
+hybrid,eligible22,LightFM genres,,,5,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,44,0.015246798392841428,4995
+hybrid,eligible22,LightFM genres,,,5,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,45,0.01957084138607203,4995
+hybrid,eligible22,LightFM genres,,,5,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,46,0.02120106127429182,4995
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,42,-0.0024213294881635346,6035
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,43,-0.000593023800469305,6035
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,44,-0.0012404599473673631,6035
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,45,-0.001274790366265645,6035
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,46,0.0007709961080643496,6035
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_0,42,0.0008177190439173847,30
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_0,43,-0.0034223724537142636,30
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_0,44,0.0013788002130453178,30
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_0,45,3.5216163916592284e-05,30
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_0,46,-0.0023107813975535648,30
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_1,42,-0.003997889136082739,201
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_1,43,-0.0005018973255814582,201
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_1,44,0.0007563617479026523,201
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_1,45,-0.0019495338397777454,201
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_1,46,-0.0061721889108907035,201
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_2,42,-0.0015230757713270695,908
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_2,43,-0.0014103897865535239,908
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_2,44,-0.0017226791563359912,908
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_2,45,-0.0025711163440747496,908
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_2,46,-0.004018853931711166,908
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_3,42,-0.002543040546500581,4896
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_3,43,-0.00042784153872311195,4896
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_3,44,-0.0012490555200426368,4896
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_3,45,-0.0010147031052114921,4896
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_3,46,0.00196323821388434,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,42,0.035178257684656156,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,43,0.036708866880945386,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,44,0.034064190117494744,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,45,0.04128253948465512,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,46,0.03677831298257614,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_0,42,-0.0009845332042725567,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_0,43,-0.002125418426838473,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_0,44,-0.024325394852422674,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_0,45,-0.01893327242685674,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_0,46,-0.03948450410714237,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_1,42,0.026388842869575505,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_1,43,0.03801370908872045,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_1,44,0.019539180596857574,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_1,45,0.02165600804501534,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_1,46,0.038271829394225465,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_2,42,0.042635394113664564,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_2,43,0.044824138229087145,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_2,44,0.03962074727424531,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_2,45,0.05093725407111449,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_2,46,0.04380006719508927,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_3,42,0.03437770135846323,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_3,43,0.035388215102219484,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_3,44,0.033987772749115686,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_3,45,0.04066671561459954,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_3,46,0.03588205785369299,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,42,0.03174001272526563,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,43,0.03030110288923629,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,44,0.029900478079825363,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,45,0.036691825749002406,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,46,0.03228769080242675,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_0,42,0.012662002889757952,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_0,43,-0.0333225932950177,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_0,44,0.005237531093619759,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_0,45,0.001765512900936476,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_0,46,-0.016185503962608417,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_1,42,0.0235861475008773,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_1,43,0.03374018823427019,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_1,44,0.010508941949338326,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_1,45,0.017985107155617464,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_1,46,0.037205418369623454,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_2,42,0.03786425963116262,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_2,43,0.03378642841422272,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_2,44,0.034483222319432606,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_2,45,0.04402290007370479,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_2,46,0.03868514624100399,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_3,42,0.03105587281811956,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_3,43,0.02990338621327389,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_3,44,0.029997793317213164,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_3,45,0.0363142163404817,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_3,46,0.031196359728839412,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,42,0.026397698356842136,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,43,0.02821785795617313,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,44,0.0291461372093432,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,45,0.03167507736054629,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,46,0.030408883038202245,6035
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_0,42,0.005565476547739593,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_0,43,0.001313559797630992,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_0,44,-0.025704195065467995,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_0,45,-0.025666253498430488,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_0,46,-0.03469141034407645,30
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_1,42,0.022165696558082357,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_1,43,0.03425327060342472,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_1,44,0.014799687476025178,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_1,45,0.010070727534956758,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_1,46,0.02783111248401085,201
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_2,42,0.03788928396066196,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_2,43,0.03883090452010602,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_2,44,0.03354607963907791,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_2,45,0.04160172135431114,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_2,46,0.04449226378409466,908
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_3,42,0.02456788611982322,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_3,43,0.026166666110300506,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_3,44,0.02925520555869821,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_3,45,0.03107240609714236,4896
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_3,46,0.028301740670063056,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,42,0.036765290228225424,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,43,0.029644926888569574,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,44,0.02758748307828298,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,45,0.032791107503572975,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,46,0.028631542219650512,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_0,42,-0.030813121966090852,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_0,43,-0.0018296186934953125,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_0,44,-0.014120417254590399,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_0,45,-0.011291865820758069,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_0,46,-0.0028778129467214985,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_1,42,0.021583229861419376,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_1,43,0.017024551773435103,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_1,44,0.006229913860585628,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_1,45,0.013781998887330185,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_1,46,0.04102650259686472,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_2,42,0.045186639082966246,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_2,43,0.03656360082347011,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_2,44,0.032044509473442506,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_2,45,0.03970837152362389,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_2,46,0.03521601518972363,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_3,42,0.03624085430899602,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_3,43,0.029072781429565132,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_3,44,0.0278932691191201,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_3,45,0.03255876361088271,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_3,46,0.027094612514247066,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,42,-0.0008342969445942674,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,43,-0.00765696379284512,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,44,-0.00771716698657913,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,45,-0.009766222347347796,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,46,-0.007375774654861278,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_0,42,-0.029010869717900907,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_0,43,-0.0031265727203711024,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_0,44,0.011583777810877594,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_0,45,0.007676622770015264,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_0,46,0.03429590976286732,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_1,42,-0.008803502144238863,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_1,43,-0.021491054640866803,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_1,44,-0.012552904988369295,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_1,45,-0.009823542997462902,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_1,46,-0.0034175157082514574,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_2,42,0.0010281691979746144,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_2,43,-0.009670927192170553,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_2,44,-0.009298916957138796,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_2,45,-0.013799998891565345,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_2,46,-0.012602905937076811,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_3,42,-0.0006798875959677929,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_3,43,-0.006743275211377467,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_3,44,-0.007343559150038221,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_3,45,-0.009122655108928315,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_3,46,-0.00682420712556159,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,42,0.031331766461578155,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,43,0.026996983895871296,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,44,0.024573481921795343,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,45,0.0301312623958795,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,46,0.02627534824617925,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_0,42,0.0024913643279463717,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_0,43,-0.02403523514496234,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_0,44,-0.0016985249715826942,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_0,45,0.006031859020139926,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_0,46,-0.007427712614222313,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_1,42,0.03045780775019275,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_1,43,0.01821993318485004,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_1,44,0.0031855397829377366,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_1,45,0.009928160789200632,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_1,46,0.038235992471999034,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_2,42,0.03885338843946321,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_2,43,0.03153730488905419,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_2,44,0.02809348060284484,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_2,45,0.03670007784587492,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_2,46,0.03134520616614534,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_3,42,0.030149422713432277,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_3,43,0.0268279770131773,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_3,44,0.02495971104236699,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_3,45,0.029890110658873544,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_3,46,0.025050587491500544,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,42,0.026155209416860295,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,43,0.021871815369089637,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,44,0.02221567568934287,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,45,0.023875321530797827,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,46,0.023406436504459276,6035
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_0,42,-0.037610063025955265,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_0,43,-0.002094312011171488,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_0,44,-0.007608186887003703,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_0,45,-0.012273311088251578,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_0,46,0.000366961211280493,30
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_1,42,0.021087892646061125,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_1,43,0.015663101324529125,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_1,44,0.0036726542916957657,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_1,45,0.010638014691909059,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_1,46,0.02952908783162239,201
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_2,42,0.041792520850524664,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_2,43,0.03186795994795452,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_2,44,0.028537920145414286,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_2,45,0.03339089431205205,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_2,46,0.032576026111960484,908
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_3,42,0.023853904282556345,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_3,43,0.02041969855265891,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_3,44,0.021987175936913256,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_3,45,0.02287552936736018,4896
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_3,46,0.021595681598091727,4896
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,42,-0.0005288013566455275,6035
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,43,-0.0005780019937538566,6035
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,44,-0.0007384813653683766,6035
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,45,-0.0011104304200298537,6035
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,46,-7.850272706978766e-05,6035
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_0,42,-0.03557667073646044,30
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_0,43,-0.034960962799731495,30
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_0,44,0.011587115431694585,30
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_0,45,-0.008754984501239786,30
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_0,46,-0.056598733599810304,30
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_1,42,-0.002209047622715193,201
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_1,43,-0.006780689332824771,201
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_1,44,-0.004263261788859431,201
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_1,45,-0.019792771340870662,201
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_1,46,-0.019546675163885356,201
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_2,42,0.0002530651117040155,908
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_2,43,-0.001950171848998739,908
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_2,44,-0.003114374706846852,908
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_2,45,-0.008235778568830818,908
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_2,46,0.0028991981362516527,908
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_3,42,-0.00039006956995985215,4896
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_3,43,0.0001418017660286065,4896
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_3,44,-0.00022867251829479163,4896
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_3,45,0.0010248439399857861,4896
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_3,46,0.0005148300347942398,4896
+sampling,all,gaussian,,0.1,,,,,,,,uniform,uniform - legacy,gaussian,ndcg,difference,all,42,0.00030802459667768383,6035
+sampling,all,gaussian,,0.1,,,,,,,,uniform,uniform - legacy,gaussian,ndcg,difference,all,43,0.00018337919663130687,6035
+sampling,all,gaussian,,0.1,,,,,,,,uniform,uniform - legacy,gaussian,ndcg,difference,all,44,0.0003841366622402839,6035
+sampling,all,gaussian,,0.1,,,,,,,,uniform,uniform - legacy,gaussian,ndcg,difference,all,45,0.000961800192714514,6035
+sampling,all,gaussian,,0.1,,,,,,,,uniform,uniform - legacy,gaussian,ndcg,difference,all,46,0.0012680457457390527,6035
+sampling,all,unit,,0.1,,,,,,,,uniform,uniform - legacy,unit,ndcg,difference,all,42,-5.9297734141516525e-05,6035
+sampling,all,unit,,0.1,,,,,,,,uniform,uniform - legacy,unit,ndcg,difference,all,43,0.0019637312317952503,6035
+sampling,all,unit,,0.1,,,,,,,,uniform,uniform - legacy,unit,ndcg,difference,all,44,0.0005765095774965417,6035
+sampling,all,unit,,0.1,,,,,,,,uniform,uniform - legacy,unit,ndcg,difference,all,45,0.001303537035308202,6035
+sampling,all,unit,,0.1,,,,,,,,uniform,uniform - legacy,unit,ndcg,difference,all,46,-4.571995579982086e-05,6035

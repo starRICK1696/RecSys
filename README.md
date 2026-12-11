@@ -260,10 +260,12 @@ is undefined and omitted. Unit weights give AUROC=0.5 and AP=prevalence.
 Figures contain means and observed min/max over seeds, NOT 95% confidence
 intervals. `paired_deltas.csv` contains matched-seed differences versus unit
 weights. The pilot supports exploratory conclusions only. Five-seed full-data
-experiments and paired user-level/hierarchical bootstrap remain final-report work.
+experiments and paired bootstrap were deferred at this pilot stage; the extension
+below now provides them for its explicitly declared protocols.
 No transfer claim is made beyond this target-excluded linear decoder; EASE and
 SVD-AE are external performance baselines, not weight-transfer experiments.
-LightFM and Mult-VAE expansion are deferred; original Mult-VAE remains available
+For this historical pilot, LightFM and Mult-VAE were deferred; see the full-cohort
+extension below for the newer protocols. Original Mult-VAE also remains available
 through `main.py`.
 
 ### Report artifacts
@@ -297,7 +299,7 @@ expanded validation-only alpha tuning, and a different eligible cohort. Rerunnin
 `kt2_experiments` with current code also uses the corrected sampler, so it does
 not numerically reproduce the archived pilot's noise draws.
 
-Completed, saved evaluations:
+Archived completed evaluations (before the full-cohort extension below):
 
 | Location | Cohort | Seeds | Evaluations |
 | --- | --- | --- | --- |
@@ -306,8 +308,8 @@ Completed, saved evaluations:
 | `output/final/three_datasets/lastfm` | 240 users, 600 artists | 42–46 | 935 |
 | `output/final/full_ml1m_parts_v2/seed*` | 6,035 users, 3,533 movies | 42–46 | 270 total |
 
-The full MovieLens run covers robustness and weight-floor controls with EASE and
-SVD-AE. Other controls, LightFM and MultVAE were run on the subsets. The earlier
+This archived full MovieLens run covers robustness and weight-floor controls with
+EASE and SVD-AE. Its other controls, LightFM and MultVAE were subset runs. The earlier
 `full_ml1m_parts` directories are incomplete and must not be counted as results.
 Yelp2018 pools LightGCN's supplied train/test before a new split; it is not the
 raw Yelp ratings dataset. Last.fm binarizes positive listening counts. Only
@@ -349,7 +351,7 @@ separately tuned unit baseline. Test floor sweeps are diagnostics, not tuning.
 
 The old pilot's large gains must not be generalized to the new protocol: at 10%
 Noisy 1, mean Gaussian/unit NDCG is approximately 0.0713/0.0706 on the MovieLens
-subset, 0.0131/0.0156 on Yelp2018 and 0.0916/0.0912 on Last.fm. Consult the paired
+subset, 0.0131/0.0156 on the Yelp2018 subset and 0.0916/0.0912 on the Last.fm subset. Consult the paired
 intervals before claiming a repeatable advantage. Better added-event detection
 is separate from better ranking, and mixture membership does not identify real
 noise. The heavy-tail family changes mixture estimation; it does not by itself
@@ -365,6 +367,83 @@ sh scripts/run_final.sh /path/to/datasets /path/to/new-results subset
 ```
 
 Use `full` instead of `subset` only when intending the much more expensive
-three-dataset full suite. The final step of this script now generates the HTML
+three-dataset full suite. Full mode now checks all EASE catalogs before any
+training and rejects unsafe memory budgets. The final step generates the HTML
 report. The PDF group chart in `plot_kt2` selects robustness/10% Noisy 1 explicitly;
 it no longer mixes other noise levels or suites under that caption.
+
+### Full-cohort extension
+
+The [full-run protocol](output/final/full_run_protocol.md) records source checks,
+bounded validation grids, timing/RSS probes, skipped checks and exact commands.
+New artifacts live in `output/final/extension/`. Read
+[`coverage.csv`](output/final/report/coverage.csv) for audited completed protocols;
+`run_inventory.csv` separately lists interrupted and aborted runs, excluded from
+all summaries. Timing probes are not final test results.
+
+Completed on 12 December 2026: **1,520 new evaluations**, each protocol with
+all five seeds (42–46), source/split checks and saved per-user recall/NDCG.
+
+| Directory under `output/final/extension/` | Completed checks | Evaluations |
+| --- | --- | ---: |
+| `ml1m_controls` | hybrid/natural, stability, crossfit, sampling, bounded alpha expansion | 645 |
+| `ml1m_neural` | full-catalog robustness, LightFM and MultVAE | 60 |
+| `lastfm_robustness` | all five ResearchAE methods, SVD-AE, LightFM, MultVAE | 240 |
+| `lastfm_controls` | stability, crossfit, floor, sampling, bounded alpha expansion | 485 |
+| `yelp2018_focused` | full-catalog robustness, unit/Gaussian/SVD-AE | 90 |
+
+[`audit.json`](output/final/extension/audit.json) verifies all 1,520 evaluations
+and complete source reconstruction from disjoint train/validation/test splits.
+All five processes exited successfully; observed peak RSS was 0.81–1.58 GiB.
+Saved [timings](output/final/extension/timing/summary.json) distinguish 32–44
+minutes of CPU work per protocol from 2h05–2h18 elapsed wall time on this shared
+workstation. Timing forecasts are not substituted for measured elapsed times.
+
+Full eligible shapes are 6,035 × 3,533 (MovieLens), 1,883 × 17,632 (Last.fm), and
+31,668 × 38,048 (Yelp2018). None has user/item caps. Eligibility still requires
+three positives; Last.fm has 1,892 source users before that filter. MovieLens
+artificial-history controls use a separate ≥22-event population of 4,995 users
+with the full 3,533-item catalog; other controls use all 6,035 eligible users. Raw data was
+already present and verified through `fetch_data.py`; source URLs/checksums are
+saved in `extension/provenance/` and each run's manifest.
+
+Each protocol uses seeds 42–46, clean-validation-only selection and full-catalog
+ranking with per-user metrics. The bounded alpha control compares {.005,.05}
+against {.0001,.005,.05,.2}; it does not reproduce the archived seven-alpha grid.
+Separate protocol signatures are never pooled. Neural-only MovieLens pairs
+MultVAE with LightFM within that run, without borrowing a unit reference from
+another validation budget.
+
+At 10% Noisy 1, full Yelp Gaussian/unit NDCG@20 is 0.007868/0.007844;
+the paired difference is 0.000024 (95% interval −0.000058 to 0.000106).
+Full Last.fm gives 0.070331/0.070691, difference −0.000360 (−0.001097 to
+0.000324). Neither the raw paired differences nor the corresponding four-run
+noise contrasts establish a Gaussian advantage under these bounded protocols.
+In the separate full MovieLens neural protocol, LightFM/MultVAE means are
+0.125831/0.115758; MultVAE−LightFM is −0.010073 (−0.012877 to −0.007269).
+These are exploratory crossed user/seed intervals, without multiplicity
+correction; see each protocol's `paired_intervals.csv` for noise contrasts.
+
+EASE was blocked for full Yelp and Last.fm before allocation: one float64 matrix
+needs 10.786/2.316 GiB, and conservative full-fit planning estimates are
+65.72/14.90 GiB versus about 10 GiB available. Swap is not counted. Full Yelp
+MultVAE has only a one-epoch validation timing probe (65.55 seconds/epoch), not
+a completed five-seed experiment; its default final series is estimated at
+13–31 CPU hours. Full Yelp LightFM and the remaining ResearchAE controls are
+also deferred. Independent hybrid metadata is unavailable for Yelp/Last.fm.
+
+Reproduce the bounded extension sequentially in a fresh directory:
+
+```bash
+RECSYS_PYTHON=/path/to/venv/bin/python \
+  sh scripts/run_full_extension.sh /path/to/datasets /path/to/new-extension
+```
+
+For the unreduced suite including full Yelp EASE, use `scripts/run_final.sh ...
+full` on a machine with at least about 88 GiB available RAM (96–128 GiB physical
+RAM, one EASE worker). Cubic extrapolation from a measured 4.81-second MovieLens
+EASE fit gives about 100 minutes per Yelp fit; the default Yelp grid needs 60
+fits. Budget several days (roughly 5–8 with the same one-thread settings) for
+the unreduced suite and calibrate on the destination machine first. See the
+protocol document for commands that omit EASE and for all
+remaining limitations. This is a launch protocol, not a claim of completed work.

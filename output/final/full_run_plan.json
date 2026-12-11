@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-11",
+  "protocol_document": "full_run_protocol.md",
+  "deferred": [
+    {
+      "dataset": "Yelp2018",
+      "checks": "EASE, full catalog",
+      "status": "blocked: RAM",
+      "reason": "10.786 GiB per float64 matrix; conservative peak 65.72 GiB versus about 10 GiB available; rejected before allocation."
+    },
+    {
+      "dataset": "Last.fm",
+      "checks": "EASE, full catalog",
+      "status": "blocked: RAM",
+      "reason": "2.316 GiB per float64 matrix; conservative peak 14.90 GiB versus about 10 GiB available; rejected before allocation."
+    },
+    {
+      "dataset": "Yelp2018",
+      "checks": "MultVAE final five-seed series",
+      "status": "deferred: CPU time",
+      "reason": "One validation timing probe only (1 epoch, 65.55 s); default final series estimated 13–31 hours for MultVAE alone; not final results."
+    },
+    {
+      "dataset": "Yelp2018",
+      "checks": "LightFM; trim/Student/Cauchy; floor, sampling, alpha, stability, crossfit",
+      "status": "deferred: scope/time",
+      "reason": "Focused full-cohort protocol evaluates unit/Gaussian/SVD only; remaining controls require additional hours and are not claimed complete."
+    },
+    {
+      "dataset": "Yelp2018, Last.fm",
+      "checks": "Hybrid metadata / metadata-coupled natural suite",
+      "status": "unsupported data",
+      "reason": "No independent item metadata in these benchmark sources; user tags were not substituted."
+    },
+    {
+      "dataset": "All extension runs",
+      "checks": "5%/15% noise; exact older seven-alpha budget",
+      "status": "outside bounded protocol",
+      "reason": "New runs use 0/10/20% noise and explicit smaller validation grids. Archived subset and full protocols remain separate."
+    }
+  ],
+  "timing_extrapolation": {
+    "ease_ml1m_measured_fit_seconds": 4.808425011004147,
+    "assumption": "O(items**3), one BLAS thread; large-catalog timings are not measured",
+    "ease_yelp_per_fit_seconds": 6005.752544735415,
+    "ease_lastfm_per_fit_seconds": 597.6909317093513,
+    "default_ease_fits_per_dataset": 60,
+    "unreduced_suite_planning_days": "5–8; calibrate on destination machine"
+  },
+  "completed_date": "2026-12-12",
+  "completed_evaluations": 1520,
+  "completed_protocols": [
+    "ml1m_controls",
+    "ml1m_neural",
+    "lastfm_robustness",
+    "lastfm_controls",
+    "yelp2018_focused"
+  ]
+}

@@ -69,7 +69,8 @@ def load_runs(root):
         if manifest.get('schema') != 3:
             continue
         entry = {'directory': str(path.parent.resolve()), 'status': manifest.get('status'),
-                 'runs': manifest.get('completed_runs', 0), 'included': False}
+                 'runs': manifest.get('completed_runs', 0), 'included': False,
+                 'reason': manifest.get('stop_reason', '')}
         inventory.append(entry)
         if manifest.get('status') != 'complete':
             continue
@@ -244,6 +245,16 @@ def paired_contrasts(rows, samples=2000):
             if row['noise_type'] == 'noisy_0' and float(row['noise']) == 0:
                 continue
             reference = changed(model='unit')
+            if reference not in cells and model == 'MultVAE':
+                # The separately declared neural-only protocol has its own
+                # paired baseline comparison; never borrow unit from a run
+                # with a different tuning budget or suite selection.
+                reference = changed(model='LightFM')
+                compare(current, reference, 'MultVAE - LightFM')
+                if float(row['noise']) > 0:
+                    compare(current, reference, 'noise change: MultVAE - LightFM',
+                            clean_keys=(changed(noise='0.0'), changed(model='LightFM', noise='0.0')))
+                continue
             compare(current, reference, f'{model} - unit', groups=('all', 'low_popularity'))
             if float(row['noise']) > 0:
                 compare(current, reference, f'noise change: {model} - unit',
@@ -320,8 +331,13 @@ def figures(destination, summary, changes, counts):
     paths = []
     def save(fig, name):
         fig.tight_layout()
-        fig.savefig(destination / f'{name}.png', dpi=150)
-        fig.savefig(destination / f'{name}.pdf')
+        png, pdf = destination / f'{name}.png', destination / f'{name}.pdf'
+        previous = png.read_bytes() if png.exists() else None
+        fig.savefig(png, dpi=150)
+        # Preserve audited PDFs when only a new protocol was added elsewhere;
+        # Matplotlib otherwise changes their creation timestamps on every build.
+        if not pdf.exists() or previous != png.read_bytes():
+            fig.savefig(pdf)
         plt.close(fig)
         paths.append(f'{name}.png')
     floors = [r for r in summary if r['suite'] == 'floor' and r['model'] == 'gaussian']
@@ -342,8 +358,12 @@ def figures(destination, summary, changes, counts):
         save(fig, 'weight_floor')
     if changes:
         fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+        present = {row['model'] for row in changes}
+        models = [model for model in ('unit', 'gaussian', 'student', 'cauchy') if model in present]
+        if not models:
+            models = sorted(present)
         for ax, noise_type in zip(axes, ('noisy_1', 'noisy_0')):
-            for model in ('unit', 'gaussian', 'student', 'cauchy'):
+            for model in models:
                 series = [r for r in changes if r['model'] == model and r['noise_type'] == noise_type and float(r['noise']) == .1]
                 if series:
                     series.sort(key=lambda r: int(r['seed']))
@@ -375,7 +395,31 @@ def build_report(root, output=None, samples=2000):
     output = output or root / 'report'
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / 'run_inventory.csv', inventory)
-    sections = []
+    coverage = []
+    for name, cohort in sorted(cohorts.items()):
+        manifest = cohort['manifest']
+        coverage.append(dict(protocol=name, dataset=manifest['dataset'],
+            scope='SUBSET' if manifest['subset'] else 'FULL ELIGIBLE COHORT',
+            source_shape=' × '.join(map(str, manifest['shape'])), seeds=','.join(map(str, sorted(cohort['seeds']))),
+            populations=', '.join(sorted({r['population'] for r in cohort['rows']})),
+            evaluated_users=f"{min(int(r['users']) for r in cohort['rows'])}–{max(int(r['users']) for r in cohort['rows'])}",
+            suites=', '.join(sorted({r['suite'] for r in cohort['rows']})),
+            models=', '.join(sorted({r['model'] for r in cohort['rows']})), evaluations=len(cohort['rows'])))
+    write_csv(output / 'coverage.csv', coverage)
+    sections = ['<h2>Завершённые проверки по отдельным протоколам</h2>' + table(coverage,
+                ['protocol', 'dataset', 'scope', 'source_shape', 'populations', 'evaluated_users', 'seeds', 'suites', 'models', 'evaluations'])]
+    excluded = [r for r in inventory if not r['included']]
+    if excluded:
+        sections.append('<h3>Незавершённые прогоны — исключены из анализа</h3>' +
+                        table(excluded, ['directory', 'status', 'runs', 'reason']))
+    plan_path = root / 'full_run_plan.json'
+    if plan_path.exists():
+        plan = json.loads(plan_path.read_text(encoding='utf-8'))
+        sections.append('<h2>Ограничения полных прогонов</h2>' +
+                        table(plan['deferred'], ['dataset', 'checks', 'status', 'reason']) +
+                        '<p>Память, замеры validation и точные команды: '
+                        '<a href="../full_run_protocol.md">full_run_protocol.md</a>. '
+                        'Оценки времени и памяти не являются выполненными экспериментами.</p>')
     for name, cohort in sorted(cohorts.items()):
         print(f'Analyzing {name}: {len(cohort["rows"])} runs, {len(cohort["seeds"])} seeds', flush=True)
         dest = output / name
@@ -389,6 +433,16 @@ def build_report(root, output=None, samples=2000):
                           (row['suite'] == 'alpha' or (row['suite'] == 'robustness' and
                            row['noise_type'] == 'noisy_1')) and row.get('alpha')]
         write_csv(dest / 'selected_hyperparameters.csv', configurations)
+        baseline_trials = defaultdict(list)
+        for directory in cohort['directories']:
+            for trial in read_csv(directory / 'tuning.csv'):
+                if trial.get('variant') in ('EASE', 'SVD_AE', 'MultVAE', 'LightFM'):
+                    baseline_trials[(trial['seed'], trial['variant'])].append(trial)
+        write_csv(dest / 'selected_baselines.csv', [
+            {'seed': seed, 'model': model, 'config': best['config'],
+             'validation_ndcg': best['ndcg'], 'selection': 'first clean-validation maximum'}
+            for (seed, model), trials in sorted(baseline_trials.items())
+            for best in [max(trials, key=lambda trial: float(trial['ndcg']))]])
         groups = [row for directory in cohort['directories'] for row in read_csv(directory / 'groups.csv')]
         group_summary = summarize(groups, CONDITION + ('axis', 'group'), ('ndcg', 'recall', 'users'))
         write_csv(dest / 'group_summary.csv', group_summary)
@@ -406,6 +460,17 @@ def build_report(root, output=None, samples=2000):
         caption = f'{manifest["dataset"]}: {manifest["shape"][0]} пользователей, {manifest["shape"][1]} объектов; {len(cohort["seeds"])} seed; {len(rows)} запусков'
         sections.append(f'<h2>{html.escape(caption)}</h2><p>{"Подвыборка; каталог ограничен популярностью до разбиения." if manifest["subset"] else "Полная допустимая когорта; без ограничения каталога по популярности."}</p>')
         sections.append('<p>Источники: ' + ', '.join(html.escape(str(d)) for d in cohort['directories']) + '</p>')
+        populations = [{'population': population,
+                        'evaluated_users': ', '.join(map(str, sorted({int(r['users']) for r in rows if r['population'] == population})))}
+                       for population in sorted({r['population'] for r in rows})]
+        sections.append('<p>Размер выше относится к исходной допустимой когорте этого протокола. '
+                        'Искусственно короткие истории (eligible22) используют только пользователей '
+                        'с ≥22 исходными событиями; это отдельная population.</p>' +
+                        table(populations, ['population', 'evaluated_users']))
+        protocol_args = {k: v for k, v in manifest['args'].items()
+                         if k not in ('data', 'output', 'seeds', 'max_users', 'max_items')}
+        sections.append('<details><summary>Параметры этого протокола</summary><pre>' +
+                        html.escape(json.dumps(protocol_args, ensure_ascii=False, indent=2)) + '</pre></details>')
         files = sorted(dest.glob('*.csv'))
         sections.append('<p>' + ' · '.join(f'<a href="{name}/{p.name}">{p.name}</a>' for p in files) + '</p>')
         robust = [r for r in summary if r['suite'] == 'robustness' and r['noise_type'] == 'noisy_1' and float(r['noise']) in (0., .1, .2)]
@@ -425,6 +490,12 @@ def build_report(root, output=None, samples=2000):
         sections.append('<h3>Ранжирование и внешние ориентиры</h3>' + table(robust, ['model', 'noise', 'n_seeds', 'ndcg_mean', 'recall_mean', 'train_seconds_mean', 'inference_seconds_mean']))
         primary = [r for r in contrasts if r['suite'] == 'robustness' and r['model'] in ('gaussian', 'student', 'cauchy') and r['noise_type'] == 'noisy_1' and r['noise'] == '0.1' and r['group'] == 'all']
         sections.append('<h3>Парные эффекты и устойчивость относительно чистого запуска</h3>' + table(primary, ['comparison', 'contrast', 'delta', 'ci_low', 'ci_high', 'n_seeds']))
+        external = [r for r in contrasts if r['suite'] == 'robustness' and
+                    r['model'] in ('EASE', 'SVD_AE', 'MultVAE', 'LightFM') and
+                    r['noise_type'] == 'noisy_1' and r['group'] == 'all']
+        if external:
+            sections.append('<h3>Парные сравнения внешних моделей в этом протоколе</h3>' +
+                            table(external, ['comparison', 'noise', 'contrast', 'delta', 'ci_low', 'ci_high', 'n_seeds']))
         detection = [r for r in robust if r['noise'] == '0.1' and r['model'] in ('unit', 'trim', 'gaussian', 'student', 'cauchy')]
         sections.append('<h3>Детекция: 1 − w, конечная ошибка e, ошибка при назначении весов</h3>' + table(detection, ['model', 'auroc_mean', 'ap_mean', 'error_auroc_mean', 'error_ap_mean', 'weighting_error_auroc_mean', 'weighting_error_ap_mean', 'prevalence_mean']))
         sections.append('<p>AUROC/AP относятся только к искусственным добавлениям. Разные ошибки сохранены отдельно, поскольку последнее обновление декодера меняет e после назначения w.</p>')
@@ -464,7 +535,7 @@ wᵤᵢ = max(w_min, Pr(cᵤᵢ = signal | xᵤᵢ)); ρ — число доба
 а не выбор оптимального порога по test. Floor=1 использует параметры Gaussian,
 поэтому не обязан совпадать с отдельно настроенным unit.</p>
 <p>Natural-группы обучены в общей когорте; это не новые пользователи.
-Широкий каталог MovieLens проверен только в сохранённых suites robustness/floor.
+Покрытие полных когорт указано отдельно для каждого сохранённого протокола ниже.
 Ни min–max, ни SD не названы доверительным интервалом. Перенос весов на другие
 архитектуры и временная генерализация не проверены. Исторический pilot_v2 использовал
 старый генератор шума и другую сетку α: его нельзя объединять с новыми результатами.</p>'''

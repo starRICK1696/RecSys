@@ -19,6 +19,7 @@ import scipy.sparse as sp
 from .benchmark_data import DATASETS, load_benchmark, matrix_hash
 from .data import InteractionDataset, inject_noise, split_interactions
 from .engine import evaluate
+from .experiment_resources import memory_plan, check_ease
 from .kt2_experiments import detection, shorten, terciles, write_csv
 from .kt2_models import GenreCosine, LightFMBaseline, ResearchAE
 from .models import EASE, MultVAE, SVD_AE
@@ -33,6 +34,9 @@ class Experiment:
         self.args = args
         self.matrix, self.features, mapping = load_benchmark(
             args.data, args.dataset, args.max_users, args.max_items, args.min_events)
+        resources = memory_plan(self.matrix.shape, self.matrix.nnz, args.rank)
+        if 'EASE' in args.baselines and 'robustness' in args.suites:
+            check_ease(resources)
         self.raw_users = np.asarray(mapping["raw_user_ids"])
         if any(s in args.suites for s in ["hybrid", "natural"]) and self.features is None:
             print("No independent item metadata: hybrid/natural suites will be skipped.", flush=True)
@@ -63,6 +67,7 @@ class Experiment:
             "versions": {"python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__},
             "skipped_suites": [s for s in ["hybrid", "natural"] if s in args.suites and self.features is None],
             "completed_runs": 0, "status": "running", **mapping,
+            "resources": resources,
         }
         for package in ["torch", "lightfm"]:
             try:
@@ -262,16 +267,16 @@ class Experiment:
                 name: matrix_hash(getattr(ds, name)) for name in ["train", "validation", "test"]}
             self.save_manifest()
             selected, original = {}, {}
-            needs_weights = any(s in args.suites for s in ["robustness", "stability", "crossfit", "floor", "sampling", "alpha"])
+            needs_weights = not args.baseline_only and any(s in args.suites for s in ["robustness", "stability", "crossfit", "floor", "sampling", "alpha"])
             if needs_weights:
-                for method in METHODS:
+                for method in args.methods:
                     selected[method], original[method] = self.tune(method, ds, seed)
             if "robustness" in args.suites:
                 baselines = self.baseline_configs(ds, seed)
                 for noise_type in ["noisy_1", "noisy_0"]:
                     for level in args.noise_levels:
                         noisy = self.noise(ds, seed, level, noise_type)
-                        for method in METHODS:
+                        for method in ([] if args.baseline_only else args.methods):
                             self.record(ResearchAE(**selected[method]), noisy, ds,
                                 dict(suite="robustness", model=method, seed=seed, noise_type=noise_type, noise=level))
                         for name, (build, config) in baselines.items():
@@ -351,12 +356,21 @@ def parser():
     p.add_argument("--baseline-ranks", type=int, nargs="+", default=[16, 32, 64])
     p.add_argument("--neural-epochs", type=int, nargs="+", default=[10, 30])
     p.add_argument("--baselines", nargs="*", choices=["EASE", "SVD_AE", "MultVAE", "LightFM"], default=["EASE", "SVD_AE", "MultVAE"])
+    p.add_argument('--baseline-only', action='store_true', help='Only external baselines; requires --suites robustness')
+    p.add_argument('--methods', nargs='+', choices=METHODS, default=METHODS,
+                   help='ResearchAE methods; a reduced list is supported only for robustness')
     p.add_argument("--stability-iterations", type=int, nargs="+", default=[0, 1, 2, 5, 10])
     p.add_argument("--suites", nargs="+", choices=SUITES, default=SUITES)
     return p
 
 
 def run(args):
+    if args.baseline_only and (args.suites != ['robustness'] or not args.baselines):
+        raise ValueError('baseline-only requires --suites robustness and nonempty --baselines')
+    if len(args.methods) != len(set(args.methods)):
+        raise ValueError('duplicate methods')
+    if args.methods != METHODS and args.suites != ['robustness']:
+        raise ValueError('reduced methods require --suites robustness')
     if len(args.seeds) != len(set(args.seeds)):
         raise ValueError("duplicate seeds")
     if args.outer < 0 or args.rank < 1 or any(not 0 < a < 1 for a in args.zero_weights):

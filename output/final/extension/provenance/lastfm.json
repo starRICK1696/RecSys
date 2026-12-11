@@ -1,0 +1,14 @@
+{
+  "lastfm": [
+    {
+      "file": "user_artists.dat",
+      "sha256": "001400dc3c7d2667fca6e4ea6dc6acc31a9dd28ad5cd0f74cea988c019934d3b",
+      "source": "https://files.grouplens.org/datasets/hetrec2011/hetrec2011-lastfm-2k.zip"
+    },
+    {
+      "file": "README.source",
+      "sha256": "6fe5d1e6f67b025fc50cd70883dd1a1ff16c5ff37b5b7abfb33644b83468b209",
+      "source": "https://files.grouplens.org/datasets/hetrec2011/hetrec2011-lastfm-2k.zip"
+    }
+  ]
+}

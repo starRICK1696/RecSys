@@ -1,0 +1,19 @@
+{
+  "ml1m": [
+    {
+      "file": "ratings.dat",
+      "sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "source": "https://files.grouplens.org/datasets/movielens/ml-1m.zip"
+    },
+    {
+      "file": "movies.dat",
+      "sha256": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9",
+      "source": "https://files.grouplens.org/datasets/movielens/ml-1m.zip"
+    },
+    {
+      "file": "README.source",
+      "sha256": "2d5ddce86ccbd247207456165827b4b9ddf27282bca93807d4c763e28414f133",
+      "source": "https://files.grouplens.org/datasets/movielens/ml-1m.zip"
+    }
+  ]
+}

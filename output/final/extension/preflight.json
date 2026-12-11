@@ -1,0 +1,77 @@
+{
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "cpu": "AMD Ryzen AI 9 365; 20 logical CPUs",
+  "cuda": false,
+  "records": {
+    "ml1m": {
+      "shape": [
+        6035,
+        3533
+      ],
+      "nnz": 575276,
+      "ease_one_float64_gib": 0.09299881011247635,
+      "ease_peak_estimate_gib": 1.557992860674858,
+      "research_peak_estimate_gib": 2.2914575338363647,
+      "ranking_batch_512_float32_gib": 0.0067386627197265625,
+      "available_gib": 8.72146224975586,
+      "threads": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1"
+      },
+      "estimates_are_not_measured_peaks": true,
+      "ease_preflight": "allowed",
+      "source_files": {
+        "ratings.dat": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "movies.dat": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9"
+      },
+      "matrix_sha256": "6c99affbb432d6a3b26ea5a0a1b534aa1f5d2a0e3207e29e4a8cd7fc0c92b6f7"
+    },
+    "lastfm": {
+      "shape": [
+        1883,
+        17632
+      ],
+      "nnz": 92824,
+      "ease_one_float64_gib": 2.3162918090820312,
+      "ease_peak_estimate_gib": 14.897750854492188,
+      "research_peak_estimate_gib": 2.0470283031463623,
+      "ranking_batch_512_float32_gib": 0.03363037109375,
+      "available_gib": 8.81033706665039,
+      "threads": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1"
+      },
+      "estimates_are_not_measured_peaks": true,
+      "ease_preflight": "blocked",
+      "reason": "EASE preflight: estimated 14.90 GiB exceeds safe budget 6.61 GiB (75% of available RAM). Omit EASE or use a machine with more available RAM; swap is excluded.",
+      "source_files": {
+        "user_artists.dat": "001400dc3c7d2667fca6e4ea6dc6acc31a9dd28ad5cd0f74cea988c019934d3b"
+      },
+      "matrix_sha256": "b810728994e9c148632b424c72db901024377ed5376d2115068c34468fdeb2f1"
+    },
+    "yelp2018": {
+      "shape": [
+        31668,
+        38048
+      ],
+      "nnz": 1561406,
+      "ease_one_float64_gib": 10.785835266113281,
+      "ease_peak_estimate_gib": 65.71501159667969,
+      "research_peak_estimate_gib": 2.7910699248313904,
+      "ranking_batch_512_float32_gib": 0.07257080078125,
+      "available_gib": 8.700180053710938,
+      "threads": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1"
+      },
+      "estimates_are_not_measured_peaks": true,
+      "ease_preflight": "blocked",
+      "reason": "EASE preflight: estimated 65.72 GiB exceeds safe budget 6.53 GiB (75% of available RAM). Omit EASE or use a machine with more available RAM; swap is excluded.",
+      "source_files": {
+        "train.txt": "1e9568725a9e833d0ac3bae01c94cd95367f73b3bb6104fd26b5f65ea5054093",
+        "test.txt": "9cd9b37926cd1447a06625ffa7914527573fb097c10cb0bbdb1d1b8ded3742fe"
+      },
+      "matrix_sha256": "ac5d0f0e71a477620b34b8c5b8f3a1e00958a14d62fc8571e9be37b103730bd2"
+    }
+  }
+}

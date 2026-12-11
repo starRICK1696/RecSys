@@ -22,6 +22,21 @@ case "$PROFILE" in
     *) printf 'Profile must be subset or full\n' >&2; exit 2 ;;
 esac
 "$RECSYS_PYTHON" -m RecSys.fetch_data --root "$DATA_ROOT"
+if [ "$PROFILE" = full ]; then
+    # Check every catalog before spending time training MovieLens. EASE is
+    # explicitly requested below and must never fail by exhausting host RAM.
+    "$RECSYS_PYTHON" - "$DATA_ROOT" <<'PY'
+import sys
+from pathlib import Path
+from RecSys.benchmark_data import load_benchmark
+from RecSys.experiment_resources import memory_plan, check_ease
+for dataset in ['ml1m', 'yelp2018', 'lastfm']:
+    matrix, _, _ = load_benchmark(Path(sys.argv[1]) / dataset, dataset)
+    plan = memory_plan(matrix.shape, matrix.nnz)
+    print(dataset, plan, flush=True)
+    check_ease(plan)
+PY
+fi
 for DATASET in ml1m yelp2018 lastfm; do
     "$RECSYS_PYTHON" -m RecSys.final_experiments \
         --dataset "$DATASET" --data "$DATA_ROOT/$DATASET" \

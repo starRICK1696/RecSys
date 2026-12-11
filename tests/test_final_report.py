@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from RecSys.final_report import build_report, load_runs, paired_contrasts
+from RecSys.final_report import build_report, load_runs, paired_contrasts, figures
 from RecSys.paired_statistics import align_user_metrics, paired_bootstrap
 from RecSys.plot_kt2 import robustness_groups
 
@@ -65,6 +65,35 @@ def test_noise_effect_is_four_run_contrast_not_raw_advantage():
     ordinary=next(r for r in contrasts if r['noise']=='0.1' and r['contrast']=='difference' and r['group']=='all')
     assert ordinary['delta']==pytest.approx(.2)
     assert len([r for r in deltas if r['contrast']=='difference_in_differences'])==2
+
+
+def test_neural_only_protocol_pairs_models_without_borrowing_unit():
+    rows = [row(model, seed, noise, [value-noise]*4)
+            for seed in (42,43) for noise in (0., .1)
+            for model,value in [('MultVAE', .3), ('LightFM', .1)]]
+    contrasts, _ = paired_contrasts(rows, samples=20)
+    assert contrasts and all(r['reference'] == 'LightFM' for r in contrasts)
+    ordinary = [r for r in contrasts if r['contrast'] == 'difference']
+    assert all(r['delta'] == pytest.approx(.2) for r in ordinary)
+    sensitivity = [r for r in contrasts if r['contrast'] == 'difference_in_differences']
+    assert sensitivity and all(abs(r['delta']) < 1e-12 for r in sensitivity)
+
+
+def test_neural_only_noise_chart_contains_model_curves(tmp_path, monkeypatch):
+    import matplotlib
+    matplotlib.use('Agg')
+    from matplotlib.axes import Axes
+    plotted = []
+    original = Axes.plot
+    def capture(self, *args, **kwargs):
+        plotted.append(kwargs.get('label'))
+        return original(self, *args, **kwargs)
+    monkeypatch.setattr(Axes, 'plot', capture)
+    changes = [dict(model=model, noise_type=kind, noise=.1, seed=42, change_ndcg=-.01)
+               for model in ('MultVAE', 'LightFM') for kind in ('noisy_1', 'noisy_0')]
+    paths = figures(tmp_path, [], changes, [])
+    assert 'noise_change.png' in paths
+    assert plotted.count('MultVAE') == plotted.count('LightFM') == 2
 
 
 def test_report_audits_shards_and_excludes_incomplete(tmp_path):

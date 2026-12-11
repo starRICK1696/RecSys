@@ -1,0 +1,23 @@
+	Command being timed: "/home/mihail/DZ/python/.venv/bin/python -m RecSys.final_experiments --dataset ml1m --data datasets/ml1m --output output/final/extension/ml1m_controls --seeds 42 43 44 45 46 --suites hybrid natural stability crossfit sampling alpha --baselines LightFM --lambdas 1 10 --zero-weights .0001 .005 .05 .2"
+	User time (seconds): 2559.54
+	System time (seconds): 92.31
+	Percent of CPU this job got: 32%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:17:43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1173308
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 14637768
+	Voluntary context switches: 1680
+	Involuntary context switches: 36737
+	Swaps: 0
+	File system inputs: 58560
+	File system outputs: 612936
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

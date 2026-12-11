@@ -1,0 +1,7 @@
+ml1m {'shape': [6035, 3533], 'nnz': 575276, 'ease_one_float64_gib': 0.09299881011247635, 'ease_peak_estimate_gib': 1.557992860674858, 'research_peak_estimate_gib': 2.2914575338363647, 'ranking_batch_512_float32_gib': 0.0067386627197265625, 'available_gib': 7.815334320068359, 'threads': {'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1'}, 'estimates_are_not_measured_peaks': True}
+yelp2018 {'shape': [31668, 38048], 'nnz': 1561406, 'ease_one_float64_gib': 10.785835266113281, 'ease_peak_estimate_gib': 65.71501159667969, 'research_peak_estimate_gib': 2.7910699248313904, 'ranking_batch_512_float32_gib': 0.07257080078125, 'available_gib': 8.134628295898438, 'threads': {'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1'}, 'estimates_are_not_measured_peaks': True}
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/home/mihail/DZ/python/RecSys/experiment_resources.py", line 42, in check_ease
+    raise MemoryError(f"EASE preflight: estimated {plan['ease_peak_estimate_gib']:.2f} GiB "
+MemoryError: EASE preflight: estimated 65.72 GiB exceeds safe budget 6.10 GiB (75% of available RAM). Omit EASE or use a machine with more available RAM; swap is excluded.

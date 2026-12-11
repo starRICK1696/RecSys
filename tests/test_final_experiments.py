@@ -8,6 +8,7 @@ from RecSys.benchmark_data import load_benchmark
 from RecSys.data import _sample_unobserved
 from RecSys.final_experiments import parser, run
 from RecSys.kt2_models import ResearchAE
+from RecSys.experiment_resources import check_ease, memory_plan
 
 
 def test_uniform_complement_mapping_is_bijective():
@@ -76,3 +77,49 @@ def test_final_runner_smoke_all_suites(tmp_path):
             assert np.isclose(u['ndcg'].mean(),r['ndcg'])
     with pytest.raises(FileExistsError):
         run(args)
+
+
+def test_ease_preflight_rejects_full_yelp_without_allocating(monkeypatch):
+    monkeypatch.setattr('RecSys.experiment_resources.available_memory', lambda: 10 * 1024**3)
+    plan = memory_plan((31668, 38048), 1561406)
+    assert plan['ease_one_float64_gib'] == pytest.approx(10.7858, abs=.001)
+    with pytest.raises(MemoryError, match='EASE preflight'):
+        check_ease(plan)
+    check_ease(memory_plan((6035, 3533), 575276))
+
+
+def test_baseline_only_does_not_fit_research_models(tmp_path, monkeypatch):
+    source = tmp_path / 'data'; source.mkdir()
+    (source / 'train.txt').write_text('0 0 1\n1 1 2\n')
+    (source / 'test.txt').write_text('0 2\n1 0\n')
+    args = parser().parse_args(['--dataset', 'yelp2018', '--data', str(source),
+        '--output', str(tmp_path / 'out'), '--suites', 'robustness',
+        '--baseline-only', '--baselines', 'SVD_AE', '--baseline-ranks', '1',
+        '--noise-levels', '0', '--seeds', '42', '43'])
+    def forbidden(*args, **kwargs):
+        raise AssertionError('baseline-only must not train ResearchAE')
+    monkeypatch.setattr(ResearchAE, 'fit', forbidden)
+    rows = run(args)
+    assert len(rows) == 4 and {r['model'] for r in rows} == {'SVD_AE'}
+    args.suites = ['floor']
+    with pytest.raises(ValueError, match='baseline-only'):
+        run(args)
+
+
+def test_full_extension_audit_detects_saved_split_corruption(tmp_path, monkeypatch):
+    from RecSys.scripts import audit_full_extension
+    source = tmp_path / 'datasets' / 'yelp2018'; source.mkdir(parents=True)
+    (source / 'train.txt').write_text('0 0 1\n1 1 2\n')
+    (source / 'test.txt').write_text('0 2\n1 0\n')
+    root = tmp_path / 'results'
+    args = parser().parse_args(['--dataset', 'yelp2018', '--data', str(source),
+        '--output', str(root / 'small'), '--suites', 'robustness',
+        '--baseline-only', '--baselines', 'SVD_AE', '--baseline-ranks', '1',
+        '--noise-levels', '0'])
+    run(args)
+    monkeypatch.setattr(audit_full_extension, 'EXPECTED', {'small': 10})
+    result = audit_full_extension.audit(root, tmp_path / 'datasets')
+    assert result['status'] == 'passed' and result['evaluations'] == 10
+    sp.save_npz(root / 'small' / 'split_42' / 'train.npz', sp.csr_matrix((2, 3)))
+    with pytest.raises(ValueError, match='checksum/shape mismatch'):
+        audit_full_extension.audit(root, tmp_path / 'datasets')
