@@ -39,6 +39,39 @@ wall times are observations on a shared workstation, not isolated speed claims.
 
 ## Memory gate and measured validation probes
 
+### Linux `/proc` dependency
+
+`/proc` is the Linux kernel's virtual filesystem on the machine running the
+experiment. It is outside this repository, is not listed in `.gitignore`, and
+must not be copied into a checkout. `experiment_resources.available_memory()`
+reads `MemAvailable` from `/proc/meminfo` and converts KiB to bytes. It reads
+`/proc/self/cgroup` to locate the process's cgroup, then checks readable cgroup v2
+`memory.max`/`memory.current` pairs under `/sys/fs/cgroup`, including ancestors.
+The available budget is the minimum of host `MemAvailable` and each finite
+cgroup limit minus current usage (clamped to zero). Swap is never included.
+
+To repeat training, use Linux with those `/proc` files readable; in a container,
+also expose its cgroup v2 hierarchy and limits. The current implementation has
+no fallback for missing `/proc` files. A basic check before launching is:
+
+```bash
+export PYTHONPATH="$(dirname "$PWD")${PYTHONPATH:+:$PYTHONPATH}"
+"${RECSYS_PYTHON:-python3}" -c 'from RecSys.experiment_resources import available_memory, GIB; print(available_memory() / GIB, "GiB available (host/cgroup minimum)")'
+```
+
+Every `final_experiments` run records this resource snapshot in its
+`manifest.json` under `resources`; the archived gate checks are also in
+`extension/preflight.json`. `check_ease()` rejects an estimated peak above 75%
+of this available budget before allocating EASE matrices. Free memory and
+cgroup limits vary across machines and concurrent workloads, so admission may
+differ when rerunning the same command. These readings control resource
+admission; they do not select seeds, splits, noise or hyperparameters. Peak RSS
+is measured separately with `resource.getrusage` in `scripts/profile_full.py`
+and `/usr/bin/time` for complete processes. Building `final_report` from saved
+artifacts does not read `/proc`.
+
+### Archived checks
+
 `extension/preflight.json` contains the checked shapes/hashes and actual EASE
 preflight rejections. `extension/profile.jsonl` contains individual fit time,
 validation ranking time and Linux peak RSS for fresh processes. No test score

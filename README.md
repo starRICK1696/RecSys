@@ -376,6 +376,10 @@ it no longer mixes other noise levels or suites under that caption.
 
 The [full-run protocol](output/final/full_run_protocol.md) records source checks,
 bounded validation grids, timing/RSS probes, skipped checks and exact commands.
+Its [Linux `/proc` dependency section](output/final/full_run_protocol.md#linux-proc-dependency)
+explains the host/cgroup memory checks needed for rerunning training. `/proc`
+is provided by Linux outside the repository, not ignored project data; resource
+snapshots are saved in each run's manifest. Report generation needs no `/proc`.
 New artifacts live in `output/final/extension/`. Read
 [`coverage.csv`](output/final/report/coverage.csv) for audited completed protocols;
 `run_inventory.csv` separately lists interrupted and aborted runs, excluded from
