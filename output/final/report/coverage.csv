@@ -1,4 +1,5 @@
 protocol,dataset,scope,source_shape,seeds,populations,evaluated_users,suites,models,evaluations
+amazon_beauty-subset-2ad73d6f,Amazon Beauty (5-core),SUBSET,240 × 600,"42,43,44,45,46",all,240–240,robustness,"SVD_AE, gaussian, unit",90
 lastfm-full-82e2bd3b,Last.fm HetRec-2011,FULL ELIGIBLE COHORT,1883 × 17632,"42,43,44,45,46",all,1883–1883,"alpha, crossfit, floor, sampling, stability","cauchy, gaussian, student, trim, unit",485
 lastfm-full-f66069fb,Last.fm HetRec-2011,FULL ELIGIBLE COHORT,1883 × 17632,"42,43,44,45,46",all,1883–1883,robustness,"LightFM, MultVAE, SVD_AE, cauchy, gaussian, student, trim, unit",240
 lastfm-subset-8a8d808a,Last.fm HetRec-2011,SUBSET,240 × 600,"42,43,44,45,46",all,240–240,"alpha, crossfit, floor, robustness, sampling, stability","EASE, LightFM, MultVAE, SVD_AE, cauchy, gaussian, student, trim, unit",935
@@ -6,5 +7,3 @@ ml1m-full-000e6ba0,MovieLens-1M,FULL ELIGIBLE COHORT,6035 × 3533,"42,43,44,45,4
 ml1m-full-f675f6d5,MovieLens-1M,FULL ELIGIBLE COHORT,6035 × 3533,"42,43,44,45,46","all, eligible22",4995–6035,"alpha, crossfit, hybrid, natural, sampling, stability","CF matched dimension, CF matched dimension unit, CF unit, CF weights, Genre cosine, Hybrid unit, Hybrid weights, LightFM CF, LightFM genres, Shuffled genres, Shuffled genres unit, cauchy, gaussian, student, trim, unit",645
 ml1m-full-fd1bb216,MovieLens-1M,FULL ELIGIBLE COHORT,6035 × 3533,"42,43,44,45,46",all,6035–6035,"floor, robustness","EASE, SVD_AE, cauchy, gaussian, student, trim, unit",270
 ml1m-subset-beb10884,MovieLens-1M,SUBSET,240 × 600,"42,43,44,45,46","all, eligible22",180–240,"alpha, crossfit, floor, hybrid, natural, robustness, sampling, stability","CF matched dimension, CF matched dimension unit, CF unit, CF weights, EASE, Genre cosine, Hybrid unit, Hybrid weights, LightFM, LightFM CF, LightFM genres, MultVAE, SVD_AE, Shuffled genres, Shuffled genres unit, cauchy, gaussian, student, trim, unit",1155
-yelp2018-full-67d2969a,Yelp2018 (LightGCN),FULL ELIGIBLE COHORT,31668 × 38048,"42,43,44,45,46",all,31668–31668,robustness,"SVD_AE, gaussian, unit",90
-yelp2018-subset-1503c0d8,Yelp2018 (LightGCN),SUBSET,240 × 600,"42,43,44,45,46",all,240–240,"alpha, crossfit, floor, robustness, sampling, stability","EASE, LightFM, MultVAE, SVD_AE, cauchy, gaussian, student, trim, unit",935

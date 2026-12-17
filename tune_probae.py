@@ -8,7 +8,6 @@ This is a bounded, reproducible search, not a claim of a global optimum.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -21,6 +20,7 @@ import scipy.sparse as sp
 from .data import InteractionDataset, inject_noise, load_dataset
 from .engine import EvaluationResult, evaluate
 from .models import ProbAE
+from .results_io import write_csv
 
 
 @dataclass(frozen=True, slots=True)
@@ -117,18 +117,6 @@ def _evaluate_config(
     return results, perf_counter() - started
 
 
-def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
-    if not rows:
-        return
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    with temporary.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-    temporary.replace(path)
-
-
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trials", type=int, default=32)
@@ -186,7 +174,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "trial_seconds": seconds,
         }
         trial_rows.append(record)
-        _write_csv(args.output, trial_rows)
+        write_csv(args.output, trial_rows)
         key = (mean_recall, mean_ndcg, -seconds)
         if key > best_key:
             best_key = key

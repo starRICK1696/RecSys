@@ -9,6 +9,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 import scipy.sparse as sp
+from scipy.stats import rankdata
 
 from .models import Recommender
 
@@ -160,3 +161,25 @@ def fit_and_evaluate(
         train_nnz=train.nnz,
         k=k,
     )
+
+
+def detection(labels: npt.ArrayLike, scores: npt.ArrayLike) -> dict[str, float | None]:
+    labels = np.asarray(labels, bool)
+    scores = np.asarray(scores, float)
+    p, n = labels.sum(), (~labels).sum()
+    if not p or not n:
+        return {"auroc": None, "ap": None, "prevalence": float(labels.mean())}
+    auc = (rankdata(scores)[labels].sum() - p * (p + 1) / 2) / (p * n)
+    order = np.argsort(-scores, kind="stable")
+    y, s = labels[order], scores[order]
+    # Count tied scores at the same precision threshold.
+    ends = np.r_[np.flatnonzero(np.diff(s)), len(s) - 1]
+    tp = np.cumsum(y)[ends]
+    precision = tp / (ends + 1)
+    ap = np.sum(np.diff(np.r_[0, tp]) / p * precision)
+    return {"auroc": float(auc), "ap": float(ap), "prevalence": float(p / len(labels))}
+
+
+def terciles(values: npt.ArrayLike) -> npt.NDArray[np.intp]:
+    bounds = np.quantile(np.asarray(values), [1 / 3, 2 / 3])
+    return np.searchsorted(bounds, values, side="right")

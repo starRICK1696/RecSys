@@ -1,10 +1,4 @@
-"""Prob-AE and three collaborative-filtering baselines.
-
-ProbAE uses a fixed linear encoder and an exact confidence-weighted ridge
-decoder.  For arbitrary element-wise weights, the decoder has one closed-form
-system per target item; there is no mathematically valid single shared inverse.
-The low-dimensional encoder keeps those systems tractable on sparse datasets.
-"""
+"""ProbAE fits a separate weighted ridge decoder for each item."""
 
 from __future__ import annotations
 
@@ -15,24 +9,17 @@ import numpy as np
 import numpy.typing as npt
 import scipy.linalg as la
 import scipy.sparse as sp
-from scipy.special import logsumexp
-from scipy.sparse.linalg import svds
 import torch
+from scipy.sparse.linalg import svds
+from scipy.special import logsumexp
 from torch import Tensor, nn
 from torch.utils.data import DataLoader, Dataset
 from typing_extensions import Self
 
+from .data import _binary_csr
+
 FloatArray = npt.NDArray[np.float32]
 Float64Array = npt.NDArray[np.float64]
-
-
-def _as_binary_csr(matrix: sp.spmatrix) -> sp.csr_matrix:
-    result = matrix.tocsr().astype(np.float32, copy=True)
-    result.sum_duplicates()
-    result.eliminate_zeros()
-    result.data.fill(1.0)
-    result.sort_indices()
-    return result
 
 
 class Recommender(Protocol):
@@ -52,7 +39,7 @@ class EASE:
         self.coef_: FloatArray | None = None
 
     def fit(self, interactions: sp.csr_matrix) -> Self:
-        matrix = _as_binary_csr(interactions).astype(self.dtype)
+        matrix = _binary_csr(interactions).astype(self.dtype)
         gram = (matrix.T @ matrix).toarray()
         gram.flat[:: gram.shape[0] + 1] += self.regularization
         factor = la.cho_factor(gram, lower=True, check_finite=False)
@@ -84,7 +71,7 @@ class SVD_AE:
         self.projected_items_: FloatArray | None = None
 
     def fit(self, interactions: sp.csr_matrix) -> Self:
-        matrix = _as_binary_csr(interactions)
+        matrix = _binary_csr(interactions)
         max_rank = min(matrix.shape) - 1
         if max_rank < 1:
             raise ValueError("SVD_AE needs at least two users and two items")
@@ -96,14 +83,16 @@ class SVD_AE:
         np.power(user_degree, -0.5, out=user_scale, where=user_degree > 0)
         np.power(item_degree, -0.5, out=item_scale, where=item_degree > 0)
         normalized = sp.diags(user_scale) @ matrix @ sp.diags(item_scale)
-        try:
-            left, singular, _ = svds(
-                normalized.astype(np.float64), k=rank, which="LM", rng=np.random.default_rng(self.seed)
-            )
-        except TypeError:  # SciPy < 1.15 uses random_state.
-            left, singular, _ = svds(
-                normalized.astype(np.float64), k=rank, which="LM", random_state=self.seed
-            )
+        # Disconnected interaction graphs can have many identical singular values.
+        if max(normalized.shape) <= 1024:
+            left, singular, _ = np.linalg.svd(normalized.toarray().astype(np.float64), full_matrices=False)
+            left, singular = left[:, :rank], singular[:rank]
+        else:
+            try:
+                left, singular, _ = svds(normalized.astype(np.float64), k=rank, random_state=self.seed)
+            except sp.linalg.ArpackNoConvergence:
+                left, singular, _ = svds(normalized.astype(np.float64), k=rank,
+                                         solver="propack", random_state=self.seed)
         order = np.argsort(singular)[::-1]
         left = left[:, order].astype(np.float32, copy=False)
         self.user_factors_ = left
@@ -352,7 +341,7 @@ class ProbAE:
         return result
 
     def fit(self, interactions: sp.csr_matrix) -> Self:
-        matrix = _as_binary_csr(interactions)
+        matrix = _binary_csr(interactions)
         design = self._make_design(matrix)
         confidence = np.ones(matrix.nnz, dtype=np.float32)
         decoder = self._m_step(matrix, confidence, design)
@@ -378,18 +367,11 @@ class ProbAE:
         self.confidence_ = confidence
         return self
 
-    def _design_for(self, users: npt.NDArray[np.int64]) -> FloatArray:
-        if self.design_ is None:
-            raise RuntimeError("fit must be called before score")
-        # Normal evaluation addresses the training users and reuses their exact
-        # standardized representation.  This also avoids train/test leakage.
-        return self.design_[users]
-
     def score(self, users: npt.NDArray[np.int64], interactions: sp.csr_matrix) -> FloatArray:
         del interactions
-        if self.decoder_ is None:
+        if self.decoder_ is None or self.design_ is None:
             raise RuntimeError("fit must be called before score")
-        design = self._design_for(users)
+        design = self.design_[users]
         return np.asarray(design @ self.decoder_, dtype=np.float32)
 
 
@@ -455,7 +437,7 @@ class MultVAE:
         self.loss_history_: list[float] = []
 
     def fit(self, interactions: sp.csr_matrix) -> Self:
-        matrix = _as_binary_csr(interactions)
+        matrix = _binary_csr(interactions)
         torch.manual_seed(self.seed)
         if torch.cuda.is_available():
             torch.cuda.manual_seed_all(self.seed)

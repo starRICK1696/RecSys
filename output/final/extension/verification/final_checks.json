@@ -1,27 +1,14 @@
 {
   "status": "passed",
-  "html_local_links_checked": 98,
+  "html_local_links_checked": 85,
   "broken_links": [],
-  "cohorts": 9,
+  "cohorts": 8,
   "subset_cohorts": 3,
-  "completed_evaluations_in_combined_report": 4815,
-  "new_evaluations": 1520,
-  "valid_paired_intervals": 1029,
+  "completed_evaluations_in_combined_report": 3880,
+  "new_evaluations": 90,
+  "valid_paired_intervals": 841,
   "bootstrap_requested": 2000,
   "seeds_per_complete_protocol": 5,
-  "pytest": "43 passed",
-  "shell_syntax": "passed",
-  "archived_source_results_changed": false,
-  "code_sha256": {
-    "final_experiments.py": "95560bde604c6e557ce11b4a99fc503da43160eea935f3e07d9df07d8b385a1d",
-    "final_report.py": "966c282f56efefe9bc389dc3480a88109475f779fca06e9373ce277a3827f3b8",
-    "experiment_resources.py": "4c54c7fb8b5d83e99f984b5b1b1376541ddb8761682d546e3b1ebf510cdeab05",
-    "scripts/run_final.sh": "c60170ab6632f0f797428c8b16f147fb9a3d5a2f9ceec53f26b9ada58f505a0a",
-    "scripts/run_full_extension.sh": "feb30695e12e2ecba0a9ba8c434c522bb98293283a53b41e6df534f9ac857f75",
-    "scripts/audit_full_extension.py": "83d23ec81235bd31de7af0dd5ad41b6df9aa5f1256bb1f2a38f16107f6517814",
-    "scripts/profile_full.py": "4e97c6fe24847efe73c4ba2807ed70e764caa7d6598e7d0807c1b940ce4e846d",
-    "tests/test_final_report.py": "f379adad896e18ff379632cc6136ae558076f9af4586ff99a6a4f9bffd5563be",
-    "tests/test_final_experiments.py": "053bb6c93adb57ce4c96fb6ddb716a1e5cc560e8a080de4d6ff5a8a6d4bc41d4"
-  },
-  "whitespace_check": "git -c core.whitespace=trailing-space,space-before-tab,cr-at-eol diff --check (RFC CSV CRLF allowed)"
+  "pytest": "44 passed",
+  "shell_syntax": "passed"
 }

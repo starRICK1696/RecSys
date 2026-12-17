@@ -1,0 +1,29 @@
+suite,population,model,noise_type,noise,history,outer,initialization,mixture_seed,folds,floor,grid,sampling,comparison,reference,metric,contrast,group,status,delta,ci_low,ci_high,n_seeds,n_users,bootstrap_samples,min_group_users,max_group_users
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,ok,0.023882581382033245,0.005291392442284472,0.042490158532757755,5,240,2000,240,240
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,empty group in at least one split,,,,,,,,
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,ok,-0.0029263200974962663,-0.02010297619723117,0.013694325775278696,5,240,2000,240,240
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,ok,0.021033278096864807,-0.0016998168998969628,0.04285817292369777,5,240,2000,240,240
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,empty group in at least one split,,,,,,,,
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,ok,-0.005775623382664707,-0.025484344154643367,0.012890678384130315,5,240,2000,240,240
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,ok,0.026808901479529513,0.010466255788170887,0.043516914016590136,5,240,2000,240,240
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,empty group in at least one split,,,,,,,,
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,ok,0.02079591625345993,0.004744067447749173,0.03598168313722911,5,240,2000,240,240
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,empty group in at least one split,,,,,,,,
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,ok,-0.00601298522606958,-0.020388256755160858,0.008364816645890756,5,240,2000,240,240
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,ok,0.026422347467155445,0.010477629808606207,0.042400279504992,5,240,2000,240,240
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,empty group in at least one split,,,,,,,,
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,ok,-0.0003865540123740713,-0.01750950176177061,0.016855731324104815,5,240,2000,240,240
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,ok,-0.00954578165656931,-0.024547903935348194,0.003911671613342994,5,240,2000,240,240
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,empty group in at least one split,,,,,,,,
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,ok,-0.0029367274339605785,-0.017544743913553738,0.008803714338079065,5,240,2000,240,240
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,ok,-0.007598394209150178,-0.016880698706057542,0.0012364961944021679,5,240,2000,240,240
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,empty group in at least one split,,,,,,,,
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,ok,-0.0009893399865414456,-0.014322173623381423,0.010619335761628169,5,240,2000,240,240
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,ok,-0.006609054222608731,-0.019406014604903172,0.005827683548846212,5,240,2000,240,240
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,empty group in at least one split,,,,,,,,
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,ok,-0.0027315866883401534,-0.019587826444244054,0.011868003653097592,5,240,2000,240,240
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,empty group in at least one split,,,,,,,,
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,ok,0.003877467534268577,-0.005412630162860614,0.013365130393294808,5,240,2000,240,240
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,ok,0.0019914415122455876,-0.013479023609390892,0.016530110203380126,5,240,2000,240,240
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,empty group in at least one split,,,,,,,,
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,ok,0.00860049573485432,-0.003177054009616975,0.020807259379023845,5,240,2000,240,240

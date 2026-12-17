@@ -1,10 +1,4 @@
-"""Three real-data sources with explicit ID alignment and provenance.
-
-Yelp2018 is the public LightGCN implicit benchmark, NOT the raw Yelp JSONL
-reader in data.py. Its supplied train/test edges are pooled and re-split.
-Last.fm listening counts are binarized; user-generated tags are deliberately
-not treated as independent item metadata (they could leak held-out events).
-"""
+"""Build binary interaction matrices and keep the original IDs."""
 from __future__ import annotations
 
 import csv
@@ -14,9 +8,11 @@ from pathlib import Path
 import numpy as np
 import scipy.sparse as sp
 
+from .data import _iter_amazon_beauty_json
+
 DATASETS = {
     "ml1m": "MovieLens-1M",
-    "yelp2018": "Yelp2018 (LightGCN)",
+    "amazon_beauty": "Amazon Beauty (5-core)",
     "lastfm": "Last.fm HetRec-2011",
 }
 
@@ -67,16 +63,10 @@ def load_benchmark(directory, dataset="ml1m", max_users=0, max_items=0,
                 item, _, genres = line.strip().split("::")
                 metadata[int(item)] = genres.split("|")
         definition = "ratings >= 4; binary user/movie pairs; genres from movies.dat"
-    elif dataset == "yelp2018":
-        source_files = [directory / "train.txt", directory / "test.txt"]
-        for path in source_files:
-            with path.open() as stream:
-                for line in stream:
-                    values = list(map(int, line.split()))
-                    if values:
-                        pairs.extend((values[0], item) for item in values[1:])
-        definition = ("LightGCN preprocessed implicit Yelp2018; supplied train/test "
-                      "pooled BEFORE our random split; no rating threshold or metadata available")
+    elif dataset == "amazon_beauty":
+        source_files = [directory / "reviews_Beauty_5.json.gz"]
+        pairs.extend(_iter_amazon_beauty_json(source_files[0], 4))
+        definition = "Amazon Beauty 5-core, ratings >= 4, one interaction per reviewer and ASIN"
     else:
         source_files = [directory / "user_artists.dat"]
         with source_files[0].open() as stream:
@@ -86,7 +76,7 @@ def load_benchmark(directory, dataset="ml1m", max_users=0, max_items=0,
         definition = "positive listening counts binarized; artists; no tag features used"
     if not pairs:
         raise ValueError(f"no positive interactions in {directory}")
-    pairs = np.unique(np.asarray(pairs, dtype=np.int64), axis=0)
+    pairs = np.unique(np.asarray(pairs), axis=0)
     raw_shape = [len(np.unique(pairs[:, 0])), len(np.unique(pairs[:, 1]))]
     raw_nnz = len(pairs)
     ids, counts = np.unique(pairs[:, 1], return_counts=True)

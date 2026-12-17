@@ -18,7 +18,7 @@ from RecSys.models import EASE, SVD_AE, MultVAE
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--dataset', required=True, choices=['ml1m', 'lastfm', 'yelp2018'])
+    p.add_argument('--dataset', required=True, choices=['ml1m', 'lastfm', 'amazon_beauty'])
     p.add_argument('--data', type=Path, required=True)
     p.add_argument('--model', required=True, choices=['unit', 'gaussian', 'crossfit', 'EASE', 'SVD_AE', 'MultVAE', 'LightFM'])
     p.add_argument('--epochs', type=int, default=10)

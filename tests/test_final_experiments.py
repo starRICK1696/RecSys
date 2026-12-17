@@ -1,3 +1,4 @@
+import gzip
 import json
 
 import numpy as np
@@ -47,12 +48,11 @@ def test_three_benchmark_id_alignment(tmp_path):
     assert mapping['raw_user_ids']==[2,19]
     assert mapping['raw_item_ids']==[20,50,80]
     assert features[0,mapping['genres'].index('Drama')]==1
-    yelp=tmp_path/'yelp';yelp.mkdir()
-    (yelp/'train.txt').write_text('19 80 20\n2 50 20\n')
-    (yelp/'test.txt').write_text('19 50 80\n2 80\n')
-    y,metadata,ymap=load_benchmark(yelp,'yelp2018')
-    assert metadata is None and (y!=matrix).nnz==0
-    assert 'pooled' in ymap['definition']
+    write_beauty(tmp_path)
+    beauty, metadata, mapping = load_benchmark(tmp_path, "amazon_beauty")
+    assert metadata is None and (beauty != matrix).nnz == 0
+    assert mapping["raw_item_ids"] == ["B20", "B50", "B80"]
+    assert mapping["raw_user_ids"] == ["A19", "A2"]
     last=tmp_path/'last';last.mkdir()
     (last/'user_artists.dat').write_text('userID\tartistID\tweight\n'+'\n'.join(f'{u}\t{i}\t3' for u in [19,2] for i in [80,20,50]))
     l,metadata,_=load_benchmark(last,'lastfm')
@@ -79,10 +79,10 @@ def test_final_runner_smoke_all_suites(tmp_path):
         run(args)
 
 
-def test_ease_preflight_rejects_full_yelp_without_allocating(monkeypatch):
+def test_ease_preflight_rejects_large_catalog_without_allocating(monkeypatch):
     monkeypatch.setattr('RecSys.experiment_resources.available_memory', lambda: 10 * 1024**3)
-    plan = memory_plan((31668, 38048), 1561406)
-    assert plan['ease_one_float64_gib'] == pytest.approx(10.7858, abs=.001)
+    plan = memory_plan((30000, 40000), 1500000)
+    assert plan['ease_one_float64_gib'] == pytest.approx(11.9209, abs=.001)
     with pytest.raises(MemoryError, match='EASE preflight'):
         check_ease(plan)
     check_ease(memory_plan((6035, 3533), 575276))
@@ -90,9 +90,8 @@ def test_ease_preflight_rejects_full_yelp_without_allocating(monkeypatch):
 
 def test_baseline_only_does_not_fit_research_models(tmp_path, monkeypatch):
     source = tmp_path / 'data'; source.mkdir()
-    (source / 'train.txt').write_text('0 0 1\n1 1 2\n')
-    (source / 'test.txt').write_text('0 2\n1 0\n')
-    args = parser().parse_args(['--dataset', 'yelp2018', '--data', str(source),
+    write_beauty(source)
+    args = parser().parse_args(['--dataset', 'amazon_beauty', '--data', str(source),
         '--output', str(tmp_path / 'out'), '--suites', 'robustness',
         '--baseline-only', '--baselines', 'SVD_AE', '--baseline-ranks', '1',
         '--noise-levels', '0', '--seeds', '42', '43'])
@@ -108,11 +107,10 @@ def test_baseline_only_does_not_fit_research_models(tmp_path, monkeypatch):
 
 def test_full_extension_audit_detects_saved_split_corruption(tmp_path, monkeypatch):
     from RecSys.scripts import audit_full_extension
-    source = tmp_path / 'datasets' / 'yelp2018'; source.mkdir(parents=True)
-    (source / 'train.txt').write_text('0 0 1\n1 1 2\n')
-    (source / 'test.txt').write_text('0 2\n1 0\n')
+    source = tmp_path / 'datasets' / 'amazon_beauty'; source.mkdir(parents=True)
+    write_beauty(source)
     root = tmp_path / 'results'
-    args = parser().parse_args(['--dataset', 'yelp2018', '--data', str(source),
+    args = parser().parse_args(['--dataset', 'amazon_beauty', '--data', str(source),
         '--output', str(root / 'small'), '--suites', 'robustness',
         '--baseline-only', '--baselines', 'SVD_AE', '--baseline-ranks', '1',
         '--noise-levels', '0'])
@@ -123,3 +121,18 @@ def test_full_extension_audit_detects_saved_split_corruption(tmp_path, monkeypat
     sp.save_npz(root / 'small' / 'split_42' / 'train.npz', sp.csr_matrix((2, 3)))
     with pytest.raises(ValueError, match='checksum/shape mismatch'):
         audit_full_extension.audit(root, tmp_path / 'datasets')
+
+def write_beauty(directory):
+    with gzip.open(directory / "reviews_Beauty_5.json.gz", "wt") as stream:
+        for user in ["A19", "A2"]:
+            for item, rating in [("B20", 4), ("B50", 5), ("B80", 4), ("B90", 3), ("B50", 5)]:
+                print(json.dumps(dict(reviewerID=user, asin=item, overall=rating)), file=stream)
+
+
+def test_beauty_rating_threshold(tmp_path):
+    from RecSys.data import load_interaction_file
+
+    write_beauty(tmp_path)
+    path = tmp_path / "reviews_Beauty_5.json.gz"
+    assert load_interaction_file(path, format="amazon_beauty").nnz == 6
+    assert load_interaction_file(path, format="amazon_beauty", min_rating=3).nnz == 8

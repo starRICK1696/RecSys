@@ -29,7 +29,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
     --seeds 42 43 44 45 46 --suites robustness --baselines SVD_AE MultVAE LightFM \
     --noise-levels 0 .1 .2 --lambdas 1 10 --zero-weights .005 .05
 "$RECSYS_PYTHON" -m RecSys.final_experiments \
-    --dataset yelp2018 --data "$DATA_ROOT/yelp2018" --output "$OUTPUT_ROOT/yelp2018_focused" \
+    --dataset amazon_beauty --data "$DATA_ROOT/amazon_beauty" --output "$OUTPUT_ROOT/amazon_beauty_focused" \
     --seeds 42 43 44 45 46 --suites robustness --methods unit gaussian \
     --baselines SVD_AE --noise-levels 0 .1 .2 --lambdas 1 10 --zero-weights .005 .05
 "$RECSYS_PYTHON" -m RecSys.final_experiments \

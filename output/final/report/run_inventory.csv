@@ -6,7 +6,6 @@ directory,status,runs,included,reason,cohort,metrics_sha256,manifest_sha256,grou
 /home/mihail/DZ/python/RecSys/output/final/extension/lastfm_robustness,complete,240,True,,lastfm-full-f66069fb,f9b827e6fc1c56a7ab9f241be1f52f9fb13244ab67c684fb171fce2194e59350,a6c783c748104f00b5f3d6aa8d9f1a26dc6e291bc98ecb607870aecd091f5bbd,
 /home/mihail/DZ/python/RecSys/output/final/extension/ml1m_controls,complete,645,True,,ml1m-full-f675f6d5,1061a728a56adfe6c445b7092627f95205639121c2a1c3af90f84d65835342ea,d838807e147e271e34c3a9ef90ff15f2ef9ea1c1db14290f69f1d371ba271a44,
 /home/mihail/DZ/python/RecSys/output/final/extension/ml1m_neural,complete,60,True,,ml1m-full-000e6ba0,9c19bb88bd4f0b5866bc0f5f915b534c7aa8c433a6885066056c9791f5525ad0,ab1fc3494d5e1cd83b81138cfef84afd70a4c0cebb8fc76f2ddc7561a2a2d266,
-/home/mihail/DZ/python/RecSys/output/final/extension/yelp2018_focused,complete,90,True,,yelp2018-full-67d2969a,a8272dae2b6a232380691356ed02d6527bab17f381b699b84450da9d37500532,fae1f4d8ae4b9a0c758d058a886fdfc0aa51253c5e138a3d736366c332bdfa72,
 /home/mihail/DZ/python/RecSys/output/final/full_ml1m_parts/seed42,running,0,False,,,,,
 /home/mihail/DZ/python/RecSys/output/final/full_ml1m_parts/seed43,running,0,False,,,,,
 /home/mihail/DZ/python/RecSys/output/final/full_ml1m_parts/seed44,running,0,False,,,,,
@@ -17,6 +16,6 @@ directory,status,runs,included,reason,cohort,metrics_sha256,manifest_sha256,grou
 /home/mihail/DZ/python/RecSys/output/final/full_ml1m_parts_v2/seed44,complete,54,True,,ml1m-full-fd1bb216,138a58803b48e4fa9beba4dc0de6b8f4343a08ff73cf6450ad3b2c268a3ef419,7baebc982614cc221a2ddf4c4510b07de353fe6d86dca2ba410b80c601f15dd1,
 /home/mihail/DZ/python/RecSys/output/final/full_ml1m_parts_v2/seed45,complete,54,True,,ml1m-full-fd1bb216,3ea7da58be686a57b884a2a2dedcc2e5355702e3339e309adccf6b8d82f5465f,69e43b6c2b7badd0fb46c06d82d9a84470c1df6d112b8329af8fe2f51777f6d0,
 /home/mihail/DZ/python/RecSys/output/final/full_ml1m_parts_v2/seed46,complete,54,True,,ml1m-full-fd1bb216,503801f508f7f6817e45cd70c7d61ec048f7d2ce4f512d8ea5138759d1d7c679,046e9236c324ff5fbfe15a5d9cdb9d6726ffabf6fc6d7cd92c71bdb7ed7f94ba,
+/home/mihail/DZ/python/RecSys/output/final/three_datasets/amazon_beauty,complete,90,True,,amazon_beauty-subset-2ad73d6f,5ec21000b363ad91ae7444a879eb54d88568b0d7d1193d2fc8cfee7a65be206b,8c2adc390950b37516507f3e58dfb94f06aa01f2007c768f9e67951516dc591d,
 /home/mihail/DZ/python/RecSys/output/final/three_datasets/lastfm,complete,935,True,,lastfm-subset-8a8d808a,537c14650bfee054c588d37895008a293a227d304c69c041dfd1a4799c70b597,3878cad8c2589534387edd6de7e90ca9318237554e2fef78ee06f314d82f0d2c,True
 /home/mihail/DZ/python/RecSys/output/final/three_datasets/ml1m,complete,1155,True,,ml1m-subset-beb10884,92a788252c4d7c2ae1a4a76c96728d7d62a47030beaca688651fe064b48e1fc4,c33764e17f5e0d64d85e08d35d44b16145a5b0932025f872ac2fd8cee4a4ad4c,True
-/home/mihail/DZ/python/RecSys/output/final/three_datasets/yelp2018,complete,935,True,,yelp2018-subset-1503c0d8,14568734ecf8a7002dcf5c4a6f170568b16782764d42e9895deddb579c439c70,7bf3bb25060ba394ceab27ca50ddc23f7cbfce39ed81f7a550925c71bfcb0f06,True

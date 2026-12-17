@@ -3,18 +3,18 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import random
 from pathlib import Path
-from typing import Callable, Sequence, cast
+from typing import Callable, cast
 
 import numpy as np
 import torch
 
 from .data import NoiseType, inject_noise, load_dataset
 from .engine import RunResult, fit_and_evaluate
-from .models import EASE, MultVAE, ProbAE, Recommender, SVD_AE
+from .models import EASE, SVD_AE, MultVAE, ProbAE, Recommender
+from .results_io import write_csv
 
 
 def _float_grid(value: str) -> list[float]:
@@ -32,7 +32,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=None)
     parser.add_argument(
-        "--format", choices=["synthetic", "npz", "csv", "tsv", "ml1m", "yelp"], default="synthetic"
+        "--format", choices=["synthetic", "npz", "csv", "tsv", "ml1m", "amazon_beauty"], default="synthetic"
     )
     parser.add_argument("--output", type=Path, default=Path("results/robustness.csv"))
     parser.add_argument("--noise-levels", type=_float_grid, default=_float_grid("0,0.05,0.10,0.15,0.20"))
@@ -56,7 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--n-topics", type=int, default=24)
     parser.add_argument("--user-concentration", type=float, default=0.3)
     parser.add_argument("--item-concentration", type=float, default=0.05)
-    parser.add_argument("--min-rating", type=float, default=0.0)
+    parser.add_argument("--min-rating", type=float, help="Defaults to 4 for Amazon Beauty and 0 otherwise")
     parser.add_argument("--device", type=str, default=None)
     return parser
 
@@ -83,19 +83,6 @@ def _factories(args: argparse.Namespace) -> dict[str, Callable[[], Recommender]]
             seed=args.seed,
         ),
     }
-
-
-def _write_results(path: Path, results: Sequence[RunResult]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    rows = [result.as_dict() for result in results]
-    if not rows:
-        return
-    with temporary.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-    temporary.replace(path)
 
 
 def run(args: argparse.Namespace) -> list[RunResult]:
@@ -159,7 +146,7 @@ def run(args: argparse.Namespace) -> list[RunResult]:
                     batch_size=args.batch_size,
                 )
                 results.append(result)
-                _write_results(args.output, results)
+                write_csv(args.output, [result.as_dict() for result in results])
                 print(json.dumps(result.as_dict()), flush=True)
     return results
 

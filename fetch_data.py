@@ -14,19 +14,18 @@ import certifi
 
 from .benchmark_data import sha256
 
-LIGHTGCN_REVISION = "b067ec05f16a24e0e1efe63cd82385f0c469af20"
 SOURCES = {
     "ml1m": [("https://files.grouplens.org/datasets/movielens/ml-1m.zip",
                {"ml-1m/ratings.dat": "ratings.dat", "ml-1m/movies.dat": "movies.dat",
                 "ml-1m/README": "README.source"})],
     "lastfm": [("https://files.grouplens.org/datasets/hetrec2011/hetrec2011-lastfm-2k.zip",
                  {"user_artists.dat": "user_artists.dat", "readme.txt": "README.source"})],
-    "yelp2018": [(f"https://raw.githubusercontent.com/kuandeng/LightGCN/{LIGHTGCN_REVISION}/Data/yelp2018/{name}",
-                   {None: name}) for name in ["train.txt", "test.txt"]],
+    "amazon_beauty": [("https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/reviews_Beauty_5.json.gz",
+                       {None: "reviews_Beauty_5.json.gz"})],
 }
 
 
-def fetch(root, datasets=("ml1m", "yelp2018", "lastfm")):
+def fetch(root, datasets=("ml1m", "amazon_beauty", "lastfm")):
     root = Path(root)
     records = {}
     for dataset in datasets:

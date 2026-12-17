@@ -7,6 +7,7 @@ only into the training matrix; validation/test interactions must remain clean.
 from __future__ import annotations
 
 import csv
+import gzip
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,8 +22,8 @@ FloatArray = npt.NDArray[np.float32]
 IntArray = npt.NDArray[np.int64]
 
 
-def _binary_csr(matrix: sp.spmatrix) -> sp.csr_matrix:
-    result = matrix.tocsr().astype(np.float32, copy=True)
+def _binary_csr(matrix: sp.spmatrix, dtype: npt.DTypeLike = np.float32) -> sp.csr_matrix:
+    result = matrix.tocsr().astype(dtype, copy=True)
     result.sum_duplicates()
     result.eliminate_zeros()
     result.data.fill(1.0)
@@ -126,7 +127,7 @@ def generate_synthetic_graph(
     score, dot product, or dense user-item probability matrix is computed.
 
     Smaller concentrations create more specialized users/topics.  This is a
-    synthetic generative model, not a claim to reproduce ML-1M/Yelp statistics.
+    synthetic generative model, not a claim to reproduce ML-1M/Amazon Beauty statistics.
     """
     if min(n_users, n_items, interactions_per_user, n_topics) <= 0:
         raise ValueError("all graph dimensions must be positive")
@@ -233,29 +234,32 @@ def _iter_delimited(
                 yield row[user_column], row[item_column]
 
 
-def _iter_yelp_json(path: Path, min_rating: float) -> Iterator[tuple[str, str]]:
-    with path.open("r", encoding="utf-8") as stream:
+def _iter_amazon_beauty_json(path: Path, min_rating: float) -> Iterator[tuple[str, str]]:
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as stream:
         for line in stream:
             row = json.loads(line)
-            if float(row.get("stars", 5.0)) >= min_rating:
-                yield str(row["user_id"]), str(row["business_id"])
+            if float(row["overall"]) >= min_rating:
+                yield str(row["reviewerID"]), str(row["asin"])
 
 
 def load_interaction_file(
     path: str | Path,
     *,
-    format: Literal["csv", "tsv", "ml1m", "yelp"] = "csv",
+    format: Literal["csv", "tsv", "ml1m", "amazon_beauty"] = "csv",
     user_column: str = "user_id",
     item_column: str = "item_id",
     rating_column: str | None = "rating",
-    min_rating: float = 0.0,
+    min_rating: float | None = None,
 ) -> sp.csr_matrix:
-    """Load CSV/TSV, MovieLens ``ratings.dat``, or Yelp review JSONL."""
+    """Load CSV/TSV, MovieLens ``ratings.dat``, or Amazon Beauty review JSONL."""
     source = Path(path)
     if not source.exists():
         raise FileNotFoundError(source)
-    if format == "yelp":
-        pairs = _iter_yelp_json(source, min_rating)
+    if min_rating is None:
+        min_rating = 4.0 if format == "amazon_beauty" else 0.0
+    if format == "amazon_beauty":
+        pairs = _iter_amazon_beauty_json(source, min_rating)
     else:
         delimiter = {"csv": ",", "tsv": "\t", "ml1m": "::"}[format]
         if format == "ml1m":
@@ -288,7 +292,7 @@ def load_interaction_file(
 def load_dataset(
     path: str | Path | None = None,
     *,
-    format: Literal["synthetic", "npz", "csv", "tsv", "ml1m", "yelp"] = "synthetic",
+    format: Literal["synthetic", "npz", "csv", "tsv", "ml1m", "amazon_beauty"] = "synthetic",
     seed: int = 42,
     n_users: int = 2_000,
     n_items: int = 1_000,
@@ -296,7 +300,7 @@ def load_dataset(
     n_topics: int = 24,
     user_concentration: float = 0.3,
     item_concentration: float = 0.05,
-    min_rating: float = 0.0,
+    min_rating: float | None = None,
 ) -> InteractionDataset:
     """Unified loader used by both scripts and notebooks."""
     if format == "synthetic":
@@ -323,6 +327,23 @@ def load_dataset(
     return split_interactions(matrix, seed=seed, name=name)
 
 
+def shorten(matrix: sp.csr_matrix, length: int, seed: int) -> sp.csr_matrix:
+    """Use the same permutation for nested history lengths at a fixed seed."""
+    result = matrix.copy()
+    rng = np.random.default_rng(seed)
+    for u in range(matrix.shape[0]):
+        lo, hi = result.indptr[u : u + 2]
+        order = rng.permutation(hi - lo)
+        result.data[lo + order[length:]] = 0
+    result.eliminate_zeros()
+    return result
+
+
+def _blocked_pairs(matrix: sp.csr_matrix, n_items: int) -> IntArray:
+    rows = np.repeat(np.arange(matrix.shape[0], dtype=np.int64), np.diff(matrix.indptr))
+    return np.sort(rows * n_items + matrix.indices)
+
+
 def _sample_unobserved(
     matrix: sp.csr_matrix,
     count: int,
@@ -333,11 +354,7 @@ def _sample_unobserved(
     n_users, n_items = matrix.shape
     universe = n_users * n_items
     blocked_matrix = matrix if forbidden is None else forbidden
-    blocked = np.sort(
-        np.repeat(np.arange(n_users, dtype=np.int64), np.diff(blocked_matrix.indptr))
-        * n_items
-        + blocked_matrix.indices.astype(np.int64, copy=False)
-    )
+    blocked = _blocked_pairs(blocked_matrix, n_items)
     available = universe - blocked.size
     if count > available:
         raise ValueError(f"cannot draw {count} zeros; only {available} are available")
@@ -350,13 +367,18 @@ def _sample_unobserved(
     return linear // n_items, linear % n_items
 
 
-def _sample_unobserved_legacy(matrix, count, rng, *, forbidden=None):
-    """Historical biased sampler, retained ONLY for the sampling ablation."""
+def _sample_unobserved_legacy(
+    matrix: sp.csr_matrix,
+    count: int,
+    rng: np.random.Generator,
+    *,
+    forbidden: sp.csr_matrix | None = None,
+) -> tuple[IntArray, IntArray]:
+    """Reproduce the original sampling bias for comparison."""
     n_users, n_items = matrix.shape
     universe = n_users * n_items
     blocked_matrix = matrix if forbidden is None else forbidden
-    blocked = np.sort(np.repeat(np.arange(n_users, dtype=np.int64),
-        np.diff(blocked_matrix.indptr))*n_items + blocked_matrix.indices)
+    blocked = _blocked_pairs(blocked_matrix, n_items)
     if count > universe - blocked.size:
         raise ValueError("not enough unobserved pairs")
     selected: set[int] = set()

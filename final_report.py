@@ -7,7 +7,6 @@ user ID and seed; different cohorts or protocols are never pooled.
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import html
 import json
@@ -17,40 +16,17 @@ from pathlib import Path
 import numpy as np
 import scipy.sparse as sp
 
-from .benchmark_data import matrix_hash
-from .kt2_experiments import terciles
+from .benchmark_data import matrix_hash, sha256
+from .engine import terciles
 from .paired_statistics import align_user_metrics, paired_bootstrap
+from .results_io import read_csv, write_csv
+from .results_io import summarize as summarize_rows
 
 CONDITION = ('suite', 'population', 'model', 'noise_type', 'noise', 'history',
              'outer', 'initialization', 'mixture_seed', 'folds', 'floor', 'grid', 'sampling')
 METRICS = ('ndcg', 'recall', 'auroc', 'ap', 'error_auroc', 'error_ap',
            'weighting_error_auroc', 'weighting_error_ap', 'prevalence',
            'train_seconds', 'inference_seconds')
-
-
-def read_csv(path):
-    if not path.exists():
-        return []
-    with path.open(encoding='utf-8', newline='') as stream:
-        return list(csv.DictReader(stream))
-
-
-def write_csv(path, rows):
-    if not rows:
-        return
-    fields = list(dict.fromkeys(key for row in rows for key in row))
-    with path.open('w', encoding='utf-8', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def checksum(path):
-    digest = hashlib.sha256()
-    with path.open('rb') as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b''):
-            digest.update(block)
-    return digest.hexdigest()
 
 
 def key(row):
@@ -118,7 +94,7 @@ def load_runs(root):
                         if matrix_hash(matrix) != manifest['splits'][str(seed)][part]:
                             raise ValueError(f'Saved split hash mismatch: {split_dir}/{part}')
                     lookup = {raw: index for index, raw in enumerate(manifest['raw_user_ids'])}
-                    indices = [lookup[int(raw)] for raw in ids]
+                    indices = [lookup[raw] for raw in ids]
                     train, test = train[indices], test[indices]
                     degree = np.asarray(train.sum(1)).ravel()
                     if not np.array_equal(degree, arrays['train_degree']):
@@ -147,27 +123,16 @@ def load_runs(root):
         cohort['conditions'] = conditions
         cohort['seeds'].update(seeds)
         cohort['directories'].append(path.parent)
-        entry.update(included=True, cohort=cohort_id, metrics_sha256=checksum(path.parent / 'metrics.csv'),
-                     manifest_sha256=checksum(path))
+        entry.update(included=True, cohort=cohort_id, metrics_sha256=sha256(path.parent / 'metrics.csv'),
+                     manifest_sha256=sha256(path))
     if not cohorts:
         raise ValueError(f'No complete schema-3 runs under {root}')
     return cohorts, inventory
 
 
 def summarize(rows, dimensions=CONDITION, metrics=METRICS):
-    buckets = defaultdict(list)
-    for row in rows:
-        buckets[tuple(row.get(field, '') for field in dimensions)].append(row)
-    result = []
-    for identity, values in sorted(buckets.items()):
-        record = dict(zip(dimensions, identity))
-        record['n_seeds'] = len({row['seed'] for row in values})
-        for metric in metrics:
-            numbers = [float(row[metric]) for row in values if row.get(metric, '') not in ('', None)]
-            record[metric + '_mean'] = float(np.mean(numbers)) if numbers else ''
-            record[metric + '_sd'] = float(np.std(numbers, ddof=1)) if len(numbers) > 1 else ''
-        result.append(record)
-    return result
+    summary = summarize_rows(rows, dimensions, metrics)
+    return sorted(summary, key=lambda row: tuple(row[field] for field in dimensions))
 
 
 def paired_contrasts(rows, samples=2000):
@@ -237,7 +202,7 @@ def paired_contrasts(rows, samples=2000):
 
     for current in sorted(cells):
         row = dict(zip(CONDITION, current))
-        def changed(**updates):
+        def changed(row=row, **updates):
             return key({**row, **updates})
         suite, model = row['suite'], row['model']
         if suite == 'robustness' and model != 'unit' and float(row['noise']) in (0., .1, .2):
@@ -302,7 +267,7 @@ def sampling_summary(directories):
         buckets[(row['seed'], row['sampling'])].append(row)
     result = []
     for (seed, sampling), values in sorted(buckets.items()):
-        values.sort(key=lambda row: int(row['user']))
+        values.sort(key=lambda row: str(row['user']))
         observed = np.array([float(row['added']) for row in values])
         expected = np.array([float(row['uniform_expected']) for row in values])
         residual = observed - expected
@@ -378,11 +343,11 @@ def figures(destination, summary, changes, counts):
         fig, ax = plt.subplots(figsize=(10, 4))
         seed = min(int(r['seed']) for r in counts)
         for sampling in ('legacy', 'uniform'):
-            series = sorted([r for r in counts if int(r['seed']) == seed and r['sampling'] == sampling], key=lambda r: int(r['user']))
+            series = sorted([r for r in counts if int(r['seed']) == seed and r['sampling'] == sampling], key=lambda r: str(r['user']))
             if series:
-                ax.plot([int(r['user']) for r in series], [float(r['added'])-float(r['uniform_expected']) for r in series], '.', alpha=.6, label=sampling)
+                ax.plot(range(len(series)), [float(r['added'])-float(r['uniform_expected']) for r in series], '.', alpha=.6, label=sampling)
         ax.axhline(0, color='gray', linestyle='--')
-        ax.set(xlabel='Raw user ID', ylabel='Added count - uniform expectation', title=f'Noise sampling diagnostic, split {seed}')
+        ax.set(xlabel='User index', ylabel='Added count - uniform expectation', title=f'Noise sampling diagnostic, split {seed}')
         ax.legend()
         save(fig, 'noise_sampling')
     return paths
@@ -406,7 +371,7 @@ def build_report(root, output=None, samples=2000):
             suites=', '.join(sorted({r['suite'] for r in cohort['rows']})),
             models=', '.join(sorted({r['model'] for r in cohort['rows']})), evaluations=len(cohort['rows'])))
     write_csv(output / 'coverage.csv', coverage)
-    sections = ['<h2>Завершённые проверки по отдельным протоколам</h2>' + table(coverage,
+    sections = ['<h2>Сводка экспериментов</h2>' + table(coverage,
                 ['protocol', 'dataset', 'scope', 'source_shape', 'populations', 'evaluated_users', 'seeds', 'suites', 'models', 'evaluations'])]
     excluded = [r for r in inventory if not r['included']]
     if excluded:
@@ -417,7 +382,7 @@ def build_report(root, output=None, samples=2000):
         plan = json.loads(plan_path.read_text(encoding='utf-8'))
         sections.append('<h2>Ограничения полных прогонов</h2>' +
                         table(plan['deferred'], ['dataset', 'checks', 'status', 'reason']) +
-                        '<p>Память, замеры validation и точные команды: '
+                        '<p>Оценка памяти, время валидации и команды запуска в '
                         '<a href="../full_run_protocol.md">full_run_protocol.md</a>. '
                         'Оценки времени и памяти не являются выполненными экспериментами.</p>')
     for name, cohort in sorted(cohorts.items()):
@@ -457,48 +422,62 @@ def build_report(root, output=None, samples=2000):
         sampling, counts = sampling_summary(cohort['directories'])
         write_csv(dest / 'sampling_diagnostics.csv', sampling)
         image_paths = figures(dest, summary, changes, counts)
-        caption = f'{manifest["dataset"]}: {manifest["shape"][0]} пользователей, {manifest["shape"][1]} объектов; {len(cohort["seeds"])} seed; {len(rows)} запусков'
-        sections.append(f'<h2>{html.escape(caption)}</h2><p>{"Подвыборка; каталог ограничен популярностью до разбиения." if manifest["subset"] else "Полная допустимая когорта; без ограничения каталога по популярности."}</p>')
-        sections.append('<p>Источники: ' + ', '.join(html.escape(str(d)) for d in cohort['directories']) + '</p>')
-        populations = [{'population': population,
-                        'evaluated_users': ', '.join(map(str, sorted({int(r['users']) for r in rows if r['population'] == population})))}
-                       for population in sorted({r['population'] for r in rows})]
-        sections.append('<p>Размер выше относится к исходной допустимой когорте этого протокола. '
-                        'Искусственно короткие истории (eligible22) используют только пользователей '
-                        'с ≥22 исходными событиями; это отдельная population.</p>' +
-                        table(populations, ['population', 'evaluated_users']))
+        users, items = manifest["shape"]
+        sections.append(f'<h2>{html.escape(manifest["dataset"])}</h2>')
+        sections.append(f'<p>Пользователей — {users}, объектов — {items}, '
+                        f'разбиений — {len(cohort["seeds"])}, запусков — {len(rows)}.</p>')
+        if manifest['args'].get('max_items'):
+            sections.append('<p>До разбиения выбрали самые популярные объекты.</p>')
+        if manifest['args'].get('max_users'):
+            sections.append('<p>Число пользователей ограничили случайной выборкой.</p>')
+        sections.append('<p>Данные из ' + ', '.join(html.escape(str(d)) for d in cohort['directories']) + '</p>')
+        sizes = defaultdict(set)
+        for row in rows:
+            sizes[row['population']].add(int(row['users']))
+        if 'eligible22' in sizes:
+            sections.append('<p>Для проверки коротких историй взяли пользователей с 22 и более событиями '
+                            '(eligible22). Два события отложили для валидации и теста.</p>')
+        populations = [{'population': group, 'evaluated_users': ', '.join(map(str, sorted(counts)))}
+                       for group, counts in sorted(sizes.items())]
+        sections.append(table(populations, ['population', 'evaluated_users']))
         protocol_args = {k: v for k, v in manifest['args'].items()
                          if k not in ('data', 'output', 'seeds', 'max_users', 'max_items')}
-        sections.append('<details><summary>Параметры этого протокола</summary><pre>' +
+        sections.append('<details><summary>Параметры запуска</summary><pre>' +
                         html.escape(json.dumps(protocol_args, ensure_ascii=False, indent=2)) + '</pre></details>')
         files = sorted(dest.glob('*.csv'))
         sections.append('<p>' + ' · '.join(f'<a href="{name}/{p.name}">{p.name}</a>' for p in files) + '</p>')
         robust = [r for r in summary if r['suite'] == 'robustness' and r['noise_type'] == 'noisy_1' and float(r['noise']) in (0., .1, .2)]
+        primary = [r for r in contrasts if r['suite'] == 'robustness'
+                   and r['model'] in ('gaussian', 'student', 'cauchy')
+                   and r['noise_type'] == 'noisy_1' and r['noise'] == '0.1' and r['group'] == 'all']
         at_ten = {r['model']: r for r in robust if r['noise'] == '0.1'}
         if {'unit', 'gaussian'} <= at_ten.keys():
             unit, gaussian = (float(at_ten[model]['ndcg_mean']) for model in ('unit', 'gaussian'))
-            comparison = next((r for r in contrasts if r['suite'] == 'robustness' and
-                r['model'] == 'gaussian' and r['noise_type'] == 'noisy_1' and
-                r['noise'] == '0.1' and r['group'] == 'all' and
-                r['contrast'] == 'difference'), None)
-            interval = (f" Парный 95% интервал Gaussian − unit: [{float(comparison['ci_low']):.4f}, "
-                        f"{float(comparison['ci_high']):.4f}].") if comparison else ''
-            sections.append(f'<p><b>Основной результат при 10% Noisy 1:</b> Gaussian {gaussian:.4f}, '
-                            f'unit {unit:.4f} NDCG@20.{interval} '
-                            'Эта разность включает преимущество на чистом запуске; отдельный '
-                            'четырёхзапусковый контраст ниже проверяет именно устойчивость к шуму.</p>')
-        sections.append('<h3>Ранжирование и внешние ориентиры</h3>' + table(robust, ['model', 'noise', 'n_seeds', 'ndcg_mean', 'recall_mean', 'train_seconds_mean', 'inference_seconds_mean']))
-        primary = [r for r in contrasts if r['suite'] == 'robustness' and r['model'] in ('gaussian', 'student', 'cauchy') and r['noise_type'] == 'noisy_1' and r['noise'] == '0.1' and r['group'] == 'all']
-        sections.append('<h3>Парные эффекты и устойчивость относительно чистого запуска</h3>' + table(primary, ['comparison', 'contrast', 'delta', 'ci_low', 'ci_high', 'n_seeds']))
+            comparisons = {r['contrast']: r for r in primary if r['model'] == 'gaussian'}
+            text = (f'После добавления 10% случайных событий NDCG@20 составил '
+                    f'<b>{gaussian:.4f}</b> у Gaussian и <b>{unit:.4f}</b> у unit.')
+            if 'difference' in comparisons:
+                diff = comparisons['difference']
+                text += (f" Парный 95%-й интервал для разницы Gaussian − unit "
+                         f"[{float(diff['ci_low']):.4f}, {float(diff['ci_high']):.4f}].")
+            if 'difference_in_differences' in comparisons:
+                change = comparisons['difference_in_differences']['delta']
+                text += f' По сравнению с чистой историей разница изменилась на {float(change):+.4f}.'
+            sections.append(f'<p>{text}</p>')
+        if robust:
+            sections.append('<h3>Качество рекомендаций при добавлении случайных событий</h3>' + table(robust, ['model', 'noise', 'n_seeds', 'ndcg_mean', 'recall_mean', 'train_seconds_mean', 'inference_seconds_mean']))
+        if primary:
+            sections.append('<h3>Как меняется качество по сравнению с unit</h3>' + table(primary, ['comparison', 'contrast', 'delta', 'ci_low', 'ci_high', 'n_seeds']))
         external = [r for r in contrasts if r['suite'] == 'robustness' and
                     r['model'] in ('EASE', 'SVD_AE', 'MultVAE', 'LightFM') and
                     r['noise_type'] == 'noisy_1' and r['group'] == 'all']
         if external:
-            sections.append('<h3>Парные сравнения внешних моделей в этом протоколе</h3>' +
+            sections.append('<h3>Сравнение с другими моделями</h3>' +
                             table(external, ['comparison', 'noise', 'contrast', 'delta', 'ci_low', 'ci_high', 'n_seeds']))
         detection = [r for r in robust if r['noise'] == '0.1' and r['model'] in ('unit', 'trim', 'gaussian', 'student', 'cauchy')]
-        sections.append('<h3>Детекция: 1 − w, конечная ошибка e, ошибка при назначении весов</h3>' + table(detection, ['model', 'auroc_mean', 'ap_mean', 'error_auroc_mean', 'error_ap_mean', 'weighting_error_auroc_mean', 'weighting_error_ap_mean', 'prevalence_mean']))
-        sections.append('<p>AUROC/AP относятся только к искусственным добавлениям. Разные ошибки сохранены отдельно, поскольку последнее обновление декодера меняет e после назначения w.</p>')
+        if detection:
+            sections.append('<h3>Как модели распознают добавленные события</h3>' + table(detection, ['model', 'auroc_mean', 'ap_mean', 'error_auroc_mean', 'error_ap_mean', 'weighting_error_auroc_mean', 'weighting_error_ap_mean', 'prevalence_mean']))
+            sections.append('<p>AUROC/AP относятся только к искусственным добавлениям. Сравниваем три способа найти такие события — по весу (1 − w), по ошибке после обучения и по ошибке на момент расчёта веса.</p>')
         for suite, title in [('alpha', 'Расширение сетки α'), ('floor', 'Минимальный вес и редкие объекты'), ('sampling', 'Равномерный отбор без возвращения'), ('hybrid', 'Жанры, размерность и искусственно короткие истории'), ('natural', 'Естественная длина истории'), ('crossfit', 'Ошибки исключённых событий')]:
             items = [r for r in contrasts if r['suite'] == suite]
             if items:
@@ -509,62 +488,21 @@ def build_report(root, output=None, samples=2000):
         sections.extend(f'<img src="{name}/{path}" alt="{html.escape(path)}">' for path in image_paths)
         if sampling:
             sections.append('<details><summary>Число добавлений по пользователям</summary>' + table(sampling, list(sampling[0])) + '</details>')
-    methodology = '''<h1>RecSys: анализ сохранённых экспериментов</h1>
-<p>Отчёт построен без нового обучения. Завершённые прогоны проверены по числу строк,
-уникальности условий и raw ID, совпадению средних пользовательских метрик с CSV.
-Подвыборки, полный каталог и различные протоколы анализируются отдельно.</p>
-<h2>Системная зависимость /proc и воспроизводимость</h2>
-<p><code>/proc</code> — виртуальная файловая система Linux, которую предоставляет ядро
-на машине запуска. Она находится вне репозитория и не указана в его
-<code>.gitignore</code>; копировать её в проект не требуется.</p>
-<p>Перед обучением <code>experiment_resources.py</code> читает
-<code>MemAvailable</code> из <code>/proc/meminfo</code> (KiB переводятся в байты)
-и путь cgroup процесса из <code>/proc/self/cgroup</code>. Для читаемых ограничений
-cgroup v2 проверяются <code>/sys/fs/cgroup/.../memory.max</code> и
-<code>memory.current</code>, включая родительские группы. Доступная память — минимум
-из MemAvailable и оставшихся бюджетов cgroup; swap не учитывается.
-EASE допускается, если оценка <code>6 × I² × 8 + 1 GiB</code> не превышает
-75% доступной памяти. Иначе запуск завершается до выделения матриц.</p>
-<p>Для повторного обучения нужен Linux с доступными для чтения указанными файлами
-<code>/proc</code>; в контейнере также нужны видимые ограничения cgroup v2.
-Автоматического обхода отсутствующего <code>/proc</code> в текущем коде нет.
-Замер доступной памяти сохраняется в <code>manifest.json</code>, поле
-<code>resources</code>; исходные проверки также сохранены в
-<code>extension/preflight.json</code>. На другой машине объём свободной памяти
-и решение о допуске EASE могут отличаться. Эти значения используются для контроля
-ресурсов, а не для выбора seed, разбиений, шума или гиперпараметров.
-Пересборка этого отчёта из сохранённых результатов не читает <code>/proc</code>.
-Пиковый RSS измеряется отдельно через <code>resource.getrusage</code>
-и <code>/usr/bin/time</code>.</p>
-<h2>Обозначения и протокол</h2><p>u — пользователь; i — объект; R — исходная бинарная матрица;
-R̃ — train после зашумления; P — фиксированная проекция; fᵢ — жанровые признаки;
-hᵤ — средний жанровый профиль; zᵤ∖ᵢ — признаки без целевого события; βᵢ — коэффициенты декодера;
-λ — Ridge-регуляризация; α — вес ненаблюдаемых пар; eᵤᵢ = (1 − r̂ᵤᵢ)²;
-xᵤᵢ = log(eᵤᵢ + 10⁻⁸); cᵤᵢ — скрытый индекс компоненты смеси;
-πₖ — доля компоненты; θₖ — её параметры; ν — число степеней свободы Student-t;
-wᵤᵢ = max(w_min, Pr(cᵤᵢ = signal | xᵤᵢ)); ρ — число добавлений/удалений,
-делённое на исходное число train-событий. Меньшая ошибка как признак signal — гипотеза.</p>
-<p>Разбиение предшествует шуму; параметры выбираются по чистому validation NDCG@20;
-кандидаты исключают original train ∪ noisy train. Yelp2018 — LightGCN benchmark,
-его исходные train/test объединены и разбиты заново. Last.fm — бинаризованные прослушивания,
-без пользовательских тегов. Независимые жанры доступны только для MovieLens.</p>
-<p>Интервалы: парный crossed bootstrap по seed и raw user ID (95%, percentile).
-Один набор выбранных пользователей применяется ко всем выбранным seed реплики.
-Группы определены по исходному train; natural_0/1/2/3: ≤5 / 6–10 / 11–20 / &gt;20 событий.
-Это исследовательские интервалы без поправки на множественные сравнения.
-Положительная разность означает преимущество первого варианта.
-Для устойчивости: [M(noisy) − M(clean)] − [unit(noisy) − unit(clean)];
-положительное значение означает меньшее падение. Сравнение разных floor — диагностика,
-а не выбор оптимального порога по test. Floor=1 использует параметры Gaussian,
-поэтому не обязан совпадать с отдельно настроенным unit.</p>
-<p>Natural-группы обучены в общей когорте; это не новые пользователи.
-Покрытие полных когорт указано отдельно для каждого сохранённого протокола ниже.
-Ни min–max, ни SD не названы доверительным интервалом. Перенос весов на другие
-архитектуры и временная генерализация не проверены. Исторический pilot_v2 использовал
-старый генератор шума и другую сетку α: его нельзя объединять с новыми результатами.</p>'''
+    methodology = """<h1>Как шум в истории влияет на рекомендации</h1>
+<p>Для каждого пользователя оставляем по одному событию для валидации и теста.
+Шум добавляем только в обучающую выборку. Параметры выбираем по NDCG@20 на валидации.
+Из рекомендаций исключаем всё, что встречалось в исходной или изменённой истории.</p>
+<p>В MovieLens и Amazon Beauty учитываем оценки 4 и 5, в Last.fm — хотя бы одно прослушивание.
+Жанры используем только для фильмов.</p>
+<p>Для каждой модели считаем изменение метрики относительно чистой истории.
+Затем вычитаем такое же изменение у модели с единичными весами (unit).
+Положительная разница означает, что модель лучше сохранила качество.</p>
+<p>Для 95%-х интервалов повторно выбираем с возвращением разбиения и пользователей.
+В каждом повторе набор пользователей общий для всех разбиений.
+Результаты по полному каталогу и подвыборкам показаны отдельно.</p>"""
     document = '''<!doctype html><html lang="ru"><meta charset="utf-8"><title>RecSys — итоговый анализ</title>
 <style>body{max-width:1200px;margin:40px auto;padding:0 24px;font:16px/1.55 system-ui;color:#182635}h1,h2,h3{line-height:1.25}h2{margin-top:48px}table{border-collapse:collapse;font-size:13px}th,td{padding:7px 10px;border-bottom:1px solid #dbe2ea;text-align:left}th{background:#eef3f8}.scroll{overflow:auto}img{max-width:100%;margin:20px 0}details{margin:18px 0}summary{cursor:pointer;font-weight:600}a{color:#165ba3}@media print{details{display:block}body{margin:0}table{font-size:10px}}</style>'''
-    document += methodology + f'<p>Bootstrap replicates: {samples}; RNG seed: 1729. <a href="run_inventory.csv">Аудит всех найденных запусков</a>.</p>'
+    document += methodology + f'<p>Число повторов бутстрэпа — {samples}. Начальное значение генератора — 1729. <a href="run_inventory.csv">Список запусков</a>.</p>'
     document += ''.join(sections) + '</html>'
     (output / 'index.html').write_text(document, encoding='utf-8')
     print(f'Saved report: {output / "index.html"}', flush=True)
