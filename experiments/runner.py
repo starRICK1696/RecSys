@@ -23,6 +23,7 @@ from ..evaluation.metrics import detection, evaluate, terciles
 from ..evaluation.tables import write_csv
 from ..models import ResearchAE
 from .hybrid import feature_suite
+from .protocol import SEEDS, SPLITS
 from .resources import check_ease, memory_plan
 from .robustness import MIXTURES, controls, robustness
 from .selection import BASELINES, tune
@@ -349,7 +350,7 @@ def parser():
     p.add_argument("--rank", type=int, default=16)
     p.add_argument("--outer", type=int, default=2)
     p.add_argument("--trim", type=float, default=0.1)
-    p.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44, 45, 46])
+    p.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS))
     p.add_argument("--lambdas", type=float, nargs="+", default=[1.0, 10.0])
     p.add_argument(
         "--zero-weights", type=float, nargs="+", default=[0.0001, 0.001, 0.005, 0.01, 0.05, 0.1, 0.2]
@@ -377,7 +378,7 @@ def parser():
 
 def run(args):
     if args.split is None:
-        args.split = "random" if args.dataset == "lastfm" else "temporal"
+        args.split = SPLITS[args.dataset]
     if args.baseline_only and (args.suites != ["robustness"] or not args.baselines):
         raise ValueError("baseline-only requires --suites robustness and nonempty --baselines")
     if len(args.methods) != len(set(args.methods)):

@@ -1,0 +1,2 @@
+protocol,dataset,scope,source_shape,seeds,populations,evaluated_users,suites,models,evaluations
+ml1m-subset-78312c4b,MovieLens-1M,SUBSET,240 × 600,"42,43,44,45,46","all, eligible22",180–240,"alpha, crossfit, floor, hybrid, natural, robustness, sampling, stability","CF matched dimension, CF matched dimension unit, CF unit, CF weights, EASE, Genre cosine, Hybrid unit, Hybrid weights, LightFM, LightFM CF, LightFM genres, MultVAE, SVD_AE, Shuffled genres, Shuffled genres unit, cauchy, gaussian, student, trim, unit",1155

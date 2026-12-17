@@ -1,0 +1,2 @@
+# The CSV writer uses CRLF record separators.
+output/**/*.csv whitespace=cr-at-eol

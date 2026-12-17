@@ -282,7 +282,7 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
     p.add_argument(
-        "--output", type=Path, default=Path("output/kt2/full"), help="new or empty directory for this run"
+        "--output", type=Path, default=Path("results/kt2/full"), help="new or empty directory for this run"
     )
     p.add_argument("--max-users", type=int, default=0)
     p.add_argument("--max-items", type=int, default=0)

@@ -1,0 +1,72 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>RecSys — итоговый анализ</title>
+<style>body{max-width:1200px;margin:40px auto;padding:0 24px;font:16px/1.55 system-ui;color:#182635}h1,h2,h3{line-height:1.25}h2{margin-top:48px}table{border-collapse:collapse;font-size:13px}th,td{padding:7px 10px;border-bottom:1px solid #dbe2ea;text-align:left}th{background:#eef3f8}.scroll{overflow:auto}img{max-width:100%;margin:20px 0}details{margin:18px 0}summary{cursor:pointer;font-weight:600}a{color:#165ba3}@media print{details{display:block}body{margin:0}table{font-size:10px}}</style><h1>Как шум в истории влияет на рекомендации</h1>
+<p>Для каждого пользователя оставляем по одному событию для валидации и теста.
+Шум добавляем только в обучающую выборку. Параметры выбираем по NDCG@20 на валидации.
+Из рекомендаций исключаем всё, что встречалось в исходной или изменённой истории.</p>
+<p>В MovieLens и Amazon Beauty учитываем оценки 4 и 5, в Last.fm — хотя бы одно прослушивание.
+Жанры используем только для фильмов.</p>
+<p>Для каждой модели считаем изменение метрики относительно чистой истории.
+Затем вычитаем такое же изменение у модели с единичными весами (unit).
+Положительная разница означает, что модель лучше сохранила качество.</p>
+<p>Для 95%-х интервалов повторно выбираем с возвращением разбиения и пользователей.
+В каждом повторе набор пользователей общий для всех разбиений.
+Результаты по полному каталогу и подвыборкам показаны отдельно.</p><p>Число повторов бутстрэпа — 1000. Начальное значение генератора — 1729. <a href="run_inventory.csv">Список запусков</a>.</p><h2>Сводка экспериментов</h2><div class="scroll"><table><thead><tr><th>protocol</th><th>dataset</th><th>scope</th><th>source_shape</th><th>populations</th><th>evaluated_users</th><th>suites</th><th>models</th><th>evaluations</th></tr></thead><tbody><tr><td>ml1m-full-dfa15ce6</td><td>MovieLens-1M</td><td>FULL ELIGIBLE COHORT</td><td>6035 × 3533</td><td>all</td><td>6035–6035</td><td>robustness</td><td>SVD_AE, gaussian, unit</td><td>90</td></tr></tbody></table></div><h2>MovieLens-1M</h2><p>Пользователей — 6035, объектов — 3533, разбиений — 5, запусков — 90.</p><p>Последнее событие пользователя оставили для теста, предпоследнее для валидации. При совпадении времени порядок определяли случайно.</p><p>В основном эксперименте объекты для добавления выбирали с весом, равным числу взаимодействий в обучении плюс один. Удаляли события равновероятно.</p><div class="scroll"><table><thead><tr><th>population</th><th>evaluated_users</th></tr></thead><tbody><tr><td>all</td><td>6035</td></tr></tbody></table></div><details><summary>Параметры запуска</summary><pre>{
+  &quot;split&quot;: &quot;temporal&quot;,
+  &quot;sampling&quot;: &quot;popularity&quot;,
+  &quot;dataset&quot;: &quot;ml1m&quot;,
+  &quot;min_events&quot;: 3,
+  &quot;rank&quot;: 16,
+  &quot;outer&quot;: 2,
+  &quot;trim&quot;: 0.1,
+  &quot;lambdas&quot;: [
+    1.0,
+    10.0
+  ],
+  &quot;zero_weights&quot;: [
+    0.005,
+    0.05
+  ],
+  &quot;noise_levels&quot;: [
+    0.0,
+    0.1,
+    0.2
+  ],
+  &quot;floor_noise_levels&quot;: [
+    0.0,
+    0.1
+  ],
+  &quot;weight_floors&quot;: [
+    0.02,
+    0.1,
+    0.2,
+    0.5,
+    1.0
+  ],
+  &quot;baseline_ranks&quot;: [
+    16,
+    32,
+    64
+  ],
+  &quot;neural_epochs&quot;: [
+    10,
+    30
+  ],
+  &quot;baselines&quot;: [
+    &quot;SVD_AE&quot;
+  ],
+  &quot;baseline_only&quot;: false,
+  &quot;methods&quot;: [
+    &quot;unit&quot;,
+    &quot;gaussian&quot;
+  ],
+  &quot;stability_iterations&quot;: [
+    0,
+    1,
+    2,
+    5,
+    10
+  ],
+  &quot;suites&quot;: [
+    &quot;robustness&quot;
+  ]
+}</pre></details><p><a href="ml1m-full-dfa15ce6/group_summary.csv">group_summary.csv</a> · <a href="ml1m-full-dfa15ce6/noise_changes.csv">noise_changes.csv</a> · <a href="ml1m-full-dfa15ce6/paired_intervals.csv">paired_intervals.csv</a> · <a href="ml1m-full-dfa15ce6/paired_seed_deltas.csv">paired_seed_deltas.csv</a> · <a href="ml1m-full-dfa15ce6/sampling_diagnostics.csv">sampling_diagnostics.csv</a> · <a href="ml1m-full-dfa15ce6/selected_baselines.csv">selected_baselines.csv</a> · <a href="ml1m-full-dfa15ce6/selected_hyperparameters.csv">selected_hyperparameters.csv</a> · <a href="ml1m-full-dfa15ce6/summary.csv">summary.csv</a> · <a href="ml1m-full-dfa15ce6/weight_diagnostics.csv">weight_diagnostics.csv</a></p><p>После добавления 10% случайных событий NDCG@20 составил <b>0.0303</b> у Gaussian и <b>0.0298</b> у unit. Парный 95%-й интервал для разницы Gaussian − unit [-0.0001, 0.0012]. По сравнению с чистой историей разница изменилась на +0.0003.</p><h3>Качество рекомендаций при добавлении случайных событий</h3><div class="scroll"><table><thead><tr><th>model</th><th>noise</th><th>n_seeds</th><th>ndcg_mean</th><th>recall_mean</th><th>train_seconds_mean</th><th>inference_seconds_mean</th></tr></thead><tbody><tr><td>SVD_AE</td><td>0.0</td><td>5</td><td>0.05189</td><td>0.13445</td><td>1.27382</td><td>0.22266</td></tr><tr><td>SVD_AE</td><td>0.1</td><td>5</td><td>0.05017</td><td>0.12862</td><td>1.81481</td><td>0.26055</td></tr><tr><td>SVD_AE</td><td>0.2</td><td>5</td><td>0.04885</td><td>0.12490</td><td>2.16966</td><td>0.22632</td></tr><tr><td>gaussian</td><td>0.0</td><td>5</td><td>0.02963</td><td>0.07596</td><td>3.88085</td><td>0.30575</td></tr><tr><td>gaussian</td><td>0.1</td><td>5</td><td>0.03034</td><td>0.07808</td><td>4.25521</td><td>0.25841</td></tr><tr><td>gaussian</td><td>0.2</td><td>5</td><td>0.03116</td><td>0.07914</td><td>5.54946</td><td>0.30530</td></tr><tr><td>unit</td><td>0.0</td><td>5</td><td>0.02938</td><td>0.07596</td><td>0.56903</td><td>0.30557</td></tr><tr><td>unit</td><td>0.1</td><td>5</td><td>0.02982</td><td>0.07708</td><td>0.59883</td><td>0.30196</td></tr><tr><td>unit</td><td>0.2</td><td>5</td><td>0.03090</td><td>0.07838</td><td>0.93625</td><td>0.28813</td></tr></tbody></table></div><h3>Как меняется качество по сравнению с unit</h3><div class="scroll"><table><thead><tr><th>comparison</th><th>contrast</th><th>delta</th><th>ci_low</th><th>ci_high</th><th>n_seeds</th></tr></thead><tbody><tr><td>gaussian - unit</td><td>difference</td><td>0.00052</td><td>-0.00009</td><td>0.00120</td><td>5</td></tr><tr><td>noise change: gaussian - unit</td><td>difference_in_differences</td><td>0.00027</td><td>-0.00025</td><td>0.00084</td><td>5</td></tr></tbody></table></div><h3>Сравнение с другими моделями</h3><div class="scroll"><table><thead><tr><th>comparison</th><th>noise</th><th>contrast</th><th>delta</th><th>ci_low</th><th>ci_high</th><th>n_seeds</th></tr></thead><tbody><tr><td>SVD_AE - unit</td><td>0.0</td><td>difference</td><td>0.02250</td><td>0.01880</td><td>0.02588</td><td>5</td></tr><tr><td>SVD_AE - unit</td><td>0.1</td><td>difference</td><td>0.02034</td><td>0.01714</td><td>0.02345</td><td>5</td></tr><tr><td>noise change: SVD_AE - unit</td><td>0.1</td><td>difference_in_differences</td><td>-0.00216</td><td>-0.00360</td><td>-0.00060</td><td>5</td></tr><tr><td>SVD_AE - unit</td><td>0.2</td><td>difference</td><td>0.01795</td><td>0.01463</td><td>0.02085</td><td>5</td></tr><tr><td>noise change: SVD_AE - unit</td><td>0.2</td><td>difference_in_differences</td><td>-0.00455</td><td>-0.00627</td><td>-0.00277</td><td>5</td></tr></tbody></table></div><h3>Как модели распознают добавленные события</h3><div class="scroll"><table><thead><tr><th>model</th><th>auroc_mean</th><th>ap_mean</th><th>error_auroc_mean</th><th>error_ap_mean</th><th>weighting_error_auroc_mean</th><th>weighting_error_ap_mean</th><th>prevalence_mean</th></tr></thead><tbody><tr><td>gaussian</td><td>0.62348</td><td>0.11634</td><td>0.68628</td><td>0.18399</td><td>0.70215</td><td>0.19438</td><td>0.09091</td></tr><tr><td>unit</td><td>0.50000</td><td>0.09091</td><td>0.68506</td><td>0.17666</td><td>0.68506</td><td>0.17666</td><td>0.09091</td></tr></tbody></table></div><p>AUROC/AP относятся только к искусственным добавлениям. Сравниваем три способа найти такие события — по весу (1 − w), по ошибке после обучения и по ошибке на момент расчёта веса.</p><img src="ml1m-full-dfa15ce6/noise_change.png" alt="noise_change.png"><img src="ml1m-full-dfa15ce6/noise_sampling.png" alt="noise_sampling.png"><details><summary>Число добавлений по пользователям</summary><div class="scroll"><table><thead><tr><th>split</th><th>sampling</th><th>added_total</th><th>users</th><th>users_without_additions</th><th>residual_rmse</th><th>raw_id_rank_residual_correlation</th></tr></thead><tbody><tr><td>1</td><td>popularity</td><td>56321</td><td>6035</td><td>2</td><td>3.14163</td><td>-0.00145</td></tr><tr><td>2</td><td>popularity</td><td>56321</td><td>6035</td><td>1</td><td>3.08738</td><td>0.00122</td></tr><tr><td>3</td><td>popularity</td><td>56321</td><td>6035</td><td>2</td><td>3.12793</td><td>0.01243</td></tr><tr><td>4</td><td>popularity</td><td>56321</td><td>6035</td><td>2</td><td>3.08587</td><td>-0.01246</td></tr><tr><td>5</td><td>popularity</td><td>56321</td><td>6035</td><td>1</td><td>3.13421</td><td>-0.00226</td></tr></tbody></table></div></details></html>

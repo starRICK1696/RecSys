@@ -195,7 +195,7 @@ def plot(directory):
             added = np.concatenate([a["added"] for a in arrays])
             for row, axis in enumerate(["popularity", "history"]):
                 if not all(axis + "_group" in a for a in arrays):
-                    raise ValueError("Weight files use an older protocol. Rerun experiments into pilot_v2.")
+                    raise ValueError("Incompatible weight files. Rerun the experiment in a new directory.")
                 membership = np.concatenate([a[axis + "_group"] for a in arrays])
                 ax = axes[row, col]
                 for flag, color, offset, label in [

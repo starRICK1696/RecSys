@@ -1,6 +1,6 @@
 """Audit and report schema-3 experiments without retraining or changing raw data.
 
-Accept a run, a directory of seed shards, or the whole output/final tree.
+Accept a single run or a directory containing multiple runs.
 Incomplete runs are listed but excluded. Compatible shards are paired by raw
 user ID and seed; different cohorts or protocols are never pooled.
 """
@@ -330,20 +330,22 @@ def figures(destination, summary, changes, counts):
             ax.set(xlabel='Minimum posterior weight', ylabel='Mean NDCG@20', title=label)
             ax.grid(alpha=.2)
             ax.legend(fontsize=8)
-        fig.suptitle('Weight-floor diagnostic; means across seeds (no confidence bands)')
+        fig.suptitle('Weight-floor diagnostic; means across splits (no confidence bands)')
         save(fig, 'weight_floor')
     if changes:
         fig, axes = plt.subplots(1, 2, figsize=(11, 4))
         present = {row['model'] for row in changes}
         models = sorted(present)
+        splits = {seed: i for i, seed in enumerate(sorted({int(r['seed']) for r in changes}), 1)}
         for ax, noise_type in zip(axes, ('noisy_1', 'noisy_0')):
             for model in models:
                 series = [r for r in changes if r['model'] == model and r['noise_type'] == noise_type and float(r['noise']) == .1]
                 if series:
                     series.sort(key=lambda r: int(r['seed']))
-                    ax.plot([int(r['seed']) for r in series], [r['change_ndcg'] for r in series], 'o-', label=model)
+                    ax.plot([splits[int(r['seed'])] for r in series], [r['change_ndcg'] for r in series], 'o-', label=model)
             ax.axhline(0, color='gray', linestyle='--')
-            ax.set(xlabel='Split seed', ylabel='NDCG(noisy) - NDCG(clean)', title=f'{noise_type}: 10%')
+            ax.set_xticks(list(splits.values()))
+            ax.set(xlabel='Split number', ylabel='NDCG(noisy) - NDCG(clean)', title=f'{noise_type}: 10%')
             if ax.lines and ax.get_legend_handles_labels()[0]:
                 ax.legend(fontsize=8)
             ax.grid(alpha=.2)
@@ -356,7 +358,7 @@ def figures(destination, summary, changes, counts):
             if series:
                 ax.plot(range(len(series)), [float(r['added'])-float(r['uniform_expected']) for r in series], '.', alpha=.6, label=sampling)
         ax.axhline(0, color='gray', linestyle='--')
-        ax.set(xlabel='User index', ylabel='Added count - uniform expectation', title=f'Noise sampling diagnostic, split {seed}')
+        ax.set(xlabel='User index', ylabel='Added count - uniform expectation', title='Noise sampling diagnostic, first split')
         ax.legend()
         save(fig, 'noise_sampling')
     return paths
@@ -381,7 +383,7 @@ def build_report(root, output=None, samples=2000):
             models=', '.join(sorted({r['model'] for r in cohort['rows']})), evaluations=len(cohort['rows'])))
     write_csv(output / 'coverage.csv', coverage)
     sections = ['<h2>Сводка экспериментов</h2>' + table(coverage,
-                ['protocol', 'dataset', 'scope', 'source_shape', 'populations', 'evaluated_users', 'seeds', 'suites', 'models', 'evaluations'])]
+                ['protocol', 'dataset', 'scope', 'source_shape', 'populations', 'evaluated_users', 'suites', 'models', 'evaluations'])]
     excluded = [r for r in inventory if not r['included']]
     if excluded:
         sections.append('<h3>Незавершённые прогоны — исключены из анализа</h3>' +
@@ -437,7 +439,7 @@ def build_report(root, output=None, samples=2000):
                         f'разбиений — {len(cohort["seeds"])}, запусков — {len(rows)}.</p>')
         if manifest['args'].get('split') == 'temporal':
             sections.append('<p>Последнее событие пользователя оставили для теста, предпоследнее для валидации. '
-                            'При совпадении времени порядок задаёт сид.</p>')
+                            'При совпадении времени порядок определяли случайно.</p>')
         else:
             sections.append('<p>Для теста и валидации выбрали по одному случайному событию пользователя.</p>')
         sampling_name = ('с весом, равным числу взаимодействий в обучении плюс один'
@@ -451,7 +453,6 @@ def build_report(root, output=None, samples=2000):
             sections.append('<p>До разбиения выбрали самые популярные объекты.</p>')
         if manifest['args'].get('max_users'):
             sections.append('<p>Число пользователей ограничили случайной выборкой.</p>')
-        sections.append('<p>Данные из ' + ', '.join(html.escape(str(d)) for d in cohort['directories']) + '</p>')
         sizes = defaultdict(set)
         for row in rows:
             sizes[row['population']].add(int(row['users']))
@@ -508,7 +509,10 @@ def build_report(root, output=None, samples=2000):
             sections.append('<details><summary>Инициализация и внешние итерации</summary>' + table(stability, ['model', 'outer', 'initialization', 'mixture_seed', 'ndcg_mean', 'ndcg_sd']) + '</details>')
         sections.extend(f'<img src="{name}/{path}" alt="{html.escape(path)}">' for path in image_paths)
         if sampling:
-            sections.append('<details><summary>Число добавлений по пользователям</summary>' + table(sampling, list(sampling[0])) + '</details>')
+            split_numbers = {seed: i for i, seed in enumerate(sorted(cohort['seeds']), 1)}
+            displayed = [dict(split=split_numbers[int(row['seed'])], **row) for row in sampling]
+            fields = ['split', *[field for field in sampling[0] if field != 'seed']]
+            sections.append('<details><summary>Число добавлений по пользователям</summary>' + table(displayed, fields) + '</details>')
     methodology = """<h1>Как шум в истории влияет на рекомендации</h1>
 <p>Для каждого пользователя оставляем по одному событию для валидации и теста.
 Шум добавляем только в обучающую выборку. Параметры выбираем по NDCG@20 на валидации.

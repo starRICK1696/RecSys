@@ -124,3 +124,18 @@ def test_distribution_generator_is_reproducible_and_has_unique_edges() -> None:
         generate_synthetic_graph(
             n_items=10, interactions_per_user=5, item_concentration=0
         )
+
+
+def test_ease_dual_matches_direct_solver(monkeypatch):
+    train = generate_synthetic_graph(n_users=24, n_items=90, interactions_per_user=6, seed=7)
+    query = generate_synthetic_graph(n_users=19, n_items=90, interactions_per_user=4, seed=17)
+    users = np.arange(19)
+    expected = EASE(10).fit(train).score(users, query)
+    monkeypatch.setattr(EASE, "use_dual", staticmethod(lambda shape: True))
+    model = EASE(10).fit(train)
+    assert model.coef_ is None
+    np.testing.assert_allclose(model.score(users, query), expected, atol=1e-7)
+    empty = query.copy()
+    empty.data.fill(0)
+    empty.eliminate_zeros()
+    assert not model.score(users, empty).any()

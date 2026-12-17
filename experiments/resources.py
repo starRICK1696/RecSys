@@ -3,6 +3,8 @@
 import os
 from pathlib import Path
 
+from ..models.ease import EASE
+
 GIB = 1024**3
 
 
@@ -22,14 +24,18 @@ def available_memory():
 
 
 def memory_plan(shape, nnz, rank=16):
-    _, items = shape
+    users, items = shape
+    dual = EASE.use_dual(shape)
+    # The dual form stores the user Gram matrix and an item × user factor.
+    entries = 4 * users**2 + 2 * items * users if dual else 4 * items**2
     # In-place Cholesky inversion reuses the Gram buffer. Reserve room for
     # a dense sparse product (data + indices), coefficients and LAPACK workspace.
     return {
         "shape": list(shape),
         "nnz": int(nnz),
         "ease_one_float64_gib": items * items * 8 / GIB,
-        "ease_peak_estimate_gib": (4 * items * items * 8 + GIB) / GIB,
+        "ease_solver": "dual" if dual else "primal",
+        "ease_peak_estimate_gib": (entries * 8 + GIB) / GIB,
         "research_peak_estimate_gib": (2 * GIB + nnz * (rank + 1) * 8 * 4) / GIB,
         "ranking_batch_512_float32_gib": 512 * items * 4 / GIB,
         "available_gib": available_memory() / GIB,

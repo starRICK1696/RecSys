@@ -1,0 +1,79 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>RecSys — итоговый анализ</title>
+<style>body{max-width:1200px;margin:40px auto;padding:0 24px;font:16px/1.55 system-ui;color:#182635}h1,h2,h3{line-height:1.25}h2{margin-top:48px}table{border-collapse:collapse;font-size:13px}th,td{padding:7px 10px;border-bottom:1px solid #dbe2ea;text-align:left}th{background:#eef3f8}.scroll{overflow:auto}img{max-width:100%;margin:20px 0}details{margin:18px 0}summary{cursor:pointer;font-weight:600}a{color:#165ba3}@media print{details{display:block}body{margin:0}table{font-size:10px}}</style><h1>Как шум в истории влияет на рекомендации</h1>
+<p>Для каждого пользователя оставляем по одному событию для валидации и теста.
+Шум добавляем только в обучающую выборку. Параметры выбираем по NDCG@20 на валидации.
+Из рекомендаций исключаем всё, что встречалось в исходной или изменённой истории.</p>
+<p>В MovieLens и Amazon Beauty учитываем оценки 4 и 5, в Last.fm — хотя бы одно прослушивание.
+Жанры используем только для фильмов.</p>
+<p>Для каждой модели считаем изменение метрики относительно чистой истории.
+Затем вычитаем такое же изменение у модели с единичными весами (unit).
+Положительная разница означает, что модель лучше сохранила качество.</p>
+<p>Для 95%-х интервалов повторно выбираем с возвращением разбиения и пользователей.
+В каждом повторе набор пользователей общий для всех разбиений.
+Результаты по полному каталогу и подвыборкам показаны отдельно.</p><p>Число повторов бутстрэпа — 1000. Начальное значение генератора — 1729. <a href="run_inventory.csv">Список запусков</a>.</p><h2>Сводка экспериментов</h2><div class="scroll"><table><thead><tr><th>protocol</th><th>dataset</th><th>scope</th><th>source_shape</th><th>populations</th><th>evaluated_users</th><th>suites</th><th>models</th><th>evaluations</th></tr></thead><tbody><tr><td>ml1m-full-84c76363</td><td>MovieLens-1M</td><td>FULL ELIGIBLE COHORT</td><td>6035 × 3533</td><td>all</td><td>6035–6035</td><td>robustness</td><td>EASE</td><td>30</td></tr></tbody></table></div><h2>MovieLens-1M</h2><p>Пользователей — 6035, объектов — 3533, разбиений — 5, запусков — 30.</p><p>Последнее событие пользователя оставили для теста, предпоследнее для валидации. При совпадении времени порядок определяли случайно.</p><p>В основном эксперименте объекты для добавления выбирали с весом, равным числу взаимодействий в обучении плюс один. Удаляли события равновероятно.</p><div class="scroll"><table><thead><tr><th>population</th><th>evaluated_users</th></tr></thead><tbody><tr><td>all</td><td>6035</td></tr></tbody></table></div><details><summary>Параметры запуска</summary><pre>{
+  &quot;split&quot;: &quot;temporal&quot;,
+  &quot;sampling&quot;: &quot;popularity&quot;,
+  &quot;dataset&quot;: &quot;ml1m&quot;,
+  &quot;min_events&quot;: 3,
+  &quot;rank&quot;: 16,
+  &quot;outer&quot;: 2,
+  &quot;trim&quot;: 0.1,
+  &quot;lambdas&quot;: [
+    10.0
+  ],
+  &quot;zero_weights&quot;: [
+    0.0001,
+    0.001,
+    0.005,
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
+  &quot;noise_levels&quot;: [
+    0.0,
+    0.1,
+    0.2
+  ],
+  &quot;floor_noise_levels&quot;: [
+    0.0,
+    0.1
+  ],
+  &quot;weight_floors&quot;: [
+    0.02,
+    0.1,
+    0.2,
+    0.5,
+    1.0
+  ],
+  &quot;baseline_ranks&quot;: [
+    16,
+    32,
+    64
+  ],
+  &quot;neural_epochs&quot;: [
+    10,
+    30
+  ],
+  &quot;baselines&quot;: [
+    &quot;EASE&quot;
+  ],
+  &quot;baseline_only&quot;: true,
+  &quot;methods&quot;: [
+    &quot;unit&quot;,
+    &quot;trim&quot;,
+    &quot;gaussian&quot;,
+    &quot;student&quot;,
+    &quot;cauchy&quot;
+  ],
+  &quot;stability_iterations&quot;: [
+    0,
+    1,
+    2,
+    5,
+    10
+  ],
+  &quot;suites&quot;: [
+    &quot;robustness&quot;
+  ]
+}</pre></details><p><a href="ml1m-full-84c76363/group_summary.csv">group_summary.csv</a> · <a href="ml1m-full-84c76363/noise_changes.csv">noise_changes.csv</a> · <a href="ml1m-full-84c76363/sampling_diagnostics.csv">sampling_diagnostics.csv</a> · <a href="ml1m-full-84c76363/selected_baselines.csv">selected_baselines.csv</a> · <a href="ml1m-full-84c76363/summary.csv">summary.csv</a></p><h3>Качество рекомендаций при добавлении случайных событий</h3><div class="scroll"><table><thead><tr><th>model</th><th>noise</th><th>n_seeds</th><th>ndcg_mean</th><th>recall_mean</th><th>train_seconds_mean</th><th>inference_seconds_mean</th></tr></thead><tbody><tr><td>EASE</td><td>0.0</td><td>5</td><td>0.05118</td><td>0.12716</td><td>3.42567</td><td>2.52637</td></tr><tr><td>EASE</td><td>0.1</td><td>5</td><td>0.04401</td><td>0.11022</td><td>4.03876</td><td>2.72539</td></tr><tr><td>EASE</td><td>0.2</td><td>5</td><td>0.03894</td><td>0.09862</td><td>3.45353</td><td>2.59822</td></tr></tbody></table></div><img src="ml1m-full-84c76363/noise_change.png" alt="noise_change.png"><img src="ml1m-full-84c76363/noise_sampling.png" alt="noise_sampling.png"><details><summary>Число добавлений по пользователям</summary><div class="scroll"><table><thead><tr><th>split</th><th>sampling</th><th>added_total</th><th>users</th><th>users_without_additions</th><th>residual_rmse</th><th>raw_id_rank_residual_correlation</th></tr></thead><tbody><tr><td>1</td><td>popularity</td><td>56321</td><td>6035</td><td>2</td><td>3.14163</td><td>-0.00145</td></tr><tr><td>2</td><td>popularity</td><td>56321</td><td>6035</td><td>1</td><td>3.08738</td><td>0.00122</td></tr><tr><td>3</td><td>popularity</td><td>56321</td><td>6035</td><td>2</td><td>3.12793</td><td>0.01243</td></tr><tr><td>4</td><td>popularity</td><td>56321</td><td>6035</td><td>2</td><td>3.08587</td><td>-0.01246</td></tr><tr><td>5</td><td>popularity</td><td>56321</td><td>6035</td><td>1</td><td>3.13421</td><td>-0.00226</td></tr></tbody></table></div></details></html>
