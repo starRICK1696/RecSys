@@ -61,8 +61,8 @@ def test_three_benchmark_id_alignment(tmp_path):
 
 def test_final_runner_smoke_all_suites(tmp_path):
     source=tmp_path/'data';source.mkdir()
-    ids=np.arange(30)*3+100
-    (source/'ratings.dat').write_text('\n'.join(f'{u}::{i}::5::0' for offset,u in enumerate([7,2,19,30]) for i in np.roll(ids,offset*7)[:22]))
+    ids=np.arange(36)*3+100
+    (source/'ratings.dat').write_text('\n'.join(f'{u}::{i}::5::{j}' for offset,u in enumerate([7,2,19,30]) for j,i in enumerate(np.roll(ids,offset*7)[:26])))
     (source/'movies.dat').write_text('\n'.join(f'{i}::Film::'+('Comedy' if j%2 else 'Drama') for j,i in enumerate(ids)))
     args=parser().parse_args(['--data',str(source),'--output',str(tmp_path/'out'),
         '--rank','2','--seeds','42','--lambdas','1','--zero-weights','.01',

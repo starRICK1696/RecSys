@@ -37,11 +37,15 @@ def test_temporal_order_after_filtering_and_deduplication(tmp_path, dataset):
 
 def test_temporal_ties_and_missing_times(tmp_path):
     matrix = sp.csr_matrix(np.ones((10, 5)))
-    split = split_interactions(matrix, timestamps=matrix, seed=13)
-    same = split_interactions(matrix, timestamps=matrix, seed=13)
-    different = split_interactions(matrix, timestamps=matrix, seed=14)
-    assert (split.test != same.test).nnz == 0
-    assert (split.test != different.test).nnz > 0
+    times = sp.csr_matrix(np.arange(1, 51).reshape(10, 5))
+    split = split_interactions(matrix, timestamps=times, seed=13)
+    different = split_interactions(matrix, timestamps=times, seed=14)
+    assert (split.test != different.test).nnz == 0
+    assert [part.nnz for part in (split.train, split.validation, split.test)] == [40, 5, 5]
+    assert times.multiply(split.train).max() < times.multiply(split.validation).data.min()
+    assert times.multiply(split.validation).max() < times.multiply(split.test).data.min()
+    with pytest.raises(ValueError, match="distinct timestamps"):
+        split_interactions(matrix, timestamps=matrix)
     with pytest.raises(ValueError, match="timestamps"):
         split_interactions(matrix, timestamps=sp.csr_matrix(matrix.shape))
     with pytest.raises(ValueError, match="Last.fm"):

@@ -1,2 +1,2 @@
 protocol,dataset,scope,source_shape,seeds,populations,evaluated_users,suites,models,evaluations
-ml1m-full-35707b96,MovieLens-1M,FULL ELIGIBLE COHORT,6035 × 3533,"42,43,44,45,46","all, eligible22",4995–6035,"hybrid, natural","CF matched dimension, CF matched dimension unit, CF unit, CF weights, Genre cosine, Hybrid unit, Hybrid weights, LightFM CF, LightFM genres, Shuffled genres, Shuffled genres unit",220
+ml1m-full-a1143506,MovieLens-1M,FULL ELIGIBLE COHORT,6035 × 3533,"42,43,44,45,46","all, eligible20",868–1220,"hybrid, natural","CF matched dimension, CF matched dimension unit, CF unit, CF weights, Genre cosine, Hybrid unit, Hybrid weights, LightFM CF, LightFM genres, Shuffled genres, Shuffled genres unit",220

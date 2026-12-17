@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import scipy.sparse as sp
 
+from RecSys.data import split_interactions
 from RecSys.data.benchmark import load_benchmark, matrix_hash
 from RecSys.visualization.report import load_runs
 
@@ -27,22 +28,22 @@ def audit(root, data):
             raise ValueError(f'Incorrect five-seed protocol: {name}')
         dataset = manifest['dataset_key']
         if dataset not in sources:
-            sources[dataset] = load_benchmark(data / dataset, dataset)
-        source, _, mapping = sources[dataset]
+            sources[dataset] = load_benchmark(data / dataset, dataset, with_timestamps=manifest["args"]["split"] == "temporal")
+        source, _, mapping, *times = sources[dataset]
         for field in ('source_files', 'raw_user_ids', 'raw_item_ids', 'matrix_sha256'):
             if manifest[field] != mapping[field]:
                 raise ValueError(f'Source provenance mismatch: {name}/{field}')
         for seed in manifest['args']['seeds']:
             split = {part: sp.load_npz(directory / f'split_{seed}' / f'{part}.npz')
                      for part in ('train', 'validation', 'test')}
+            expected = split_interactions(source, seed=seed, timestamps=times[0] if times else None)
             for part, matrix in split.items():
                 if matrix.shape != source.shape or matrix_hash(matrix) != manifest['splits'][str(seed)][part]:
                     raise ValueError(f'Clean split checksum/shape mismatch: {name}/{seed}/{part}')
                 if not np.all(matrix.data == 1):
                     raise ValueError(f'Nonbinary clean split: {name}/{seed}/{part}')
-                degrees = np.diff(matrix.indptr)
-                if (part != 'train' and not np.all(degrees == 1)) or np.any(degrees < 1):
-                    raise ValueError(f'Incorrect per-user split counts: {name}/{seed}/{part}')
+                if (matrix != getattr(expected, part)).nnz:
+                    raise ValueError(f'Incorrect global split: {name}/{seed}/{part}')
             train, val, test = [split[p] for p in ('train', 'validation', 'test')]
             if train.multiply(val).nnz or train.multiply(test).nnz or val.multiply(test).nnz:
                 raise ValueError(f'Split overlap: {name}/{seed}')

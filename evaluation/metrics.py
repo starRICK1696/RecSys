@@ -93,16 +93,16 @@ def evaluate(
     started = perf_counter()
     user_ids, user_recall, user_ndcg = [], [], []
 
-    for start in range(0, train.shape[0], batch_size):
-        end = min(start + batch_size, train.shape[0])
-        users = np.arange(start, end, dtype=np.int64)
+    eligible = np.flatnonzero(np.diff(heldout.indptr))
+    for start in range(0, eligible.size, batch_size):
+        users = eligible[start : start + batch_size]
         scores = np.asarray(model.score(users, train), dtype=np.float32)
         if scores.shape != (users.size, train.shape[1]):
             raise ValueError(f"model returned scores with invalid shape {scores.shape}")
-        _mask_seen(scores, seen[start:end])
-        target_batch = heldout[start:end]
+        _mask_seen(scores, seen[users])
+        target_batch = heldout[users]
         if np.all(np.diff(target_batch.indptr) == 1):
-            # Leave-one-out has a single relevant rank. Count higher scores
+            # Each user in this batch has a single relevant rank. Count higher scores
             # directly, preserving the general top-k tie order when needed.
             targets = target_batch.indices
             actual = scores[np.arange(len(users)), targets]

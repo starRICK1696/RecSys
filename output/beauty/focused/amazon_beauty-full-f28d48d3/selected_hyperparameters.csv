@@ -1,0 +1,11 @@
+suite,seed,model,grid,lambda,alpha,rank
+robustness,42,unit,,10.0,0.005,16
+robustness,42,gaussian,,10.0,0.005,16
+robustness,43,unit,,10.0,0.005,16
+robustness,43,gaussian,,10.0,0.005,16
+robustness,44,unit,,10.0,0.005,16
+robustness,44,gaussian,,10.0,0.005,16
+robustness,45,unit,,10.0,0.005,16
+robustness,45,gaussian,,10.0,0.005,16
+robustness,46,unit,,1.0,0.005,16
+robustness,46,gaussian,,10.0,0.005,16

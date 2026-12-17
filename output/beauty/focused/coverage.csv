@@ -1,2 +1,2 @@
 protocol,dataset,scope,source_shape,seeds,populations,evaluated_users,suites,models,evaluations
-amazon_beauty-full-2075c388,Amazon Beauty (5-core),FULL ELIGIBLE COHORT,20914 × 12086,"42,43,44,45,46",all,20914–20914,robustness,"SVD_AE, gaussian, unit",90
+amazon_beauty-full-f28d48d3,Amazon Beauty (5-core),FULL ELIGIBLE COHORT,20914 × 12086,"42,43,44,45,46",all,5000–5000,robustness,"SVD_AE, gaussian, unit",90

@@ -32,6 +32,7 @@ def best_validation_seed(trials):
 def collect(root, dataset):
     metrics, trials = [], []
     paired = {}
+    masks = []
     for seed in SEEDS:
         reference = None
         predictions = {}
@@ -80,13 +81,21 @@ def collect(root, dataset):
                 raise ValueError(f"Missing conditions in {path}: {expected}")
             if profile == "focused":
                 trials.extend(read_csv(path / "tuning.csv"))
+        test = sp.load_npz(path / f"split_{seed}" / "test.npz")
+        order = np.argsort(manifest["raw_user_ids"])
+        masks.append(np.diff(test.indptr)[order] > 0)
+        expected_ids = np.asarray(manifest["raw_user_ids"])[order][masks[-1]]
         for condition, models in predictions.items():
             ids, delta = align_user_metrics(models["SVD_AE"], models["EASE"])
-            if not np.array_equal(ids, np.sort(manifest["raw_user_ids"])):
+            if not np.array_equal(ids, expected_ids):
                 raise ValueError(f"Unexpected user cohort for {dataset}, seed {seed}")
-            paired.setdefault(condition, []).append(delta)
+            aligned = np.zeros(len(order))
+            aligned[masks[-1]] = delta
+            paired.setdefault(condition, []).append(aligned)
+    masks = np.asarray(masks)
+    active = masks.any(axis=0)
     contrasts = [
-        {"noise_type": kind, "noise": ratio, **paired_bootstrap(deltas, samples=1000)}
+        {"noise_type": kind, "noise": ratio, **paired_bootstrap(np.asarray(deltas)[:, active], masks=masks[:, active], samples=1000)}
         for (kind, ratio), deltas in paired.items()
     ]
     return metrics, trials, contrasts
@@ -107,7 +116,7 @@ def draw(rows, destination, name, seed=None):
     subtitle = (
         "Точки — средние по запускам, отрезки — ± одно стандартное отклонение."
         if seed is None
-        else "Разбиение выбрано по лучшему NDCG@20 SVD-AE на чистой валидации."
+        else "Запуск выбран по лучшему NDCG@20 SVD-AE на чистой валидации."
     )
     fig.text(0.035, 0.907, subtitle, fontsize=11, color="#385274")
     handles = [

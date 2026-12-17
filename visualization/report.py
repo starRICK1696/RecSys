@@ -161,13 +161,11 @@ def paired_contrasts(rows, samples=2000):
         seeds = sorted(sets[0])
         if any(set(runs) != set(seeds) for runs in sets):
             raise ValueError(f'Unpaired seeds in {name}')
-        differences, memberships, ids_reference = [], [], None
+        differences, memberships, split_ids = [], [], []
         for seed in seeds:
             left, right = [runs[seed]['_users'] for runs in sets[:2]]
             ids, delta = align_user_metrics(left, right)
-            if ids_reference is not None and not np.array_equal(ids_reference, ids):
-                raise ValueError(f'User cohort changes across seeds: {name}')
-            ids_reference = ids
+            split_ids.append(ids)
             order = np.argsort(left['user_ids'])
             for runs in sets[1:]:
                 other = runs[seed]['_users']
@@ -186,14 +184,21 @@ def paired_contrasts(rows, samples=2000):
         meta = {**dict(zip(CONDITION, left_key)), 'comparison': name,
                 'reference': dict(zip(CONDITION, right_key))['model'], 'metric': 'ndcg',
                 'contrast': 'difference_in_differences' if clean_keys else 'difference'}
-        differences = np.stack(differences)
+        users = np.unique(np.concatenate(split_ids))
+        aligned = np.zeros((len(seeds), len(users)))
+        positions = [np.searchsorted(users, ids) for ids in split_ids]
+        for i, pos in enumerate(positions):
+            aligned[i, pos] = differences[i]
+        differences = aligned
         for group in groups:
-            masks = np.ones_like(differences, dtype=bool)
-            if group == 'low_popularity':
-                masks = np.stack([m['popularity_group'] == 0 for m in memberships])
-            elif group.startswith('natural_'):
-                band = int(group[-1])
-                masks = np.stack([np.digitize(m['train_degree'], [5, 10, 20], right=True) == band for m in memberships])
+            masks = np.zeros_like(differences, dtype=bool)
+            for i, (pos, membership) in enumerate(zip(positions, memberships)):
+                masks[i, pos] = True
+                if group == 'low_popularity':
+                    masks[i, pos] = membership['popularity_group'] == 0
+                elif group.startswith('natural_'):
+                    bands = np.digitize(membership['train_degree'], [5, 10, 20], right=True)
+                    masks[i, pos] = bands == int(group[-1])
             if np.any(masks.sum(1) == 0):
                 results.append({**meta, 'group': group, 'status': 'empty group in at least one split'})
                 continue

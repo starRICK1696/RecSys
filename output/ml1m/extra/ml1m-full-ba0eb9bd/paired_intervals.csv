@@ -1,0 +1,10 @@
+suite,population,model,noise_type,noise,history,outer,initialization,mixture_seed,folds,floor,grid,sampling,comparison,reference,metric,contrast,group,status,delta,ci_low,ci_high,n_seeds,n_users,bootstrap_samples,min_group_users,max_group_users
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,ok,-0.03366846203736036,-0.042736282263894164,-0.02490122401005177,5,1220,1000,1220,1220
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,ok,-0.0007342843181915142,-0.004471969672055319,0.0031923342438060606,5,1220,1000,1220,1220
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,ok,-0.03366175642934449,-0.04232510086936172,-0.02554532647710425,5,1220,1000,1220,1220
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,ok,-0.0007275787101756414,-0.0038066509060297794,0.0024494989469581573,5,1220,1000,1220,1220
+robustness,all,MultVAE,noisy_1,0.0,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,ok,-0.03293417771916885,-0.04092081582572034,-0.025230982543250905,5,1220,1000,1220,1220
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,ok,-0.025893292503860334,-0.034086183232198836,-0.018845537590580753,5,1220,1000,1220,1220
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,ok,0.00704088521530852,0.003443812296411007,0.011364123892911951,5,1220,1000,1220,1220
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,ok,-0.025237469515695065,-0.03292574183684243,-0.017918145394368215,5,1220,1000,1220,1220
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,ok,0.007696708203473786,0.0040917085710902796,0.011235569722599545,5,1220,1000,1220,1220

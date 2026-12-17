@@ -1,2 +1,2 @@
 protocol,dataset,scope,source_shape,seeds,populations,evaluated_users,suites,models,evaluations
-lastfm-full-37f3454d,Last.fm HetRec-2011,FULL ELIGIBLE COHORT,1883 × 17632,"42,43,44,45,46",all,1883–1883,robustness,"LightFM, MultVAE, cauchy, student, trim",150
+lastfm-full-59a67956,Last.fm HetRec-2011,FULL ELIGIBLE COHORT,1883 × 17632,"42,43,44,45,46",all,1854–1865,robustness,"LightFM, MultVAE, cauchy, student, trim",150

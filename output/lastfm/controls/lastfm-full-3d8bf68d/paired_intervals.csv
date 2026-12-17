@@ -1,0 +1,57 @@
+suite,population,model,noise_type,noise,history,outer,initialization,mixture_seed,folds,floor,grid,sampling,comparison,reference,metric,contrast,group,status,delta,ci_low,ci_high,n_seeds,n_users,bootstrap_samples,min_group_users,max_group_users
+alpha,all,cauchy,,0.0,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,ok,0.00848879380584324,0.005945517459206465,0.010708978258488478,5,1882,1000,1854,1865
+alpha,all,cauchy,,0.1,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,ok,0.008634692612432415,0.005516510142777062,0.011598936704372747,5,1882,1000,1854,1865
+alpha,all,cauchy,,0.2,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,ok,0.009117946272521268,0.006934303091851423,0.011324619585328585,5,1882,1000,1854,1865
+alpha,all,gaussian,,0.0,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,ok,0.00820983670431112,0.005621095306914034,0.010435378206629153,5,1882,1000,1854,1865
+alpha,all,gaussian,,0.1,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,ok,0.007897327991853364,0.005004321784788396,0.010534326081242322,5,1882,1000,1854,1865
+alpha,all,gaussian,,0.2,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,ok,0.008592853796068872,0.0064429548862765095,0.010863449300373095,5,1882,1000,1854,1865
+alpha,all,student,,0.0,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,ok,0.008022989404715533,0.005395691675450232,0.010244433590889734,5,1882,1000,1854,1865
+alpha,all,student,,0.1,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,ok,0.008426952576443882,0.005425353315869263,0.011140340983431862,5,1882,1000,1854,1865
+alpha,all,student,,0.2,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,ok,0.008702856353501154,0.006357667709121338,0.010976137076011543,5,1882,1000,1854,1865
+alpha,all,trim,,0.0,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,ok,0.008863945016711314,0.006467322683513077,0.011074739635896017,5,1882,1000,1854,1865
+alpha,all,trim,,0.1,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,ok,0.008707967479434824,0.0061842616636145434,0.011069265494271893,5,1882,1000,1854,1865
+alpha,all,trim,,0.2,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,ok,0.00881280218032979,0.0065816493511303585,0.010979769992855095,5,1882,1000,1854,1865
+alpha,all,unit,,0.0,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,ok,0.007852312381922393,0.005191994424336423,0.010201023801998022,5,1882,1000,1854,1865
+alpha,all,unit,,0.1,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,ok,0.008014421021017046,0.005234844340397152,0.010699430964173895,5,1882,1000,1854,1865
+alpha,all,unit,,0.2,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,ok,0.008111891841251103,0.0059708752329193345,0.010251108828667463,5,1882,1000,1854,1865
+crossfit,all,cauchy,,0.1,,,,,3,,,,crossfit - training errors,cauchy,ndcg,difference,all,ok,-5.367463458625948e-05,-0.0007093701758099524,0.0005767763248238604,5,1882,1000,1854,1865
+crossfit,all,gaussian,,0.1,,,,,3,,,,crossfit - training errors,gaussian,ndcg,difference,all,ok,-0.00019476611658446674,-0.0008957961297809137,0.00044632112260377523,5,1882,1000,1854,1865
+crossfit,all,student,,0.1,,,,,3,,,,crossfit - training errors,student,ndcg,difference,all,ok,-4.917159919857229e-05,-0.0007549621099720937,0.0007034000568960911,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.0,,,,,,0.02,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-7.995348895220846e-05,-0.0006126230209874933,0.00038982609866802684,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.0,,,,,,0.02,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,4.230240719816739e-06,0.0,2.191995986649549e-05,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.0,,,,,,0.1,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-4.345461697980731e-05,-0.000551337081257559,0.0004384793960132111,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.0,,,,,,0.1,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,4.230240719816739e-06,0.0,2.191995986649549e-05,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.0,,,,,,0.1,,,floor - 0.02,gaussian,ndcg,difference,all,ok,3.649887197240118e-05,-0.00012512989164369684,0.0002084681688287333,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.0,,,,,,0.1,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.0,,,,,,0.2,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-0.0001486730542041303,-0.0006523621436244731,0.00035499256524861033,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.0,,,,,,0.2,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.0,,,,,,0.2,,,floor - 0.02,gaussian,ndcg,difference,all,ok,-6.871956525192181e-05,-0.0003928393951123088,0.00026216238675531026,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.0,,,,,,0.2,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,-4.230240719816739e-06,-2.19199598664955e-05,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.0,,,,,,0.5,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-0.00010308549724001624,-0.0006513536430135943,0.00040107547534390587,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.0,,,,,,0.5,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.0,,,,,,0.5,,,floor - 0.02,gaussian,ndcg,difference,all,ok,-2.313200828780775e-05,-0.00048056803279195807,0.00039915065844661914,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.0,,,,,,0.5,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,-4.230240719816739e-06,-2.19199598664955e-05,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.0,,,,,,1.0,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-5.877959776151943e-05,-0.0003310125041966532,0.00016499511608575305,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.0,,,,,,1.0,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.0,,,,,,1.0,,,floor - 0.02,gaussian,ndcg,difference,all,ok,2.117389119068906e-05,-0.0004076784104403354,0.0004687322559475925,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.0,,,,,,1.0,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,-4.230240719816739e-06,-2.19199598664955e-05,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.1,,,,,,0.02,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-0.00019920687069696586,-0.0007755945322619606,0.00030290388886128686,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.1,,,,,,0.02,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.1,,,,,,0.1,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-0.0001054121941269223,-0.0006648895584234452,0.00035545426725917194,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.1,,,,,,0.1,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.1,,,,,,0.1,,,floor - 0.02,gaussian,ndcg,difference,all,ok,9.379467657004358e-05,-3.7213356871599706e-05,0.00024493695703102383,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.1,,,,,,0.1,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.1,,,,,,0.2,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-0.0002634826511857021,-0.0008671877225237691,0.00025807657173108434,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.1,,,,,,0.2,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.1,,,,,,0.2,,,floor - 0.02,gaussian,ndcg,difference,all,ok,-6.427578048873621e-05,-0.00034680236648472636,0.0002106932744235304,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.1,,,,,,0.2,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.1,,,,,,0.5,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-0.0001271695770945902,-0.0006655511754583807,0.00030488494191345956,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.1,,,,,,0.5,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,-0.0003973775890129796,-0.00258980566632597,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.1,,,,,,0.5,,,floor - 0.02,gaussian,ndcg,difference,all,ok,7.203729360237569e-05,-0.0003598160104818325,0.0005180510050433294,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.1,,,,,,0.5,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,-0.0003973775890129796,-0.00258980566632597,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.1,,,,,,1.0,,,gaussian floor - unit,unit,ndcg,difference,all,ok,2.3764114410392403e-05,-0.00015641098878189542,0.00021432746186508152,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.1,,,,,,1.0,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,1882,1000,51,63
+floor,all,gaussian,noisy_1,0.1,,,,,,1.0,,,floor - 0.02,gaussian,ndcg,difference,all,ok,0.0002229709851073583,-0.00026328605050815197,0.0008043331017653396,5,1882,1000,1854,1865
+floor,all,gaussian,noisy_1,0.1,,,,,,1.0,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,1882,1000,51,63
+sampling,all,gaussian,,0.1,,,,,,,,popularity,popularity - uniform,gaussian,ndcg,difference,all,ok,-0.0002850026028872155,-0.0019589474569250754,0.0013041055039669511,5,1882,1000,1854,1865
+sampling,all,unit,,0.1,,,,,,,,popularity,popularity - uniform,unit,ndcg,difference,all,ok,-5.5073408342241455e-05,-0.0018937641190179112,0.001740202190018167,5,1882,1000,1854,1865

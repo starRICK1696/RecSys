@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Sequence
 
 import numpy as np
 import numpy.typing as npt
@@ -45,22 +44,16 @@ class InteractionDataset:
 def split_interactions(
     interactions: sp.spmatrix,
     *,
-    validation_per_user: int = 1,
-    test_per_user: int = 1,
     seed: int = 42,
     name: str = "dataset",
     timestamps: sp.csr_matrix | None = None,
 ) -> InteractionDataset:
-    """Keep at least one train event and reserve test before validation.
-
-    Without timestamps, sample uniformly. Otherwise hold out the latest events,
-    using the seed only to order interactions with equal timestamps.
-    """
-    if validation_per_user < 0 or test_per_user < 0:
-        raise ValueError("holdout counts must be non-negative")
+    """Split globally at 80% and 90%, keeping equal timestamps together."""
     matrix = _binary_csr(interactions)
-    rng = np.random.default_rng(seed)
-    if timestamps is not None:
+    if timestamps is None:
+        order = np.random.default_rng(seed).permutation(matrix.nnz)
+        first, second = int(0.8 * matrix.nnz), int(0.9 * matrix.nnz)
+    else:
         timestamps = timestamps.sorted_indices()
         if (
             timestamps.shape != matrix.shape
@@ -69,47 +62,26 @@ def split_interactions(
             or not np.isfinite(timestamps.data).all()
         ):
             raise ValueError("timestamps must match every interaction")
-    train_rows: list[int] = []
-    train_cols: list[int] = []
-    val_rows: list[int] = []
-    val_cols: list[int] = []
-    test_rows: list[int] = []
-    test_cols: list[int] = []
+        order = np.argsort(timestamps.data, kind="stable")
+        times = timestamps.data[order]
+        cuts = np.flatnonzero(times[1:] != times[:-1]) + 1
+        if cuts.size < 2:
+            raise ValueError("GTS requires at least three distinct timestamps")
+        first = cuts[np.argmin(abs(cuts[:-1] - 0.8 * matrix.nnz))]
+        remaining = cuts[cuts > first]
+        second = remaining[np.argmin(abs(remaining - 0.9 * matrix.nnz))]
 
-    for user in range(matrix.shape[0]):
-        items = matrix.indices[matrix.indptr[user] : matrix.indptr[user + 1]].copy()
-        if timestamps is None:
-            rng.shuffle(items)
-        else:
-            # Shuffle before stable sorting so ties do not favor low item IDs.
-            start, end = matrix.indptr[user : user + 2]
-            times = timestamps.data[start:end]
-            order = rng.permutation(items.size)
-            items = items[order[np.argsort(times[order], kind="stable")[::-1]]]
-        available = max(0, items.size - 1)
-        n_test = min(test_per_user, available)
-        available -= n_test
-        n_val = min(validation_per_user, available)
-        test_items = items[:n_test]
-        val_items = items[n_test : n_test + n_val]
-        train_items = items[n_test + n_val :]
-        train_rows.extend([user] * train_items.size)
-        train_cols.extend(train_items.tolist())
-        val_rows.extend([user] * val_items.size)
-        val_cols.extend(val_items.tolist())
-        test_rows.extend([user] * test_items.size)
-        test_cols.extend(test_items.tolist())
+    rows, cols = matrix.nonzero()
 
-    shape = matrix.shape
-
-    def build(rows: Sequence[int], cols: Sequence[int]) -> sp.csr_matrix:
-        values = np.ones(len(rows), dtype=np.float32)
-        return sp.csr_matrix((values, (rows, cols)), shape=shape)
+    def build(indices: np.ndarray) -> sp.csr_matrix:
+        return sp.csr_matrix(
+            (matrix.data[indices], (rows[indices], cols[indices])), shape=matrix.shape
+        )
 
     return InteractionDataset(
-        train=build(train_rows, train_cols),
-        validation=build(val_rows, val_cols),
-        test=build(test_rows, test_cols),
+        train=build(order[:first]),
+        validation=build(order[first:second]),
+        test=build(order[second:]),
         name=name,
     )
 

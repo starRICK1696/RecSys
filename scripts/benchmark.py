@@ -48,6 +48,8 @@ def completed(args, sources):
         for key, value in vars(args).items()
         if key not in {"output", "data"} and manifest["args"].get(key) != value
     ]
+    if manifest.get("protocol", {}).get("split", "").startswith(("per-user", "random per-user")):
+        changed.append("split protocol")
     if manifest["source_files"] != sources:
         changed.append("source_files")
     if changed:

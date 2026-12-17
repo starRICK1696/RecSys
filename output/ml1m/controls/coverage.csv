@@ -1,2 +1,2 @@
 protocol,dataset,scope,source_shape,seeds,populations,evaluated_users,suites,models,evaluations
-ml1m-full-92e0a870,MovieLens-1M,FULL ELIGIBLE COHORT,6035 × 3533,"42,43,44,45,46",all,6035–6035,"alpha, crossfit, floor, sampling, stability","cauchy, gaussian, student, trim, unit",485
+ml1m-full-f49225c2,MovieLens-1M,FULL ELIGIBLE COHORT,6035 × 3533,"42,43,44,45,46",all,1220–1220,"alpha, crossfit, floor, sampling, stability","cauchy, gaussian, student, trim, unit",485

@@ -1,0 +1,251 @@
+suite,population,model,noise_type,noise,history,outer,initialization,mixture_seed,folds,floor,grid,sampling,comparison,reference,metric,contrast,group,status,delta,ci_low,ci_high,n_seeds,n_users,bootstrap_samples,min_group_users,max_group_users
+alpha,all,cauchy,,0.0,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,ok,0.0019463077363262812,-0.0027172948221193542,0.008123972590746896,5,54,1000,54,54
+alpha,all,cauchy,,0.1,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,ok,0.0032863789101636653,-0.0006991292671956013,0.010508135015769773,5,54,1000,54,54
+alpha,all,cauchy,,0.2,,,,,,,expanded,,expanded alpha - original,cauchy,ndcg,difference,all,ok,0.006481415885044399,0.0,0.017597234896678082,5,54,1000,54,54
+alpha,all,gaussian,,0.0,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,ok,0.0008446977592963159,-0.014100742233717843,0.014212558288518848,5,54,1000,54,54
+alpha,all,gaussian,,0.1,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,ok,0.002157259942550856,-0.009965421527121165,0.014410251719710313,5,54,1000,54,54
+alpha,all,gaussian,,0.2,,,,,,,expanded,,expanded alpha - original,gaussian,ndcg,difference,all,ok,-0.0002141622903284804,-0.01477030782565163,0.012829615451170723,5,54,1000,54,54
+alpha,all,student,,0.0,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,ok,0.0010585649037519605,-0.006055135326114876,0.0074038289325200355,5,54,1000,54,54
+alpha,all,student,,0.1,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,ok,0.0014398179556442214,-0.005140802616452918,0.009052897739355071,5,54,1000,54,54
+alpha,all,student,,0.2,,,,,,,expanded,,expanded alpha - original,student,ndcg,difference,all,ok,0.0014155495279533463,-0.004033885939763572,0.00823413921307522,5,54,1000,54,54
+alpha,all,trim,,0.0,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,ok,0.010746480101401236,-0.0007031682127874886,0.023062643668914102,5,54,1000,54,54
+alpha,all,trim,,0.1,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,ok,0.01093230118252669,-0.003927130069022657,0.025573666998158415,5,54,1000,54,54
+alpha,all,trim,,0.2,,,,,,,expanded,,expanded alpha - original,trim,ndcg,difference,all,ok,0.014047103232745,0.0020825861491436505,0.027480120598526808,5,54,1000,54,54
+alpha,all,unit,,0.0,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,ok,0.016073824239264227,0.003967023426343519,0.02977700086399902,5,54,1000,54,54
+alpha,all,unit,,0.1,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,ok,0.015816396669531815,0.004283004796767607,0.02754239044774652,5,54,1000,54,54
+alpha,all,unit,,0.2,,,,,,,expanded,,expanded alpha - original,unit,ndcg,difference,all,ok,0.01779193116635403,0.0044870509274875245,0.032399877175355446,5,54,1000,54,54
+crossfit,all,cauchy,,0.1,,,,,3,,,,crossfit - training errors,cauchy,ndcg,difference,all,ok,0.007360798613000208,-0.004725936689695661,0.021059427381905086,5,54,1000,54,54
+crossfit,all,gaussian,,0.1,,,,,3,,,,crossfit - training errors,gaussian,ndcg,difference,all,ok,0.013578749632951886,0.000615409723927191,0.028497021758648555,5,54,1000,54,54
+crossfit,all,student,,0.1,,,,,3,,,,crossfit - training errors,student,ndcg,difference,all,ok,0.011820510920966929,0.0016110174859095784,0.02233892831914606,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.0,,,,,,0.02,,,gaussian floor - unit,unit,ndcg,difference,all,ok,0.00481208199455571,-0.012951126577176486,0.01804656266184995,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.0,,,,,,0.02,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.0,,,,,,0.1,,,gaussian floor - unit,unit,ndcg,difference,all,ok,0.006167307018206701,-0.011076451225696077,0.019564418780968037,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.0,,,,,,0.1,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.0,,,,,,0.1,,,floor - 0.02,gaussian,ndcg,difference,all,ok,0.001355225023650992,-0.000908188280434764,0.0038266907987685563,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.0,,,,,,0.1,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.0,,,,,,0.2,,,gaussian floor - unit,unit,ndcg,difference,all,ok,0.0033419630006922578,-0.011187483873012771,0.014344661329776682,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.0,,,,,,0.2,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.0,,,,,,0.2,,,floor - 0.02,gaussian,ndcg,difference,all,ok,-0.0014701189938634528,-0.008330747537601593,0.005174500379735021,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.0,,,,,,0.2,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.0,,,,,,0.5,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-0.0035249471642705464,-0.015584476451942601,0.00785182958567001,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.0,,,,,,0.5,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.0,,,,,,0.5,,,floor - 0.02,gaussian,ndcg,difference,all,ok,-0.008337029158826257,-0.02292035907586709,0.0071431977407186405,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.0,,,,,,0.5,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.0,,,,,,1.0,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-0.009910350570216424,-0.024489715661587096,0.000758884031454774,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.0,,,,,,1.0,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.0,,,,,,1.0,,,floor - 0.02,gaussian,ndcg,difference,all,ok,-0.014722432564772136,-0.03367798718763165,0.005209419593247236,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.0,,,,,,1.0,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.1,,,,,,0.02,,,gaussian floor - unit,unit,ndcg,difference,all,ok,0.008205302973960736,-0.006098136084604709,0.021661879266795424,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.1,,,,,,0.02,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,-0.002007231964897554,-0.010839052610446794,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.1,,,,,,0.1,,,gaussian floor - unit,unit,ndcg,difference,all,ok,0.00669202850545821,-0.006892171674282833,0.01980684168429416,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.1,,,,,,0.1,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,-0.002007231964897554,-0.010839052610446794,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.1,,,,,,0.1,,,floor - 0.02,gaussian,ndcg,difference,all,ok,-0.0015132744685025256,-0.004622442911425178,0.0009292338633844369,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.1,,,,,,0.1,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.1,,,,,,0.2,,,gaussian floor - unit,unit,ndcg,difference,all,ok,0.004226119385071581,-0.006368272297691392,0.01675137372796625,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.1,,,,,,0.2,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,-0.002007231964897554,-0.010839052610446794,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.1,,,,,,0.2,,,floor - 0.02,gaussian,ndcg,difference,all,ok,-0.003979183588889154,-0.01271397513734818,0.004062357868634718,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.1,,,,,,0.2,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.1,,,,,,0.5,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-0.003540388837750233,-0.01607742114392672,0.008170777403565782,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.1,,,,,,0.5,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,0.0002132326244610097,0.0,0.0011514561720894524,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.1,,,,,,0.5,,,floor - 0.02,gaussian,ndcg,difference,all,ok,-0.011745691811710967,-0.02816928365479467,0.0034857417343750917,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.1,,,,,,0.5,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.002220464589358564,0.0,0.011990508782536245,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.1,,,,,,1.0,,,gaussian floor - unit,unit,ndcg,difference,all,ok,-0.008898887456992289,-0.025398442687749916,0.004187040320122685,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.1,,,,,,1.0,,,gaussian floor - unit,unit,ndcg,difference,low_popularity,ok,0.000337114351438232,0.0,0.001820417497766453,5,54,1000,9,9
+floor,all,gaussian,noisy_1,0.1,,,,,,1.0,,,floor - 0.02,gaussian,ndcg,difference,all,ok,-0.01710419043095302,-0.03955221973643988,0.004074137861596597,5,54,1000,54,54
+floor,all,gaussian,noisy_1,0.1,,,,,,1.0,,,floor - 0.02,gaussian,ndcg,difference,low_popularity,ok,0.0023443463163357863,0.0,0.012659470108213245,5,54,1000,9,9
+hybrid,eligible20,CF weights,,,10,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,ok,0.01120598778882402,-0.0033076868307978,0.026753105889211117,5,37,1000,37,37
+hybrid,eligible20,CF weights,,,20,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,ok,0.014028972002552242,-0.006587133167652349,0.03338022319353813,5,37,1000,37,37
+hybrid,eligible20,CF weights,,,5,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,ok,0.005885268075514228,-0.00907969493852232,0.021089494335631776,5,37,1000,37,37
+hybrid,eligible20,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,ok,0.008644327322463759,0.0011827654660669694,0.01622426241954267,5,37,1000,37,37
+hybrid,eligible20,Hybrid unit,,,10,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,ok,0.00013231571987194622,-0.0073719125082989355,0.0046986150875880555,5,37,1000,37,37
+hybrid,eligible20,Hybrid unit,,,10,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,ok,-0.002224698590816477,-0.02801276868965261,0.024780981990064385,5,37,1000,37,37
+hybrid,eligible20,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,ok,0.00560743759022227,-0.0019824382371881203,0.014231711975787573,5,37,1000,37,37
+hybrid,eligible20,Hybrid unit,,,20,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,ok,0.004210352125591554,-0.003119105939116115,0.012847610611633057,5,37,1000,37,37
+hybrid,eligible20,Hybrid unit,,,20,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,ok,-0.004080349941525667,-0.03235930423189307,0.0239175640330862,5,37,1000,37,37
+hybrid,eligible20,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,ok,0.00292042694273853,-0.0076854484682516155,0.013434471899392841,5,37,1000,37,37
+hybrid,eligible20,Hybrid unit,,,5,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,ok,-0.003910108327097738,-0.02102557665894609,0.008213087024695998,5,37,1000,37,37
+hybrid,eligible20,Hybrid unit,,,5,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,ok,-0.00371948194024143,-0.026169649710753327,0.01525141800528613,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,ok,0.0031498998954770084,-0.003562633766969859,0.010572065671813586,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,10,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,ok,0.005711560361837271,-0.008848841834663768,0.019764304172865354,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,10,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,ok,0.0026310328471926686,-0.0026285897254321724,0.007771655312619775,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,10,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,ok,-0.006463642113004366,-0.03062801811125662,0.018389998737020064,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,ok,0.007928440663417663,-0.0007237970095601574,0.019017431460161924,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,20,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,ok,0.01634997507574764,-0.003948586316358248,0.03727862181307179,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,20,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,ok,0.005811125373758772,-0.004789360232690857,0.01833833673401676,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,20,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,ok,0.005630821179557517,-0.027306605954147054,0.03944755152039201,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,ok,0.0022627980797093987,-0.010035406708980604,0.012898423156183794,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,5,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,ok,0.0052276392124851,-0.014294785951152605,0.027364732493427395,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,5,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,ok,-0.002143837719474554,-0.015260200458706682,0.008515982662016041,5,37,1000,37,37
+hybrid,eligible20,Hybrid weights,,,5,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,ok,-0.0029778659588125043,-0.028155267168936484,0.01955010963508625,5,37,1000,37,37
+hybrid,eligible20,LightFM genres,,,10,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,ok,-0.0027794619652194144,-0.0406476518328587,0.030742709416609053,5,37,1000,37,37
+hybrid,eligible20,LightFM genres,,,20,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,ok,-0.010933598276463133,-0.04918199588428762,0.024648216153271327,5,37,1000,37,37
+hybrid,eligible20,LightFM genres,,,5,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,ok,0.0001517375470902204,-0.029973558810788985,0.02900703857735418,5,37,1000,37,37
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,all,ok,0.00481208199455571,-0.012951126577176486,0.01804656266184995,5,54,1000,54,54
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_0,ok,-0.004620004425288841,-0.030358089267649956,0.019129023868080432,5,54,999,9,9
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_1,ok,0.00040349562481621913,-0.06604184657143691,0.0600793189966951,5,54,986,4,4
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_2,ok,-0.008311098593607019,-0.050594932385887255,0.018073246046596575,5,54,985,4,4
+natural,all,CF weights,,,,,,,,,,,CF weights - CF unit,CF unit,ndcg,difference,natural_3,ok,0.009001699443480301,-0.012412874500154353,0.02738167030149221,5,54,1000,37,37
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,all,ok,0.002768325616363983,-0.008444433182700627,0.013401168852590396,5,54,1000,54,54
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_0,ok,0.00296557839822819,-0.0342551282573681,0.04630464646910179,5,54,999,9,9
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_1,ok,0.012626322067166306,-0.09604426135139352,0.12618220990073115,5,54,986,4,4
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_2,ok,0.0026942455688144817,-0.023480714205308294,0.030854506457682482,5,54,985,4,4
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF unit,CF unit,ndcg,difference,natural_3,ok,0.0016626245177210335,-0.007914352742473036,0.011971733190883264,5,54,1000,37,37
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,all,ok,0.00041250655705372935,-0.013590988959729062,0.011646273192550304,5,54,1000,54,54
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_0,ok,-0.011303128639261075,-0.0789638001613157,0.044755578943608154,5,54,999,9,9
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_1,ok,0.0012598795612098646,-0.09468395338593019,0.09663612259655632,5,54,986,4,4
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_2,ok,0.0007272521946433252,-0.033868863668848094,0.03660774821795181,5,54,985,4,4
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - Shuffled genres unit,Shuffled genres unit,ndcg,difference,natural_3,ok,0.0031366212111037387,-0.006550443263195727,0.014330872133777567,5,54,1000,37,37
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,all,ok,0.015243772656042084,-0.012732343757900394,0.04281233085938934,5,54,1000,54,54
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_0,ok,0.01275942810706943,-0.0320402328983821,0.06309101783949832,5,54,999,9,9
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_1,ok,0.008670941428495227,-0.11666473883173697,0.10848279822027704,5,54,986,4,4
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_2,ok,-0.014715619468190538,-0.17821051457241616,0.08898860342019875,5,54,985,4,4
+natural,all,Hybrid unit,,,,,,,,,,,Hybrid unit - CF matched dimension unit,CF matched dimension unit,ndcg,difference,natural_3,ok,0.019797502233011587,-0.009707423151246812,0.05575957666454685,5,54,1000,37,37
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,all,ok,0.008569248481636768,-0.0020652247255355,0.022742826684574346,5,54,1000,54,54
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_0,ok,0.012657687253201008,-0.020160849903288737,0.054841820218807666,5,54,999,9,9
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_1,ok,0.013010761398737927,-0.048975489804691776,0.1068474094151092,5,54,986,4,4
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_2,ok,0.006519377633096607,-0.02316378999715878,0.054526569437049255,5,54,985,4,4
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF weights,CF weights,ndcg,difference,natural_3,ok,0.007316207475736169,-0.002454608828658067,0.02344986020253758,5,54,1000,37,37
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,all,ok,0.010613004859828492,-0.004033296337622045,0.02688271335151125,5,54,1000,54,54
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_0,ok,0.0050721044296839785,-0.01319359328186176,0.02900497506751623,5,54,999,9,9
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_1,ok,0.0007879349563878382,-0.04488821751520217,0.051834665341417986,5,54,986,4,4
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_2,ok,-0.004485966529324895,-0.03127564473273635,0.012341643890636227,5,54,985,4,4
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Hybrid unit,Hybrid unit,ndcg,difference,natural_3,ok,0.014655282401495436,-0.006710399367603737,0.03744891389334632,5,54,1000,37,37
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,all,ok,0.005604749866742728,-0.006066247028622961,0.02256965842784574,5,54,1000,54,54
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_0,ok,0.004707248487833455,-0.03292840708493328,0.05114421207284231,5,54,999,9,9
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_1,ok,0.013500844764282338,-0.05789084736035573,0.10778403629455062,5,54,986,4,4
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_2,ok,0.003679753431727003,-0.020971468881274467,0.03297943720425188,5,54,985,4,4
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - Shuffled genres,Shuffled genres,ndcg,difference,natural_3,ok,0.005177536854853213,-0.0044624565216549025,0.023114488534331328,5,54,1000,37,37
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,all,ok,0.030316246762591974,0.003270189984192538,0.06027838361027836,5,54,1000,54,54
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_0,ok,0.0364228469217737,-0.0033796527316894724,0.09561224827570951,5,54,999,9,9
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_1,ok,0.033859529028041666,-0.030479856808279984,0.11242603920683157,5,54,986,4,4
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_2,ok,0.0015263856642399251,-0.07261671701494107,0.06819974489285163,5,54,985,4,4
+natural,all,Hybrid weights,,,,,,,,,,,Hybrid weights - CF matched dimension,CF matched dimension,ndcg,difference,natural_3,ok,0.031560217408510186,-0.0012203156254305984,0.06789021974470609,5,54,1000,37,37
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,all,ok,-0.00764672172150338,-0.03738152573248832,0.018727318183740894,5,54,1000,54,54
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_0,ok,0.024015349098632736,-0.031125691848184898,0.08466356204855392,5,54,999,9,9
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_1,ok,-0.055996278986712944,-0.2532376968071615,0.06843589528832963,5,54,986,4,4
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_2,ok,0.02102485054142065,-0.012599921005245625,0.07358474748237563,5,54,985,4,4
+natural,all,LightFM genres,,,,,,,,,,,LightFM genres - LightFM CF,LightFM CF,ndcg,difference,natural_3,ok,-0.013220956785613728,-0.05111098177520078,0.02006007829355662,5,54,1000,37,37
+robustness,all,EASE,noisy_0,0.1,,,,,,,,,EASE - unit,unit,ndcg,difference,all,ok,-0.007331159354614839,-0.050563464300428546,0.036148357009810186,5,54,1000,54,54
+robustness,all,EASE,noisy_0,0.1,,,,,,,,,EASE - unit,unit,ndcg,difference,low_popularity,ok,0.07682130146236278,0.0,0.23461679901646126,5,54,1000,9,9
+robustness,all,EASE,noisy_0,0.1,,,,,,,,,noise change: EASE - unit,unit,ndcg,difference_in_differences,all,ok,0.008961043790827319,-0.011157903101072283,0.028495092552295383,5,54,1000,54,54
+robustness,all,EASE,noisy_0,0.2,,,,,,,,,EASE - unit,unit,ndcg,difference,all,ok,-0.008822245996008492,-0.05507941143568041,0.0328800785344628,5,54,1000,54,54
+robustness,all,EASE,noisy_0,0.2,,,,,,,,,EASE - unit,unit,ndcg,difference,low_popularity,ok,0.07537635033909576,-0.017036628873783394,0.2360213096215041,5,54,1000,9,9
+robustness,all,EASE,noisy_0,0.2,,,,,,,,,noise change: EASE - unit,unit,ndcg,difference_in_differences,all,ok,0.007469957149433664,-0.016264895093666337,0.03156317248317445,5,54,1000,54,54
+robustness,all,EASE,noisy_1,0.0,,,,,,,,,EASE - unit,unit,ndcg,difference,all,ok,-0.016292203145442156,-0.060134201944063,0.03033514523458768,5,54,1000,54,54
+robustness,all,EASE,noisy_1,0.0,,,,,,,,,EASE - unit,unit,ndcg,difference,low_popularity,ok,0.06802290589265982,-0.009361800268759638,0.22776940943288623,5,54,1000,9,9
+robustness,all,EASE,noisy_1,0.1,,,,,,,,,EASE - unit,unit,ndcg,difference,all,ok,-0.022650964362863936,-0.05731065344077146,0.014545342870269276,5,54,1000,54,54
+robustness,all,EASE,noisy_1,0.1,,,,,,,,,EASE - unit,unit,ndcg,difference,low_popularity,ok,0.009255175280422544,-0.009032543842038995,0.04071367092145707,5,54,1000,9,9
+robustness,all,EASE,noisy_1,0.1,,,,,,,,,noise change: EASE - unit,unit,ndcg,difference_in_differences,all,ok,-0.006358761217421774,-0.04000228025818609,0.03064943583008796,5,54,1000,54,54
+robustness,all,EASE,noisy_1,0.2,,,,,,,,,EASE - unit,unit,ndcg,difference,all,ok,-0.03510343078016279,-0.07380498945444752,0.0014731793165140188,5,54,1000,54,54
+robustness,all,EASE,noisy_1,0.2,,,,,,,,,EASE - unit,unit,ndcg,difference,low_popularity,ok,0.01117631551076408,-0.01395953738647505,0.04757750077343616,5,54,1000,9,9
+robustness,all,EASE,noisy_1,0.2,,,,,,,,,noise change: EASE - unit,unit,ndcg,difference_in_differences,all,ok,-0.01881122763472064,-0.0531786567720487,0.013744054639830574,5,54,1000,54,54
+robustness,all,LightFM,noisy_0,0.1,,,,,,,,,LightFM - unit,unit,ndcg,difference,all,ok,0.033187251927551245,0.011053120431454136,0.05873290866706987,5,54,1000,54,54
+robustness,all,LightFM,noisy_0,0.1,,,,,,,,,LightFM - unit,unit,ndcg,difference,low_popularity,ok,0.002220464589358564,0.0,0.01090897851592963,5,54,1000,9,9
+robustness,all,LightFM,noisy_0,0.1,,,,,,,,,noise change: LightFM - unit,unit,ndcg,difference_in_differences,all,ok,0.003636718455045082,-0.020362778977223436,0.02340068681915599,5,54,1000,54,54
+robustness,all,LightFM,noisy_0,0.2,,,,,,,,,LightFM - unit,unit,ndcg,difference,all,ok,0.03434189562731497,0.009725745461656922,0.0644489550168615,5,54,1000,54,54
+robustness,all,LightFM,noisy_0,0.2,,,,,,,,,LightFM - unit,unit,ndcg,difference,low_popularity,ok,-0.004541831057521914,-0.025182831131438467,0.0,5,54,1000,9,9
+robustness,all,LightFM,noisy_0,0.2,,,,,,,,,noise change: LightFM - unit,unit,ndcg,difference_in_differences,all,ok,0.004791362154808806,-0.022683997917449263,0.030376075215180053,5,54,1000,54,54
+robustness,all,LightFM,noisy_1,0.0,,,,,,,,,LightFM - unit,unit,ndcg,difference,all,ok,0.029550533472506156,0.0013233285176130205,0.06513162604941528,5,54,1000,54,54
+robustness,all,LightFM,noisy_1,0.0,,,,,,,,,LightFM - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+robustness,all,LightFM,noisy_1,0.1,,,,,,,,,LightFM - unit,unit,ndcg,difference,all,ok,0.029742180368248945,-0.0021681482993700795,0.0638569088659939,5,54,1000,54,54
+robustness,all,LightFM,noisy_1,0.1,,,,,,,,,LightFM - unit,unit,ndcg,difference,low_popularity,ok,-0.002007231964897554,-0.010839052610446794,0.0,5,54,1000,9,9
+robustness,all,LightFM,noisy_1,0.1,,,,,,,,,noise change: LightFM - unit,unit,ndcg,difference_in_differences,all,ok,0.00019164689574278568,-0.0249944225170769,0.022186527113505085,5,54,1000,54,54
+robustness,all,LightFM,noisy_1,0.2,,,,,,,,,LightFM - unit,unit,ndcg,difference,all,ok,0.023956783117655263,-0.0034617366525766208,0.05979545707929154,5,54,1000,54,54
+robustness,all,LightFM,noisy_1,0.2,,,,,,,,,LightFM - unit,unit,ndcg,difference,low_popularity,ok,-0.0031021194192166774,-0.01675144486377006,0.0,5,54,1000,9,9
+robustness,all,LightFM,noisy_1,0.2,,,,,,,,,noise change: LightFM - unit,unit,ndcg,difference_in_differences,all,ok,-0.005593750354850895,-0.031779553270776674,0.01807740667877936,5,54,1000,54,54
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,MultVAE - unit,unit,ndcg,difference,all,ok,-0.04400191516667524,-0.08332439004130926,-0.007883939852611672,5,54,1000,54,54
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,MultVAE - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,noise change: MultVAE - unit,unit,ndcg,difference_in_differences,all,ok,0.005084226796950122,-0.00966456347211836,0.016873768187814844,5,54,1000,54,54
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,MultVAE - unit,unit,ndcg,difference,all,ok,-0.05014085867083199,-0.08769827314371893,-0.014992674272441879,5,54,1000,54,54
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,MultVAE - unit,unit,ndcg,difference,low_popularity,ok,-0.004541831057521914,-0.025182831131438467,0.0,5,54,1000,9,9
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,noise change: MultVAE - unit,unit,ndcg,difference_in_differences,all,ok,-0.0010547167072066312,-0.014759785926113104,0.012975374018575457,5,54,1000,54,54
+robustness,all,MultVAE,noisy_1,0.0,,,,,,,,,MultVAE - unit,unit,ndcg,difference,all,ok,-0.04908614196362536,-0.0898370061469075,-0.007892287084219322,5,54,1000,54,54
+robustness,all,MultVAE,noisy_1,0.0,,,,,,,,,MultVAE - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,MultVAE - unit,unit,ndcg,difference,all,ok,-0.039312087251089624,-0.07582432987544668,-0.002442463418525384,5,54,1000,54,54
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,MultVAE - unit,unit,ndcg,difference,low_popularity,ok,-0.002007231964897554,-0.010839052610446794,0.0,5,54,1000,9,9
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,noise change: MultVAE - unit,unit,ndcg,difference_in_differences,all,ok,0.009774054712535743,-0.0025739739058747288,0.022293873476435112,5,54,1000,54,54
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,MultVAE - unit,unit,ndcg,difference,all,ok,-0.042954688644509145,-0.08382755355482502,0.0005892628542975081,5,54,1000,54,54
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,MultVAE - unit,unit,ndcg,difference,low_popularity,ok,-0.0031021194192166774,-0.01675144486377006,0.0,5,54,1000,9,9
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,noise change: MultVAE - unit,unit,ndcg,difference_in_differences,all,ok,0.006131453319116203,-0.009451500965509476,0.02039534755768081,5,54,1000,54,54
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,ok,0.005200071522592004,-0.027763703084652872,0.03830703838442136,5,54,1000,54,54
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,ok,0.0026692367955122513,0.0,0.016015420773073507,5,54,1000,9,9
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,ok,0.0007401587567492532,-0.022833210412157738,0.02176941005558734,5,54,1000,54,54
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,ok,-0.004004999611918305,-0.03832923232737417,0.028260416249563304,5,54,1000,54,54
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,ok,0.016775150209431648,-0.020438239758848613,0.061768721011958794,5,54,1000,9,9
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,ok,-0.00846491237776106,-0.03674818100340661,0.014539085245362626,5,54,1000,54,54
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,ok,0.004459912765842753,-0.03775027900608662,0.05247493351009822,5,54,1000,54,54
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,ok,0.02369796036835069,-0.011255428924373777,0.06383274088599218,5,54,1000,54,54
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,ok,0.013656516423779755,-0.009032543842038995,0.054386171416634474,5,54,1000,9,9
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,ok,0.01923804760250794,-0.004062539741169244,0.039755209707228074,5,54,1000,54,54
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,ok,0.0007476188619609123,-0.03580247853910716,0.039773273549025503,5,54,1000,54,54
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,ok,0.006260509121386056,-0.013974107519258039,0.03267708474879891,5,54,1000,9,9
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,ok,-0.003712293903881837,-0.03219406786543302,0.021972957575488707,5,54,1000,54,54
+robustness,all,cauchy,noisy_0,0.1,,,,,,,,,cauchy - unit,unit,ndcg,difference,all,ok,0.007756010901443325,-0.004691147273361706,0.020501621115160417,5,54,1000,54,54
+robustness,all,cauchy,noisy_0,0.1,,,,,,,,,cauchy - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+robustness,all,cauchy,noisy_0,0.1,,,,,,,,,noise change: cauchy - unit,unit,ndcg,difference_in_differences,all,ok,0.008403228110579013,-0.006148940371686628,0.0246474206404895,5,54,1000,54,54
+robustness,all,cauchy,noisy_0,0.1,,,,,,,,,cauchy - gaussian,gaussian,ndcg,difference,all,ok,0.006004503040699986,-0.005363363987419519,0.020206632904113567,5,54,1000,54,54
+robustness,all,cauchy,noisy_0,0.2,,,,,,,,,cauchy - unit,unit,ndcg,difference,all,ok,0.0012448652846707192,-0.010169873671569574,0.013989698119074209,5,54,1000,54,54
+robustness,all,cauchy,noisy_0,0.2,,,,,,,,,cauchy - unit,unit,ndcg,difference,low_popularity,ok,-0.004541831057521914,-0.025182831131438467,0.0,5,54,1000,9,9
+robustness,all,cauchy,noisy_0,0.2,,,,,,,,,noise change: cauchy - unit,unit,ndcg,difference_in_differences,all,ok,0.001892082493806411,-0.014311803604311701,0.020383370527040822,5,54,1000,54,54
+robustness,all,cauchy,noisy_0,0.2,,,,,,,,,cauchy - gaussian,gaussian,ndcg,difference,all,ok,0.007775853863482912,-0.007606265374391008,0.02435461418456268,5,54,1000,54,54
+robustness,all,cauchy,noisy_1,0.0,,,,,,,,,cauchy - unit,unit,ndcg,difference,all,ok,-0.0006472172091356906,-0.015231197104070785,0.012255570798521565,5,54,1000,54,54
+robustness,all,cauchy,noisy_1,0.0,,,,,,,,,cauchy - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+robustness,all,cauchy,noisy_1,0.0,,,,,,,,,cauchy - gaussian,gaussian,ndcg,difference,all,ok,-0.005459299203691402,-0.016627360618292623,0.00651757823568455,5,54,1000,54,54
+robustness,all,cauchy,noisy_1,0.1,,,,,,,,,cauchy - unit,unit,ndcg,difference,all,ok,0.006022141458559289,-0.004417810187208671,0.016466629821491285,5,54,1000,54,54
+robustness,all,cauchy,noisy_1,0.1,,,,,,,,,cauchy - unit,unit,ndcg,difference,low_popularity,ok,0.0002132326244610097,0.0,0.0011514561720894524,5,54,1000,9,9
+robustness,all,cauchy,noisy_1,0.1,,,,,,,,,noise change: cauchy - unit,unit,ndcg,difference_in_differences,all,ok,0.00666935866769498,-0.0055575053401137565,0.019886754568771994,5,54,1000,54,54
+robustness,all,cauchy,noisy_1,0.1,,,,,,,,,cauchy - gaussian,gaussian,ndcg,difference,all,ok,-0.002183161515401446,-0.015517649514263729,0.010830088594115555,5,54,1000,54,54
+robustness,all,cauchy,noisy_1,0.2,,,,,,,,,cauchy - unit,unit,ndcg,difference,all,ok,0.007668584907268286,-0.006710527361167234,0.021250203087377094,5,54,1000,54,54
+robustness,all,cauchy,noisy_1,0.2,,,,,,,,,cauchy - unit,unit,ndcg,difference,low_popularity,ok,0.002453436136338878,-0.015953757013114342,0.030952862803207703,5,54,1000,9,9
+robustness,all,cauchy,noisy_1,0.2,,,,,,,,,noise change: cauchy - unit,unit,ndcg,difference_in_differences,all,ok,0.008315802116403977,-0.005564192514699002,0.021325706480054656,5,54,1000,54,54
+robustness,all,cauchy,noisy_1,0.2,,,,,,,,,cauchy - gaussian,gaussian,ndcg,difference,all,ok,0.004213368888873284,-0.012661148509986196,0.019201844203391584,5,54,1000,54,54
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,ok,0.001751507860743337,-0.014325870109073317,0.018058740786712553,5,54,1000,54,54
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,ok,-0.003060574133812373,-0.016650788694658455,0.010643886157401273,5,54,1000,54,54
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,ok,-0.006530988578812196,-0.02481826429246222,0.009419006356752274,5,54,1000,54,54
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,ok,-0.004541831057521914,-0.025182831131438467,0.0,5,54,1000,9,9
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,ok,-0.011343070573367905,-0.026633214871970012,0.004105909598148055,5,54,1000,54,54
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,ok,0.00481208199455571,-0.012951126577176486,0.01804656266184995,5,54,1000,54,54
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,ok,0.008205302973960736,-0.006098136084604709,0.021661879266795424,5,54,1000,54,54
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,ok,-0.002007231964897554,-0.010839052610446794,0.0,5,54,1000,9,9
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,ok,0.0033932209794050247,-0.008069711323304102,0.015072944544818676,5,54,1000,54,54
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,ok,0.0034552160183950035,-0.010304545788646865,0.016529388123028448,5,54,1000,54,54
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,ok,-0.0031021194192166774,-0.01675144486377006,0.0,5,54,1000,9,9
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,ok,-0.001356865976160707,-0.014596704202876334,0.012935562705855278,5,54,1000,54,54
+robustness,all,student,noisy_0,0.1,,,,,,,,,student - unit,unit,ndcg,difference,all,ok,0.00435497174352191,-0.010618322402973399,0.01782504388637955,5,54,1000,54,54
+robustness,all,student,noisy_0,0.1,,,,,,,,,student - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+robustness,all,student,noisy_0,0.1,,,,,,,,,noise change: student - unit,unit,ndcg,difference_in_differences,all,ok,0.00488223961001188,-0.009233888396429413,0.02091154562730841,5,54,1000,54,54
+robustness,all,student,noisy_0,0.1,,,,,,,,,student - gaussian,gaussian,ndcg,difference,all,ok,0.0026034638827785723,-0.005498960584698932,0.011668756408649877,5,54,1000,54,54
+robustness,all,student,noisy_0,0.2,,,,,,,,,student - unit,unit,ndcg,difference,all,ok,-0.0038864585824329874,-0.01877896429122779,0.009161869508000688,5,54,1000,54,54
+robustness,all,student,noisy_0,0.2,,,,,,,,,student - unit,unit,ndcg,difference,low_popularity,ok,-0.004541831057521914,-0.025182831131438467,0.0,5,54,1000,9,9
+robustness,all,student,noisy_0,0.2,,,,,,,,,noise change: student - unit,unit,ndcg,difference_in_differences,all,ok,-0.0033591907159430195,-0.01973511809785471,0.011584039601186733,5,54,1000,54,54
+robustness,all,student,noisy_0,0.2,,,,,,,,,student - gaussian,gaussian,ndcg,difference,all,ok,0.002644529996379207,-0.0073181652712069785,0.01126969030687689,5,54,1000,54,54
+robustness,all,student,noisy_1,0.0,,,,,,,,,student - unit,unit,ndcg,difference,all,ok,-0.00052726786648997,-0.018305876904856192,0.012229915055949305,5,54,1000,54,54
+robustness,all,student,noisy_1,0.0,,,,,,,,,student - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+robustness,all,student,noisy_1,0.0,,,,,,,,,student - gaussian,gaussian,ndcg,difference,all,ok,-0.0053393498610456785,-0.014701284848585388,0.006130859268096612,5,54,1000,54,54
+robustness,all,student,noisy_1,0.1,,,,,,,,,student - unit,unit,ndcg,difference,all,ok,0.002768857163334776,-0.008019356114218461,0.013616250474952062,5,54,1000,54,54
+robustness,all,student,noisy_1,0.1,,,,,,,,,student - unit,unit,ndcg,difference,low_popularity,ok,-0.002007231964897554,-0.010839052610446794,0.0,5,54,1000,9,9
+robustness,all,student,noisy_1,0.1,,,,,,,,,noise change: student - unit,unit,ndcg,difference_in_differences,all,ok,0.0032961250298247447,-0.009320329172972082,0.016875585647920556,5,54,1000,54,54
+robustness,all,student,noisy_1,0.1,,,,,,,,,student - gaussian,gaussian,ndcg,difference,all,ok,-0.0054364458106259585,-0.016204124869379735,0.006227099669322321,5,54,1000,54,54
+robustness,all,student,noisy_1,0.2,,,,,,,,,student - unit,unit,ndcg,difference,all,ok,0.0030946413974938846,-0.008172352111338729,0.015199779566144057,5,54,1000,54,54
+robustness,all,student,noisy_1,0.2,,,,,,,,,student - unit,unit,ndcg,difference,low_popularity,ok,-0.0031021194192166774,-0.01675144486377006,0.0,5,54,1000,9,9
+robustness,all,student,noisy_1,0.2,,,,,,,,,noise change: student - unit,unit,ndcg,difference_in_differences,all,ok,0.003621909263983855,-0.009051734989836633,0.01825426479157268,5,54,1000,54,54
+robustness,all,student,noisy_1,0.2,,,,,,,,,student - gaussian,gaussian,ndcg,difference,all,ok,-0.00036057462090111905,-0.013176360135901797,0.014406330326894834,5,54,1000,54,54
+robustness,all,trim,noisy_0,0.1,,,,,,,,,trim - unit,unit,ndcg,difference,all,ok,0.0019631541181879585,-0.009877804250122137,0.016456192738272635,5,54,1000,54,54
+robustness,all,trim,noisy_0,0.1,,,,,,,,,trim - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+robustness,all,trim,noisy_0,0.1,,,,,,,,,noise change: trim - unit,unit,ndcg,difference_in_differences,all,ok,0.001924634681919055,-0.009220562520435793,0.01398301321257355,5,54,1000,54,54
+robustness,all,trim,noisy_0,0.2,,,,,,,,,trim - unit,unit,ndcg,difference,all,ok,-0.0004909799579089944,-0.011681902128717255,0.012961281478427863,5,54,1000,54,54
+robustness,all,trim,noisy_0,0.2,,,,,,,,,trim - unit,unit,ndcg,difference,low_popularity,ok,0.0,0.0,0.0,5,54,1000,9,9
+robustness,all,trim,noisy_0,0.2,,,,,,,,,noise change: trim - unit,unit,ndcg,difference_in_differences,all,ok,-0.0005294993941778988,-0.011576169894795969,0.01251806460991282,5,54,1000,54,54
+robustness,all,trim,noisy_1,0.0,,,,,,,,,trim - unit,unit,ndcg,difference,all,ok,3.851943626890482e-05,-0.00917998122260104,0.009872156059180341,5,54,1000,54,54
+robustness,all,trim,noisy_1,0.0,,,,,,,,,trim - unit,unit,ndcg,difference,low_popularity,ok,-0.002080400059724364,-0.011234160322511566,0.0,5,54,1000,9,9
+robustness,all,trim,noisy_1,0.1,,,,,,,,,trim - unit,unit,ndcg,difference,all,ok,0.003626855506600594,-0.007643303952563184,0.01622376801685761,5,54,1000,54,54
+robustness,all,trim,noisy_1,0.1,,,,,,,,,trim - unit,unit,ndcg,difference,low_popularity,ok,0.00016154609061412183,0.0,0.000872348889316258,5,54,1000,9,9
+robustness,all,trim,noisy_1,0.1,,,,,,,,,noise change: trim - unit,unit,ndcg,difference_in_differences,all,ok,0.0035883360703316894,-0.008794028697053665,0.016062179792417898,5,54,1000,54,54
+robustness,all,trim,noisy_1,0.2,,,,,,,,,trim - unit,unit,ndcg,difference,all,ok,0.003260218913037858,-0.007056659671854665,0.013165578285734534,5,54,1000,54,54
+robustness,all,trim,noisy_1,0.2,,,,,,,,,trim - unit,unit,ndcg,difference,low_popularity,ok,0.0002313648720797189,0.0,0.0012493703092304818,5,54,1000,9,9
+robustness,all,trim,noisy_1,0.2,,,,,,,,,noise change: trim - unit,unit,ndcg,difference_in_differences,all,ok,0.003221699476768953,-0.007967915875544827,0.014146936922951351,5,54,1000,54,54
+sampling,all,gaussian,,0.1,,,,,,,,popularity,popularity - uniform,gaussian,ndcg,difference,all,ok,-0.00017689270488169191,-0.01661697846254242,0.019355217727597608,5,54,1000,54,54
+sampling,all,unit,,0.1,,,,,,,,popularity,popularity - uniform,unit,ndcg,difference,all,ok,2.1569126584497726e-05,-0.014956968940156821,0.014656592319289993,5,54,1000,54,54

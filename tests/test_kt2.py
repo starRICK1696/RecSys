@@ -84,7 +84,7 @@ def test_movielens_mapping_and_runner(tmp_path):
     source=tmp_path/'data'; source.mkdir()
     # Deliberately noncontiguous, unordered item IDs.
     ids=np.arange(30)*3+100
-    (source/'ratings.dat').write_text('\n'.join(f'{u}::{i}::5::0' for offset,u in enumerate([7,2,19,30]) for i in np.roll(ids,offset*7)[:22][::-1]))
+    (source/'ratings.dat').write_text('\n'.join(f'{u}::{i}::5::{i}' for offset,u in enumerate([7,2,19,30]) for i in np.roll(ids,offset*7)[:22][::-1]))
     (source/'movies.dat').write_text('\n'.join(f'{i}::Film::'+('Comedy' if j%2 else 'Drama') for j,i in enumerate(ids)))
     matrix, features, mapping=load_movielens(source)
     assert matrix.shape==(4,30)

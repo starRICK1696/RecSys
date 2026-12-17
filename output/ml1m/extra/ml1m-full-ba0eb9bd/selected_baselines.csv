@@ -1,0 +1,11 @@
+seed,model,config,validation_ndcg,selection
+42,LightFM,"{""rank"": 16, ""epochs"": 3, ""seed"": 42, ""regularization"": 0.0001}",0.24258845135236323,first clean-validation maximum
+42,MultVAE,"{""latent_dim"": 16, ""hidden_dim"": 128, ""epochs"": 3, ""device"": ""cpu"", ""seed"": 42}",0.17787557655189565,first clean-validation maximum
+43,LightFM,"{""rank"": 16, ""epochs"": 3, ""seed"": 43, ""regularization"": 0.0001}",0.24431416347952944,first clean-validation maximum
+43,MultVAE,"{""latent_dim"": 16, ""hidden_dim"": 128, ""epochs"": 3, ""device"": ""cpu"", ""seed"": 43}",0.17866363743984612,first clean-validation maximum
+44,LightFM,"{""rank"": 16, ""epochs"": 3, ""seed"": 44, ""regularization"": 0.0001}",0.24389513826492645,first clean-validation maximum
+44,MultVAE,"{""latent_dim"": 16, ""hidden_dim"": 128, ""epochs"": 3, ""device"": ""cpu"", ""seed"": 44}",0.1985400998903637,first clean-validation maximum
+45,LightFM,"{""rank"": 16, ""epochs"": 3, ""seed"": 45, ""regularization"": 0.0001}",0.2458311419878597,first clean-validation maximum
+45,MultVAE,"{""latent_dim"": 16, ""hidden_dim"": 128, ""epochs"": 3, ""device"": ""cpu"", ""seed"": 45}",0.19476964694136412,first clean-validation maximum
+46,LightFM,"{""rank"": 16, ""epochs"": 3, ""seed"": 46, ""regularization"": 0.0001}",0.23796921430935689,first clean-validation maximum
+46,MultVAE,"{""latent_dim"": 16, ""hidden_dim"": 128, ""epochs"": 3, ""device"": ""cpu"", ""seed"": 46}",0.1691433517943634,first clean-validation maximum

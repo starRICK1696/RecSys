@@ -1,0 +1,21 @@
+seed,model,config,validation_ndcg,selection
+42,EASE,"{""regularization"": 1.0}",0.11948118820804918,first clean-validation maximum
+42,LightFM,"{""rank"": 16, ""epochs"": 10, ""seed"": 42, ""regularization"": 1e-06}",0.2528047873696734,first clean-validation maximum
+42,MultVAE,"{""latent_dim"": 16, ""hidden_dim"": 128, ""epochs"": 30, ""device"": ""cpu"", ""seed"": 42}",0.14281392379734395,first clean-validation maximum
+42,SVD_AE,"{""rank"": 16, ""seed"": 42}",0.12569991706955688,first clean-validation maximum
+43,EASE,"{""regularization"": 1.0}",0.11948118820804918,first clean-validation maximum
+43,LightFM,"{""rank"": 16, ""epochs"": 10, ""seed"": 43, ""regularization"": 1e-06}",0.25177388705740406,first clean-validation maximum
+43,MultVAE,"{""latent_dim"": 16, ""hidden_dim"": 128, ""epochs"": 30, ""device"": ""cpu"", ""seed"": 43}",0.13685697000539082,first clean-validation maximum
+43,SVD_AE,"{""rank"": 16, ""seed"": 43}",0.12569991706955688,first clean-validation maximum
+44,EASE,"{""regularization"": 1.0}",0.11948118820804918,first clean-validation maximum
+44,LightFM,"{""rank"": 16, ""epochs"": 10, ""seed"": 44, ""regularization"": 1e-06}",0.2328469883012447,first clean-validation maximum
+44,MultVAE,"{""latent_dim"": 16, ""hidden_dim"": 128, ""epochs"": 30, ""device"": ""cpu"", ""seed"": 44}",0.12256645199832665,first clean-validation maximum
+44,SVD_AE,"{""rank"": 16, ""seed"": 44}",0.12569991706955688,first clean-validation maximum
+45,EASE,"{""regularization"": 1.0}",0.11948118820804918,first clean-validation maximum
+45,LightFM,"{""rank"": 16, ""epochs"": 10, ""seed"": 45, ""regularization"": 1e-06}",0.2271106888016757,first clean-validation maximum
+45,MultVAE,"{""latent_dim"": 16, ""hidden_dim"": 128, ""epochs"": 30, ""device"": ""cpu"", ""seed"": 45}",0.12011539439660797,first clean-validation maximum
+45,SVD_AE,"{""rank"": 16, ""seed"": 45}",0.12569991706955688,first clean-validation maximum
+46,EASE,"{""regularization"": 1.0}",0.11948118820804918,first clean-validation maximum
+46,LightFM,"{""rank"": 16, ""epochs"": 10, ""seed"": 46, ""regularization"": 0.0001}",0.23806251872390014,first clean-validation maximum
+46,MultVAE,"{""latent_dim"": 16, ""hidden_dim"": 128, ""epochs"": 30, ""device"": ""cpu"", ""seed"": 46}",0.12221054624523461,first clean-validation maximum
+46,SVD_AE,"{""rank"": 16, ""seed"": 46}",0.12569991706955688,first clean-validation maximum

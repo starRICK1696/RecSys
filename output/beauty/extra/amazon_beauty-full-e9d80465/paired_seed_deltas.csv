@@ -1,0 +1,46 @@
+suite,population,model,noise_type,noise,history,outer,initialization,mixture_seed,folds,floor,grid,sampling,comparison,reference,metric,contrast,group,seed,delta,users
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,42,-0.0032404898096203213,5000
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,43,-0.0033528364379742533,5000
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,44,-0.0031654348254246054,5000
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,45,-0.003576106543252743,5000
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,46,-0.003086437050428171,5000
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,42,5.479159940638523e-06,5000
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,43,0.0010961395552125564,5000
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,44,0.00015910429507090337,5000
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,45,-0.0002802635652198093,5000
+robustness,all,MultVAE,noisy_0,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,46,-0.0001509324808006859,5000
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,42,-0.00421263040813537,5000
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,43,-0.0034188668144828852,5000
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,44,-0.0029558940356332448,5000
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,45,-0.003769233747761239,5000
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,46,-0.0035308147035769608,5000
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,42,-0.0009666614385744097,5000
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,43,0.0010301091787039247,5000
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,44,0.0003686450848622642,5000
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,45,-0.00047339076972830537,5000
+robustness,all,MultVAE,noisy_0,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,46,-0.0005953101339494755,5000
+robustness,all,MultVAE,noisy_1,0.0,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,42,-0.00324596896956096,5000
+robustness,all,MultVAE,noisy_1,0.0,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,43,-0.00444897599318681,5000
+robustness,all,MultVAE,noisy_1,0.0,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,44,-0.003324539120495508,5000
+robustness,all,MultVAE,noisy_1,0.0,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,45,-0.003295842978032934,5000
+robustness,all,MultVAE,noisy_1,0.0,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,46,-0.002935504569627485,5000
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,42,-0.0033689620093191423,5000
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,43,-0.00396763739064725,5000
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,44,-0.0026240348604339428,5000
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,45,-0.0022852750343731296,5000
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,46,-0.003092033034668037,5000
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,42,-0.0001229930397581822,5000
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,43,0.00048133860253956007,5000
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,44,0.0007005042600615659,5000
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,45,0.0010105679436598041,5000
+robustness,all,MultVAE,noisy_1,0.1,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,46,-0.00015652846504055163,5000
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,42,-0.0011409580314377978,5000
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,43,-0.0029818790275018643,5000
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,44,-0.002687786107933848,5000
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,45,-0.0013961035782876455,5000
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,MultVAE - LightFM,LightFM,ndcg,difference,all,46,-0.0016518519484877005,5000
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,42,0.002105010938123162,5000
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,43,0.0014670969656849458,5000
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,44,0.0006367530125616604,5000
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,45,0.0018997393997452882,5000
+robustness,all,MultVAE,noisy_1,0.2,,,,,,,,,noise change: MultVAE - LightFM,LightFM,ndcg,difference_in_differences,all,46,0.001283652621139785,5000

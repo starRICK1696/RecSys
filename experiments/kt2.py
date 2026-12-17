@@ -19,10 +19,12 @@ from ..evaluation.tables import write_csv
 from ..models import EASE, SVD_AE, GenreCosine, ResearchAE
 
 
-def load_movielens(directory, max_users=0, max_items=0):
-    # 20 training events plus one each for validation and test.
-    matrix, features, mapping = load_benchmark(directory, "ml1m", max_users, max_items, min_events=22)
-    return matrix, features, {key: mapping[key] for key in ("raw_user_ids", "raw_item_ids", "genres")}
+def load_movielens(directory, max_users=0, max_items=0, *, with_timestamps=False):
+    matrix, features, mapping, *times = load_benchmark(
+        directory, "ml1m", max_users, max_items, min_events=22, with_timestamps=with_timestamps
+    )
+    ids = {key: mapping[key] for key in ("raw_user_ids", "raw_item_ids", "genres")}
+    return (matrix, features, ids, *times)
 
 
 def run(args):
@@ -31,7 +33,9 @@ def run(args):
     output_error = f"Output directory is not empty: {out}. Choose a fresh directory with --output."
     if any(out.iterdir()):
         raise FileExistsError(output_error)
-    matrix, features, mapping = load_movielens(args.data, args.max_users, args.max_items)
+    matrix, features, mapping, times = load_movielens(
+        args.data, args.max_users, args.max_items, with_timestamps=True
+    )
     if min(matrix.shape) < 2:
         raise ValueError("not enough eligible data")
     manifest = {
@@ -41,7 +45,7 @@ def run(args):
         "subset": bool(args.max_users or args.max_items),
         "selection": "ratings>=4; most popular items if capped; random eligible users seed 1729; >=22 positives",
         "args": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
-        "protocol": "random leave-one-out validation/test; noise after split, train only; exclude heldouts from additions; mask original train UNION observed noisy train",
+        "protocol": "GTS 80/10/10; noise after split, train only; exclude heldouts from additions; mask original train UNION observed noisy train",
         "tuning": "per variant clean validation NDCG@20; 3 trials per lambda, alpha=[.005,.01,.05], trim paired with [.05,.1,.2]; freeze across noise levels; test never used for selection",
         "limitations": "original events are not verified clean; subset results exploratory; no transfer claim beyond this linear decoder",
         "versions": {
@@ -120,7 +124,7 @@ def run(args):
         if meta["suite"] == "robustness" and meta["noise_type"] == "noisy_1" and meta["noise"] == 0.1:
             for axis, value in [
                 ("history", np.asarray(ds.train.sum(1)).ravel()),
-                ("popularity", np.asarray(ds.test @ np.asarray(ds.train.sum(0)).ravel()).ravel()),
+                ("popularity", (ds.test @ np.asarray(ds.train.sum(0)).ravel()) / np.maximum(1, np.diff(ds.test.indptr))),
             ]:
                 membership = terciles(value)
                 for group in range(3):
@@ -176,7 +180,7 @@ def run(args):
         return max(candidates, key=lambda x: x[0])[1]
 
     for seed in args.seeds:
-        ds = split_interactions(matrix, seed=seed, name="ml1m")
+        ds = split_interactions(matrix, seed=seed, name="ml1m", timestamps=times)
         if {"robustness", "stability", "crossfit"}.intersection(args.suites):
             selected = {method: tune(ds, seed, method, method) for method in methods}
         if "robustness" in args.suites:

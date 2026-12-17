@@ -1,0 +1,6 @@
+seed,model,config,validation_ndcg,selection
+42,EASE,"{""regularization"": 10.0}",0.07513142730350977,first clean-validation maximum
+43,EASE,"{""regularization"": 10.0}",0.07513142730350977,first clean-validation maximum
+44,EASE,"{""regularization"": 10.0}",0.07513142730350977,first clean-validation maximum
+45,EASE,"{""regularization"": 10.0}",0.07513142730350977,first clean-validation maximum
+46,EASE,"{""regularization"": 10.0}",0.07513142730350977,first clean-validation maximum

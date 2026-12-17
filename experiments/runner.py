@@ -65,9 +65,9 @@ class Experiment:
             "args": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
             "protocol": {
                 "split": (
-                    "per-user latest positive per pair, last event test, penultimate validation, seeded tie break"
+                    "GTS 80/10/10, equal timestamps kept together"
                     if self.timestamps is not None
-                    else "random per-user one validation + one test event; >=1 train event"
+                    else "global random 80/10/10"
                 ),
                 "noise": "after split; train only; additions exclude validation AND test",
                 "sampling": (
@@ -85,7 +85,7 @@ class Experiment:
             },
             "limitations": [
                 "original events are not verified clean",
-                "per-user split, no global time cutoff"
+                "global split may include cold-start users and items"
                 if self.timestamps is not None
                 else "random split is not temporal generalization",
                 "mixture membership is not verified noise probability",
@@ -163,12 +163,12 @@ class Experiment:
             user_indices = np.arange(ds.n_users)
         meta = {"dataset": self.args.dataset, "population": "all", **meta}
         user_path = f"users/{run_id:05d}.npz"
-        # Assign groups on the clean train split. Test only selects the target item.
+        # Assign groups on the clean train split. Average the groups across each user's test items.
         popularity = np.asarray(ds.train.sum(0)).ravel()
         degree = np.asarray(ds.train.sum(1)).ravel()
         item_groups = terciles(popularity)
         history_groups = terciles(degree)
-        target_pop = np.asarray(ds.test @ item_groups).ravel().astype(int)
+        target_pop = np.rint((ds.test @ item_groups) / np.maximum(1, np.diff(ds.test.indptr))).astype(int)
         np.savez_compressed(
             self.out / user_path,
             user_ids=self.raw_users[user_indices[result.user_ids]],
@@ -304,7 +304,7 @@ class Experiment:
                 if "natural" in args.suites:
                     feature_suite(self, ds, seed, "natural")
                 if "hybrid" in args.suites:
-                    eligible = np.flatnonzero(np.diff(self.matrix.indptr) >= 22)
+                    eligible = np.flatnonzero(np.diff(ds.train.indptr) >= 20)
                     if len(eligible) >= 2:
                         cohort = InteractionDataset(
                             ds.train[eligible], ds.validation[eligible], ds.test[eligible], ds.name
@@ -320,7 +320,7 @@ class Experiment:
                                 eligible,
                             )
                     else:
-                        print("No cohort with >=22 events: artificial-history suite skipped", flush=True)
+                        print("No cohort with >=20 training events: artificial-history suite skipped", flush=True)
             if selected:
                 controls(self, ds, seed, selected, original)
         self.manifest["status"] = "complete"
@@ -333,7 +333,7 @@ def parser():
     p.add_argument(
         "--split",
         choices=["random", "temporal"],
-        help="hold out the last two events per user by default, random for Last.fm",
+        help="global temporal split 80/10/10 by default, random for Last.fm",
     )
     p.add_argument(
         "--sampling",

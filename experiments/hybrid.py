@@ -25,7 +25,7 @@ def feature_suite(experiment, ds, seed, suite, train=None, length=None, user_ind
         ("CF matched dimension unit", "unit", None, experiment.args.rank + experiment.features.shape[1]),
         ("CF matched dimension", "gaussian", None, experiment.args.rank + experiment.features.shape[1]),
     ]
-    meta = dict(suite=suite, seed=seed, population="eligible22" if suite == "hybrid" else "all")
+    meta = dict(suite=suite, seed=seed, population="eligible20" if suite == "hybrid" else "all")
     if length is not None:
         meta["history"] = length
     for name, method, features, rank in variants:
