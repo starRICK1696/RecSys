@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<title>Amazon Beauty — качество рекомендаций</title>
+<style>body{max-width:1080px;margin:36px auto;padding:0 20px;font:17px/1.5 system-ui;color:#142944}
+img{width:100%}a{color:#006d65}nav{display:flex;flex-wrap:wrap;gap:18px}</style>
+<h1>Как меняется качество рекомендаций на Amazon Beauty</h1>
+<p>Для каждого пользователя последнее событие оставили для теста, предпоследнее для валидации.
+В пределах одного дня порядок определяет сид. Новые пары выбирали без повторов с весом,
+равным числу оценок товара в обучающей выборке плюс один. Удаляли события равновероятно.</p>
+<p>Все девять моделей оценены на одних и тех же разбиениях. У моделей разный бюджет подбора параметров.
+На полном каталоге LightFM и MultVAE обучались по три эпохи, для EASE использовали λ = 10.
+При добавлении шума меняется и список исключённых из рекомендаций товаров.</p>
+<nav><a href="summary.csv">Средние и разброс</a><a href="robustness.csv">Все сиды</a>
+<a href="validation.csv">Выбор сида</a></nav>
+<img src="mean.png" alt="Средние NDCG и Recall для девяти моделей">
+<details><summary>Отдельный пример для сида 45, лучшего по валидации SVD-AE</summary>
+<img src="selected.png" alt="Сравнение моделей на выбранном разбиении"></details>
+<h2>Подробные результаты</h2>
+<p>В данных нет независимых признаков товаров для проверок hybrid и natural.</p>
+<ul><li><a href="focused/index.html">unit, gaussian и SVD-AE</a></li>
+<li><a href="extra/index.html">trim, student, cauchy, LightFM и MultVAE</a></li>
+<li><a href="ease/index.html">EASE</a></li>
+<li><a href="controls/index.html">Выбор весов, распределение шума и устойчивость обучения</a></li>
+<li><a href="subset/index.html">Отдельный эксперимент на 240 пользователях и 600 товарах</a></li></ul></html>

@@ -1,0 +1,141 @@
+suite,population,model,noise_type,noise,history,outer,initialization,mixture_seed,folds,floor,grid,sampling,comparison,reference,metric,contrast,group,seed,delta,users
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,42,0.012582710782557587,20914
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,43,0.01152954155382621,20914
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,44,0.013611820763700645,20914
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,45,0.01241164096098007,20914
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,46,0.013353074115973857,20914
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,42,0.003522602842746137,4110
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,43,0.003331161807793309,4060
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,44,0.001827069917457659,4089
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,45,0.002828754307832459,4029
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,46,0.002221288151294881,3999
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,42,-0.0021606085810876204,20914
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,43,-0.0037960980054100135,20914
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,44,-0.0015531953093801678,20914
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,45,-0.0020447535070275353,20914
+robustness,all,SVD_AE,noisy_0,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,46,-0.0022855347902463025,20914
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,42,0.010936474554391423,20914
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,43,0.011127559141717643,20914
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,44,0.011621828397477033,20914
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,45,0.010217671297941162,20914
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,46,0.012200592324153187,20914
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,42,0.003191012912482013,4110
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,43,0.0037102114645992117,4060
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,44,0.001845192119529361,4089
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,45,0.0021494369495314936,4029
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,46,0.0026247977518963224,3999
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,42,-0.003806844809253785,20914
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,43,-0.0041980804175185795,20914
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,44,-0.0035431876756037814,20914
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,45,-0.004238723170066441,20914
+robustness,all,SVD_AE,noisy_0,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,46,-0.00343801658206697,20914
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,42,0.014743319363645209,20914
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,43,0.015325639559236222,20914
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,44,0.015165016073080814,20914
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,45,0.014456394468007602,20914
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,46,0.015638608906220156,20914
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,42,0.003608781297555954,4110
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,43,0.004736310676707796,4060
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,44,0.0028086186534485033,4089
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,45,0.0038450759226111267,4029
+robustness,all,SVD_AE,noisy_1,0.0,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,46,0.003378982762171476,3999
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,42,0.013229046271012419,20914
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,43,0.013934328248604378,20914
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,44,0.014004720341418793,20914
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,45,0.013543800774279188,20914
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,46,0.013991599350164753,20914
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,42,0.0035441227096137365,4110
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,43,0.0037384003097344393,4060
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,44,0.0016463975942149303,4089
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,45,0.0036597346783228115,4029
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,46,0.002700646653141693,3999
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,42,-0.0015142730926327908,20914
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,43,-0.0013913113106318437,20914
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,44,-0.0011602957316620202,20914
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,45,-0.0009125936937284144,20914
+robustness,all,SVD_AE,noisy_1,0.1,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,46,-0.001647009556055403,20914
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,42,0.01309435578301662,20914
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,43,0.013121229870723334,20914
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,44,0.013499815488111093,20914
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,45,0.012205043926510001,20914
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,all,46,0.014122407402914887,20914
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,42,0.0037826032474785813,4110
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,43,0.003716409865332033,4060
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,44,0.0024561303652921996,4089
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,45,0.003384772355164956,4029
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,SVD_AE - unit,unit,ndcg,difference,low_popularity,46,0.002464864329536572,3999
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,42,-0.0016489635806285858,20914
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,43,-0.0022044096885128883,20914
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,44,-0.0016652005849697206,20914
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,45,-0.0022513505414976025,20914
+robustness,all,SVD_AE,noisy_1,0.2,,,,,,,,,noise change: SVD_AE - unit,unit,ndcg,difference_in_differences,all,46,-0.0015162015033052714,20914
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,42,-0.0003174384261241399,20914
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,43,0.0001884302636660971,20914
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,44,-8.292791748249737e-06,20914
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,45,-4.8627783087038086e-05,20914
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,46,6.010585009692589e-05,20914
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,42,0.0,4110
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,43,0.0,4060
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,44,0.0,4089
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,45,0.0,4029
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,46,0.0,3999
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,42,-0.0004729039864017635,20914
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,43,5.03589549748562e-05,20914
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,44,8.914735500786404e-05,20914
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,45,-6.464822127748178e-05,20914
+robustness,all,gaussian,noisy_0,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,46,9.634643304453785e-05,20914
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,42,3.637662160517613e-05,20914
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,43,0.00011086084180006899,20914
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,44,1.826271050002866e-05,20914
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,45,0.00017490533820138258,20914
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,46,-4.3663430049654645e-05,20914
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,42,0.0,4110
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,43,0.0,4060
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,44,0.0,4089
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,45,0.0,4029
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,46,0.0,3999
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,42,-0.00011908893867244736,20914
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,43,-2.7210466891171943e-05,20914
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,44,0.0001157028572561424,20914
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,45,0.0001588849000109388,20914
+robustness,all,gaussian,noisy_0,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,46,-7.422847102042654e-06,20914
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,42,0.0001554655602776235,20914
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,43,0.00013807130869124092,20914
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,44,-9.744014675611377e-05,20914
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,45,1.602043819044378e-05,20914
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,46,-3.624058294761196e-05,20914
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,42,0.0,4110
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,43,0.0,4060
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,44,0.0,4089
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,45,0.0,4029
+robustness,all,gaussian,noisy_1,0.0,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,46,0.0,3999
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,42,-0.0003165076143740566,20914
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,43,0.00012752918714885667,20914
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,44,9.25339300389106e-05,20914
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,45,6.166449135777323e-05,20914
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,46,0.00010794676254126899,20914
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,42,0.0,4110
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,43,0.0,4060
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,44,0.0,4089
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,45,0.0,4029
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,46,0.0,3999
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,42,-0.0004719731746516801,20914
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,43,-1.0542121542384218e-05,20914
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,44,0.0001899740767950244,20914
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,45,4.564405316732949e-05,20914
+robustness,all,gaussian,noisy_1,0.1,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,46,0.00014418734548888093,20914
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,42,-6.539294140756261e-05,20914
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,43,-5.307148164570002e-05,20914
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,44,8.2349354390391e-06,20914
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,45,5.0279778638738065e-05,20914
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,all,46,5.5103783680029146e-05,20914
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,42,0.0,4110
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,43,0.0,4060
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,44,0.0,4089
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,45,0.0,4029
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,gaussian - unit,unit,ndcg,difference,low_popularity,46,0.0,3999
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,42,-0.00022085850168518606,20914
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,43,-0.00019114279033694093,20914
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,44,0.00010567508219515287,20914
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,45,3.425934044829432e-05,20914
+robustness,all,gaussian,noisy_1,0.2,,,,,,,,,noise change: gaussian - unit,unit,ndcg,difference_in_differences,all,46,9.134436662764113e-05,20914

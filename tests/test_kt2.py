@@ -1,9 +1,9 @@
 import numpy as np
 import scipy.sparse as sp
 import pytest
-from RecSys.kt2_models import ResearchAE, mixture_weights
-from RecSys.kt2_experiments import detection, shorten
-from RecSys.engine import evaluate
+from RecSys.models import ResearchAE, mixture_weights
+from RecSys.experiments.kt2 import detection, shorten
+from RecSys.evaluation.metrics import evaluate
 
 @pytest.mark.parametrize('family', ['gaussian','student','cauchy'])
 def test_mixtures_separate_known_groups(family):
@@ -80,7 +80,7 @@ def test_short_histories_nested():
 
 
 def test_movielens_mapping_and_runner(tmp_path):
-    from RecSys.kt2_experiments import load_movielens, run, parser
+    from RecSys.experiments.kt2 import load_movielens, run, parser
     source=tmp_path/'data'; source.mkdir()
     # Deliberately noncontiguous, unordered item IDs.
     ids=np.arange(30)*3+100

@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from RecSys.main import build_parser, run
-from RecSys.plot_robustness import load_results, plot_robustness
+from RecSys.experiments.synthetic import build_parser, run
+from RecSys.visualization.robustness import load_results, plot_robustness
 
 
 def test_plot_robustness_from_csv(tmp_path: Path) -> None:

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from RecSys.tune_probae import candidate_configs
+from RecSys.experiments.tuning import candidate_configs
 
 
 def test_candidate_search_is_stratified_and_bounded() -> None:

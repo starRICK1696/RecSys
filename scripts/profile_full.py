@@ -5,15 +5,14 @@ Run as python -m RecSys.scripts.profile_full. Each invocation is a fresh process
 import argparse
 import json
 import resource
-from time import perf_counter
 from pathlib import Path
+from time import perf_counter
 
-from RecSys.benchmark_data import load_benchmark
 from RecSys.data import split_interactions
-from RecSys.engine import evaluate
-from RecSys.experiment_resources import memory_plan, check_ease
-from RecSys.kt2_models import ResearchAE, LightFMBaseline
-from RecSys.models import EASE, SVD_AE, MultVAE
+from RecSys.data.benchmark import load_benchmark
+from RecSys.evaluation.metrics import evaluate
+from RecSys.experiments.resources import check_ease, memory_plan
+from RecSys.models import EASE, SVD_AE, LightFMBaseline, MultVAE, ResearchAE
 
 
 def main():

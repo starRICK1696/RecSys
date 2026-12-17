@@ -1,0 +1,2 @@
+protocol,dataset,scope,source_shape,seeds,populations,evaluated_users,suites,models,evaluations
+amazon_beauty-full-bd3f66da,Amazon Beauty (5-core),FULL ELIGIBLE COHORT,20914 × 12086,"42,43,44,45,46",all,20914–20914,robustness,EASE,30

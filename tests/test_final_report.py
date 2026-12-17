@@ -5,9 +5,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from RecSys.final_report import build_report, load_runs, paired_contrasts, figures
-from RecSys.paired_statistics import align_user_metrics, paired_bootstrap
-from RecSys.plot_kt2 import robustness_groups
+from RecSys.visualization.report import build_report, load_runs, paired_contrasts, figures
+from RecSys.evaluation.statistics import align_user_metrics, paired_bootstrap
+from RecSys.visualization.kt2 import robustness_groups
 
 
 def row(model, seed, noise, values, ids=(10, 20, 30, 40)):
@@ -146,7 +146,7 @@ def test_group_figure_only_uses_its_labeled_condition():
 
 def test_early_schema_groups_recovered_from_verified_splits(tmp_path):
     import scipy.sparse as sp
-    from RecSys.benchmark_data import matrix_hash
+    from RecSys.data.benchmark import matrix_hash
     path=fixture_run(tmp_path/'run',seeds=(42,))
     train=sp.csr_matrix([[1,1,1,1,0,0]]*4,dtype=float)
     test=sp.csr_matrix([[0,0,0,0,1,0]]*4,dtype=float)

@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 from RecSys.data import generate_synthetic_graph, inject_noise, split_interactions
-from RecSys.engine import evaluate
+from RecSys.evaluation.metrics import evaluate
 from RecSys.models import EASE, MultVAE, ProbAE, Recommender, SVD_AE, signal_responsibilities
 
 

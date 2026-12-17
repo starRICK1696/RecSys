@@ -1,0 +1,6 @@
+seed,model,config,validation_ndcg,selection
+42,SVD_AE,"{""rank"": 64, ""seed"": 42}",0.03314687929456418,first clean-validation maximum
+43,SVD_AE,"{""rank"": 64, ""seed"": 43}",0.03298614864869121,first clean-validation maximum
+44,SVD_AE,"{""rank"": 64, ""seed"": 44}",0.03297678518499508,first clean-validation maximum
+45,SVD_AE,"{""rank"": 64, ""seed"": 45}",0.033863311338539086,first clean-validation maximum
+46,SVD_AE,"{""rank"": 64, ""seed"": 46}",0.03367014596165408,first clean-validation maximum

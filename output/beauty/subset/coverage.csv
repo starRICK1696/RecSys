@@ -1,0 +1,2 @@
+protocol,dataset,scope,source_shape,seeds,populations,evaluated_users,suites,models,evaluations
+amazon_beauty-subset-76f985fb,Amazon Beauty (5-core),SUBSET,240 × 600,"42,43,44,45,46",all,240–240,"alpha, crossfit, floor, robustness, sampling, stability","EASE, LightFM, MultVAE, SVD_AE, cauchy, gaussian, student, trim, unit",935

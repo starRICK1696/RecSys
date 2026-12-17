@@ -19,6 +19,6 @@ fi
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 export MPLCONFIGDIR="${TMPDIR:-/tmp}/recsys-mpl"
 export PYTHONPATH="$(dirname "$PROJECT_DIR")${PYTHONPATH:+:$PYTHONPATH}"
-"$RECSYS_PYTHON" -m RecSys.kt2_experiments --data "$DATA_DIR" --output "$OUTPUT_DIR" \
+"$RECSYS_PYTHON" -m RecSys.experiments.kt2 --data "$DATA_DIR" --output "$OUTPUT_DIR" \
     --max-users 240 --max-items 600 --rank 16 --lambdas 1 10 --seeds 42 43 44
-"$RECSYS_PYTHON" -m RecSys.plot_kt2 --input "$OUTPUT_DIR"
+"$RECSYS_PYTHON" -m RecSys.visualization.kt2 --input "$OUTPUT_DIR"

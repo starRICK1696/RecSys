@@ -14,7 +14,7 @@ benchmark = ["certifi>=2024.2.2"]
 lightfm = ["lightfm>=1.17"]
 
 [tool.setuptools]
-packages = ["RecSys"]
+packages = ["RecSys", "RecSys.data", "RecSys.models", "RecSys.evaluation", "RecSys.experiments", "RecSys.visualization", "RecSys.scripts"]
 include-package-data = false
 
 [tool.setuptools.package-dir]

@@ -5,11 +5,11 @@ import numpy as np
 import pytest
 import scipy.sparse as sp
 
-from RecSys.benchmark_data import load_benchmark
-from RecSys.data import _sample_unobserved
-from RecSys.final_experiments import parser, run
-from RecSys.kt2_models import ResearchAE
-from RecSys.experiment_resources import check_ease, memory_plan
+from RecSys.data.benchmark import load_benchmark
+from RecSys.data.noise import _sample_unobserved
+from RecSys.main import parser, run
+from RecSys.models import ResearchAE
+from RecSys.experiments.resources import check_ease, memory_plan
 
 
 def test_uniform_complement_mapping_is_bijective():
@@ -80,7 +80,7 @@ def test_final_runner_smoke_all_suites(tmp_path):
 
 
 def test_ease_preflight_rejects_large_catalog_without_allocating(monkeypatch):
-    monkeypatch.setattr('RecSys.experiment_resources.available_memory', lambda: 10 * 1024**3)
+    monkeypatch.setattr('RecSys.experiments.resources.available_memory', lambda: 10 * 1024**3)
     plan = memory_plan((30000, 40000), 1500000)
     assert plan['ease_one_float64_gib'] == pytest.approx(11.9209, abs=.001)
     with pytest.raises(MemoryError, match='EASE preflight'):
@@ -126,7 +126,7 @@ def write_beauty(directory):
     with gzip.open(directory / "reviews_Beauty_5.json.gz", "wt") as stream:
         for user in ["A19", "A2"]:
             for item, rating in [("B20", 4), ("B50", 5), ("B80", 4), ("B90", 3), ("B50", 5)]:
-                print(json.dumps(dict(reviewerID=user, asin=item, overall=rating)), file=stream)
+                print(json.dumps(dict(reviewerID=user, asin=item, overall=rating, unixReviewTime=int(item[1:]))), file=stream)
 
 
 def test_beauty_rating_threshold(tmp_path):

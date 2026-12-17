@@ -21,15 +21,15 @@ case "$PROFILE" in
     full) set -- ;;
     *) printf 'Profile must be subset or full\n' >&2; exit 2 ;;
 esac
-"$RECSYS_PYTHON" -m RecSys.fetch_data --root "$DATA_ROOT"
+"$RECSYS_PYTHON" -m RecSys.data.fetch --root "$DATA_ROOT"
 if [ "$PROFILE" = full ]; then
     # Check every catalog before spending time training MovieLens. EASE is
     # explicitly requested below and must never fail by exhausting host RAM.
     "$RECSYS_PYTHON" - "$DATA_ROOT" <<'PY'
 import sys
 from pathlib import Path
-from RecSys.benchmark_data import load_benchmark
-from RecSys.experiment_resources import memory_plan, check_ease
+from RecSys.data.benchmark import load_benchmark
+from RecSys.experiments.resources import memory_plan, check_ease
 for dataset in ['ml1m', 'amazon_beauty', 'lastfm']:
     matrix, _, _ = load_benchmark(Path(sys.argv[1]) / dataset, dataset)
     plan = memory_plan(matrix.shape, matrix.nnz)
@@ -38,9 +38,11 @@ for dataset in ['ml1m', 'amazon_beauty', 'lastfm']:
 PY
 fi
 for DATASET in ml1m amazon_beauty lastfm; do
-    "$RECSYS_PYTHON" -m RecSys.final_experiments \
+    SPLIT=temporal
+    if [ "$DATASET" = lastfm ]; then SPLIT=random; fi
+    "$RECSYS_PYTHON" -m RecSys.main --split "$SPLIT" --sampling popularity \
         --dataset "$DATASET" --data "$DATA_ROOT/$DATASET" \
         --output "$OUTPUT_ROOT/$DATASET" --baselines EASE SVD_AE MultVAE LightFM "$@"
-    "$RECSYS_PYTHON" -m RecSys.plot_kt2 --input "$OUTPUT_ROOT/$DATASET"
+    "$RECSYS_PYTHON" -m RecSys.visualization.kt2 --input "$OUTPUT_ROOT/$DATASET"
 done
-"$RECSYS_PYTHON" -m RecSys.final_report --input "$OUTPUT_ROOT"
+"$RECSYS_PYTHON" -m RecSys.visualization.report --input "$OUTPUT_ROOT"

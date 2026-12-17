@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 import scipy.sparse as sp
 
-from RecSys.benchmark_data import load_benchmark, matrix_hash
-from RecSys.final_report import load_runs
+from RecSys.data.benchmark import load_benchmark, matrix_hash
+from RecSys.visualization.report import load_runs
 
 EXPECTED = {'ml1m_controls': 645, 'ml1m_neural': 60,
             'lastfm_robustness': 240, 'lastfm_controls': 485, 'amazon_beauty_focused': 90}
