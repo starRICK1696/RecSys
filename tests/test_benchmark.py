@@ -49,3 +49,20 @@ def test_reuse_checks_inputs_and_configuration(tmp_path):
     path.write_text(json.dumps({"status": "running"}))
     with pytest.raises(RuntimeError, match="Unfinished"):
         benchmark.completed(args, sources)
+
+
+def test_paper_compiles_from_exported_tables_without_training(tmp_path):
+    import shutil
+
+    from RecSys.visualization.article import build_article
+
+    output = Path(__file__).resolve().parents[1] / "output"
+    for folder in benchmark.DIRECTORIES.values():
+        shutil.copytree(output / folder, tmp_path / folder, ignore=shutil.ignore_patterns("*.png"))
+    article = build_article(tmp_path)
+    assert article.read_bytes().startswith(b"%PDF-")
+    assert list(tmp_path.rglob("*.pdf")) == [article]
+    assert not list(tmp_path.rglob("*.html"))
+    (tmp_path / "ml1m" / "controls" / "coverage.csv").unlink()
+    with pytest.raises(ValueError, match="protocol"):
+        build_article(tmp_path)

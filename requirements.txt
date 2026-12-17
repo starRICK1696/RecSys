@@ -6,3 +6,4 @@ typing-extensions>=4.8
 pytest>=8.0
 mypy>=1.8
 certifi>=2024.2.2
+typst==0.15.2

@@ -66,7 +66,7 @@ def plot(directory):
             else "Exploratory results. Bands: observed min–max across seeds, not confidence intervals."
         )
         fig.text(0.5, 0.015, note, ha="center", fontsize=8)
-        fig.savefig(target / f"{name}.pdf")
+        fig.savefig(target / f"{name}.png")
         plt.close(fig)
 
     def curves(ax, rows, x, y):

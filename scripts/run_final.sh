@@ -1,5 +1,5 @@
 #!/bin/sh
-# No arguments: train missing runs in results/ and rebuild output/index.html.
+# No arguments: train missing runs in results/ and rebuild output/article.pdf.
 set -eu
 project=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd)
 export PYTHONPATH="$(dirname "$project")${PYTHONPATH:+:$PYTHONPATH}"

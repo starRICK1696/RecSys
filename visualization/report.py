@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import html
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -286,16 +285,6 @@ def sampling_summary(directories):
     return result, rows
 
 
-def table(rows, fields):
-    def format_value(value):
-        if isinstance(value, float):
-            return f'{value:.5f}'
-        return str(value)
-    head = ''.join(f'<th>{html.escape(field)}</th>' for field in fields)
-    body = ''.join('<tr>' + ''.join(f'<td>{html.escape(format_value(row.get(field, "")))}</td>' for field in fields) + '</tr>' for row in rows)
-    return f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
-
-
 def figures(destination, summary, changes, counts):
     import matplotlib
     matplotlib.use('Agg')
@@ -303,13 +292,8 @@ def figures(destination, summary, changes, counts):
     paths = []
     def save(fig, name):
         fig.tight_layout()
-        png, pdf = destination / f'{name}.png', destination / f'{name}.pdf'
-        previous = png.read_bytes() if png.exists() else None
+        png = destination / f'{name}.png'
         fig.savefig(png, dpi=150)
-        # Preserve audited PDFs when only a new protocol was added elsewhere;
-        # Matplotlib otherwise changes their creation timestamps on every build.
-        if not pdf.exists() or previous != png.read_bytes():
-            fig.savefig(pdf)
         plt.close(fig)
         paths.append(f'{name}.png')
     floors = [r for r in summary if r['suite'] == 'floor' and r['model'] == 'gaussian']
@@ -382,20 +366,6 @@ def build_report(root, output=None, samples=2000):
             suites=', '.join(sorted({r['suite'] for r in cohort['rows']})),
             models=', '.join(sorted({r['model'] for r in cohort['rows']})), evaluations=len(cohort['rows'])))
     write_csv(output / 'coverage.csv', coverage)
-    sections = ['<h2>Сводка экспериментов</h2>' + table(coverage,
-                ['protocol', 'dataset', 'scope', 'source_shape', 'populations', 'evaluated_users', 'suites', 'models', 'evaluations'])]
-    excluded = [r for r in inventory if not r['included']]
-    if excluded:
-        sections.append('<h3>Незавершённые прогоны — исключены из анализа</h3>' +
-                        table(excluded, ['directory', 'status', 'runs', 'reason']))
-    plan_path = root / 'full_run_plan.json'
-    if plan_path.exists():
-        plan = json.loads(plan_path.read_text(encoding='utf-8'))
-        sections.append('<h2>Ограничения полных прогонов</h2>' +
-                        table(plan['deferred'], ['dataset', 'checks', 'status', 'reason']) +
-                        '<p>Оценка памяти, время валидации и команды запуска в '
-                        '<a href="../full_run_protocol.md">full_run_protocol.md</a>. '
-                        'Оценки времени и памяти не являются выполненными экспериментами.</p>')
     for name, cohort in sorted(cohorts.items()):
         print(f'Analyzing {name}: {len(cohort["rows"])} runs, {len(cohort["seeds"])} seeds', flush=True)
         dest = output / name
@@ -432,106 +402,8 @@ def build_report(root, output=None, samples=2000):
         write_csv(dest / 'noise_changes.csv', changes)
         sampling, counts = sampling_summary(cohort['directories'])
         write_csv(dest / 'sampling_diagnostics.csv', sampling)
-        image_paths = figures(dest, summary, changes, counts)
-        users, items = manifest["shape"]
-        sections.append(f'<h2>{html.escape(manifest["dataset"])}</h2>')
-        sections.append(f'<p>Пользователей — {users}, объектов — {items}, '
-                        f'разбиений — {len(cohort["seeds"])}, запусков — {len(rows)}.</p>')
-        if manifest['args'].get('split') == 'temporal':
-            sections.append('<p>Последнее событие пользователя оставили для теста, предпоследнее для валидации. '
-                            'При совпадении времени порядок определяли случайно.</p>')
-        else:
-            sections.append('<p>Для теста и валидации выбрали по одному случайному событию пользователя.</p>')
-        sampling_name = ('с весом, равным числу взаимодействий в обучении плюс один'
-                         if manifest['args'].get('sampling') == 'popularity' else 'равномерно')
-        sections.append(f'<p>В основном эксперименте объекты для добавления выбирали {sampling_name}. '
-                        'Удаляли события равновероятно.</p>')
-        if manifest.get('skipped_suites'):
-            sections.append('<p>Нет независимых признаков объектов. Пропущены проверки '
-                            + html.escape(', '.join(manifest['skipped_suites'])) + '.</p>')
-        if manifest['args'].get('max_items'):
-            sections.append('<p>До разбиения выбрали самые популярные объекты.</p>')
-        if manifest['args'].get('max_users'):
-            sections.append('<p>Число пользователей ограничили случайной выборкой.</p>')
-        sizes = defaultdict(set)
-        for row in rows:
-            sizes[row['population']].add(int(row['users']))
-        if 'eligible22' in sizes:
-            sections.append('<p>Для проверки коротких историй взяли пользователей с 22 и более событиями '
-                            '(eligible22). Два события отложили для валидации и теста.</p>')
-        populations = [{'population': group, 'evaluated_users': ', '.join(map(str, sorted(counts)))}
-                       for group, counts in sorted(sizes.items())]
-        sections.append(table(populations, ['population', 'evaluated_users']))
-        protocol_args = {k: v for k, v in manifest['args'].items()
-                         if k not in ('data', 'output', 'seeds', 'max_users', 'max_items')}
-        sections.append('<details><summary>Параметры запуска</summary><pre>' +
-                        html.escape(json.dumps(protocol_args, ensure_ascii=False, indent=2)) + '</pre></details>')
-        files = sorted(dest.glob('*.csv'))
-        sections.append('<p>' + ' · '.join(f'<a href="{name}/{p.name}">{p.name}</a>' for p in files) + '</p>')
-        robust = [r for r in summary if r['suite'] == 'robustness' and r['noise_type'] == 'noisy_1' and float(r['noise']) in (0., .1, .2)]
-        primary = [r for r in contrasts if r['suite'] == 'robustness'
-                   and r['model'] in ('gaussian', 'student', 'cauchy')
-                   and r['noise_type'] == 'noisy_1' and r['noise'] == '0.1' and r['group'] == 'all']
-        at_ten = {r['model']: r for r in robust if r['noise'] == '0.1'}
-        if {'unit', 'gaussian'} <= at_ten.keys():
-            unit, gaussian = (float(at_ten[model]['ndcg_mean']) for model in ('unit', 'gaussian'))
-            comparisons = {r['contrast']: r for r in primary if r['model'] == 'gaussian'}
-            text = (f'После добавления 10% случайных событий NDCG@20 составил '
-                    f'<b>{gaussian:.4f}</b> у Gaussian и <b>{unit:.4f}</b> у unit.')
-            if 'difference' in comparisons:
-                diff = comparisons['difference']
-                text += (f" Парный 95%-й интервал для разницы Gaussian − unit "
-                         f"[{float(diff['ci_low']):.4f}, {float(diff['ci_high']):.4f}].")
-            if 'difference_in_differences' in comparisons:
-                change = comparisons['difference_in_differences']['delta']
-                text += f' По сравнению с чистой историей разница изменилась на {float(change):+.4f}.'
-            sections.append(f'<p>{text}</p>')
-        if robust:
-            sections.append('<h3>Качество рекомендаций при добавлении случайных событий</h3>' + table(robust, ['model', 'noise', 'n_seeds', 'ndcg_mean', 'recall_mean', 'train_seconds_mean', 'inference_seconds_mean']))
-        if primary:
-            sections.append('<h3>Как меняется качество по сравнению с unit</h3>' + table(primary, ['comparison', 'contrast', 'delta', 'ci_low', 'ci_high', 'n_seeds']))
-        external = [r for r in contrasts if r['suite'] == 'robustness' and
-                    r['model'] in ('EASE', 'SVD_AE', 'MultVAE', 'LightFM') and
-                    r['noise_type'] == 'noisy_1' and r['group'] == 'all']
-        if external:
-            sections.append('<h3>Сравнение с другими моделями</h3>' +
-                            table(external, ['comparison', 'noise', 'contrast', 'delta', 'ci_low', 'ci_high', 'n_seeds']))
-        detection = [r for r in robust if r['noise'] == '0.1' and r['model'] in ('unit', 'trim', 'gaussian', 'student', 'cauchy')]
-        if detection:
-            sections.append('<h3>Как модели распознают добавленные события</h3>' + table(detection, ['model', 'auroc_mean', 'ap_mean', 'error_auroc_mean', 'error_ap_mean', 'weighting_error_auroc_mean', 'weighting_error_ap_mean', 'prevalence_mean']))
-            sections.append('<p>AUROC/AP относятся только к искусственным добавлениям. Сравниваем три способа найти такие события — по весу (1 − w), по ошибке после обучения и по ошибке на момент расчёта веса.</p>')
-        for suite, title in [('alpha', 'Расширение сетки α'), ('floor', 'Минимальный вес и редкие объекты'), ('sampling', 'Как способ добавления шума влияет на качество'), ('hybrid', 'Жанры, размерность и искусственно короткие истории'), ('natural', 'Естественная длина истории'), ('crossfit', 'Ошибки исключённых событий')]:
-            items = [r for r in contrasts if r['suite'] == suite]
-            if items:
-                sections.append(f'<details><summary>{title}</summary>' + table(items, ['model', 'comparison', 'noise', 'history', 'floor', 'group', 'delta', 'ci_low', 'ci_high', 'status']) + '</details>')
-        stability = [r for r in summary if r['suite'] == 'stability']
-        if stability:
-            sections.append('<details><summary>Инициализация и внешние итерации</summary>' + table(stability, ['model', 'outer', 'initialization', 'mixture_seed', 'ndcg_mean', 'ndcg_sd']) + '</details>')
-        sections.extend(f'<img src="{name}/{path}" alt="{html.escape(path)}">' for path in image_paths)
-        if sampling:
-            split_numbers = {seed: i for i, seed in enumerate(sorted(cohort['seeds']), 1)}
-            displayed = [dict(split=split_numbers[int(row['seed'])], **row) for row in sampling]
-            fields = ['split', *[field for field in sampling[0] if field != 'seed']]
-            sections.append('<details><summary>Число добавлений по пользователям</summary>' + table(displayed, fields) + '</details>')
-    methodology = """<h1>Как шум в истории влияет на рекомендации</h1>
-<p>Для каждого пользователя оставляем по одному событию для валидации и теста.
-Шум добавляем только в обучающую выборку. Параметры выбираем по NDCG@20 на валидации.
-Из рекомендаций исключаем всё, что встречалось в исходной или изменённой истории.</p>
-<p>В MovieLens и Amazon Beauty учитываем оценки 4 и 5, в Last.fm — хотя бы одно прослушивание.
-Жанры используем только для фильмов.</p>
-<p>Для каждой модели считаем изменение метрики относительно чистой истории.
-Затем вычитаем такое же изменение у модели с единичными весами (unit).
-Положительная разница означает, что модель лучше сохранила качество.</p>
-<p>Для 95%-х интервалов повторно выбираем с возвращением разбиения и пользователей.
-В каждом повторе набор пользователей общий для всех разбиений.
-Результаты по полному каталогу и подвыборкам показаны отдельно.</p>"""
-    document = '''<!doctype html><html lang="ru"><meta charset="utf-8"><title>RecSys — итоговый анализ</title>
-<style>body{max-width:1200px;margin:40px auto;padding:0 24px;font:16px/1.55 system-ui;color:#182635}h1,h2,h3{line-height:1.25}h2{margin-top:48px}table{border-collapse:collapse;font-size:13px}th,td{padding:7px 10px;border-bottom:1px solid #dbe2ea;text-align:left}th{background:#eef3f8}.scroll{overflow:auto}img{max-width:100%;margin:20px 0}details{margin:18px 0}summary{cursor:pointer;font-weight:600}a{color:#165ba3}@media print{details{display:block}body{margin:0}table{font-size:10px}}</style>'''
-    document += methodology + f'<p>Число повторов бутстрэпа — {samples}. Начальное значение генератора — 1729. <a href="run_inventory.csv">Список запусков</a>.</p>'
-    document += ''.join(sections) + '</html>'
-    (output / 'index.html').write_text(document, encoding='utf-8')
-    print(f'Saved report: {output / "index.html"}', flush=True)
-    return output / 'index.html'
+        figures(dest, summary, changes, counts)
+    return output / 'coverage.csv'
 
 
 if __name__ == '__main__':

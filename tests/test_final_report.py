@@ -105,7 +105,9 @@ def test_report_audits_shards_and_excludes_incomplete(tmp_path):
     assert next(iter(cohorts.values()))['seeds']=={42,43}
     assert sum(r['included'] for r in inventory)==2
     result=build_report(tmp_path,tmp_path/'report',samples=20)
-    assert result.exists()
+    assert result.name == 'coverage.csv' and result.is_file()
+    assert not list(result.parent.rglob('*.html'))
+    assert not list(result.parent.rglob('*.pdf'))
     assert 'difference_in_differences' in next(result.parent.glob('*/paired_intervals.csv')).read_text()
     # Rebuilding ignores report artifacts and preserves every source.
     original=(tmp_path/'seed42'/'metrics.csv').read_bytes()

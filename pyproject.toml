@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "scipy>=1.11", "torch>=2.1", "matplotlib>=3.7", "typing-extensions>=4.8"]
 
 [project.optional-dependencies]
-benchmark = ["certifi>=2024.2.2"]
+benchmark = ["certifi>=2024.2.2", "typst==0.15.2"]
 lightfm = ["lightfm>=1.17"]
 
 [tool.setuptools]
@@ -21,7 +21,7 @@ include-package-data = false
 RecSys = "."
 
 [tool.setuptools.package-data]
-RecSys = ["py.typed"]
+RecSys = ["py.typed", "visualization/*.typ"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
